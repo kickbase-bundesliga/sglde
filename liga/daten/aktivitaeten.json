@@ -24054,5 +24054,202 @@
   },
   "dt": "2026-11-28T15:06:15Z",
   "t": 3
+ },
+ "13515880423": {
+  "data": {
+   "fn": "Oliver",
+   "iposl": false,
+   "ln": "Batista Meier",
+   "mv": 500000,
+   "pi": "2301",
+   "pim": "content/file/80153ba03a7849fdae3b398764d24b18.png",
+   "tid": "29",
+   "tim": "content/file/ce455adfd794457f9ab90f7bab522812.svg"
+  },
+  "dt": "2026-11-28T16:12:59Z",
+  "t": 3
+ },
+ "13516227742": {
+  "data": {
+   "fn": "Oskar",
+   "iposl": false,
+   "ln": "Wójcik",
+   "mv": 848685,
+   "pi": "15256",
+   "pim": "content/file/97c455965a994f56b1d9c44f02427633.png",
+   "tid": "10",
+   "tim": "content/file/82f8ba6f2d9e46119e4deac25a0b5480.svg"
+  },
+  "dt": "2026-11-28T17:14:47Z",
+  "t": 3
+ },
+ "13516561471": {
+  "data": {
+   "pi": "1978",
+   "pim": "content/file/58a51dcb3fef41de90e23a162e7fe44e.png",
+   "pn": "Torunarigha",
+   "slr": "Maxin",
+   "t": 2,
+   "tid": "6",
+   "tim": "content/file/c9b7d8772f324f9badeb285af4c5810a.svg",
+   "trp": 4047120
+  },
+  "dt": "2026-11-28T18:21:19Z",
+  "t": 15
+ },
+ "13516564429": {
+  "data": {
+   "fn": "Maurice",
+   "iposl": false,
+   "ln": "Krattenmacher",
+   "mv": 7614029,
+   "pi": "8252",
+   "pim": "content/file/9ba6541c944d41ee80df738763e91701.png",
+   "tid": "77",
+   "tim": "content/file/0316d4ec54e94ae4afac4ba34fcec8de.svg"
+  },
+  "dt": "2026-11-28T18:21:42Z",
+  "t": 3
+ },
+ "13516695697": {
+  "data": {
+   "pi": "13433",
+   "pim": "content/file/46eac50def834b9983f1475d94d28249.png",
+   "pn": "Lemke",
+   "slr": "Baumhaus",
+   "t": 2,
+   "tid": "6",
+   "tim": "content/file/c9b7d8772f324f9badeb285af4c5810a.svg",
+   "trp": 811838
+  },
+  "dt": "2026-11-28T18:48:06Z",
+  "t": 15
+ },
+ "13516699993": {
+  "data": {
+   "byr": "Maxin",
+   "pi": "15376",
+   "pim": "content/file/a7416c976f85479b8ca67947eda7ef58.png",
+   "pn": "Estève",
+   "t": 1,
+   "tid": "43",
+   "tim": "content/file/29ceb88867954b548ca9e27d39d050c2.svg",
+   "trp": 10791911
+  },
+  "dt": "2026-11-28T18:49:10Z",
+  "t": 15
+ },
+ "13516907035": {
+  "data": {
+   "fn": "Shafiq",
+   "iposl": false,
+   "ln": "Nandja",
+   "mv": 3017077,
+   "pi": "11949",
+   "pim": "content/file/74d769a877844fa1bf2f65f53f4fb91f.png",
+   "tid": "6",
+   "tim": "content/file/c9b7d8772f324f9badeb285af4c5810a.svg"
+  },
+  "dt": "2026-11-28T19:31:40Z",
+  "t": 3
+ },
+ "13517243248": {
+  "data": {
+   "fn": "Tim",
+   "iposl": false,
+   "ln": "Kleindienst",
+   "mv": 4803635,
+   "pi": "849",
+   "pim": "content/file/c5a005a8dbaa4237a4d0cb0304ac67a0.png",
+   "prurl": "pool/players/849.jpg",
+   "tid": "15",
+   "tim": "content/file/7178ef92ad0747a5ad1a05d0783f5088.svg"
+  },
+  "dt": "2026-11-28T20:40:42Z",
+  "t": 3
+ },
+ "13517331586": {
+  "data": {
+   "pi": "1685",
+   "pim": "content/file/b41a70e2188a4c72aa165cfc7606c3e9.png",
+   "pn": "Kimmich",
+   "slr": "Baumhaus",
+   "t": 2,
+   "tid": "2",
+   "tim": "content/file/ff70df040a9f4179a7b45219225a2273.svg",
+   "trp": 60525689
+  },
+  "dt": "2026-11-28T20:59:17Z",
+  "t": 15
+ },
+ "13517465497": {
+  "data": {
+   "byr": "Baumhaus",
+   "pi": "2846",
+   "pim": "content/file/04966a0af0e2477db734c91fdd98d4e1.png",
+   "pn": "Tillman",
+   "t": 1,
+   "tid": "7",
+   "tim": "content/file/e06a055a6eaf4fd7bebfadb35037f957.svg",
+   "trp": 11019051
+  },
+  "dt": "2026-11-28T21:25:10Z",
+  "t": 15
+ },
+ "13517583151": {
+  "data": {
+   "fn": "Kofi",
+   "iposl": false,
+   "ln": "Amoako",
+   "mv": 2521712,
+   "pi": "7394",
+   "pim": "content/file/6faaaadc0c43454aa7802b77b1455f2e.png",
+   "tid": "6",
+   "tim": "content/file/c9b7d8772f324f9badeb285af4c5810a.svg"
+  },
+  "dt": "2026-11-28T21:47:36Z",
+  "t": 3
+ },
+ "13517668468": {
+  "data": {
+   "byr": "WaveDaBreaker",
+   "pi": "1809",
+   "pim": "content/file/a1f80afaec424464a483185498e81a2e.png",
+   "pn": "Wolf",
+   "t": 1,
+   "tid": "13",
+   "tim": "content/file/8d68c946b9774505b8292adfa910d0a0.svg",
+   "trp": 8756565
+  },
+  "dt": "2026-11-28T22:04:52Z",
+  "t": 15
+ },
+ "13517786671": {
+  "data": {
+   "pi": "1540",
+   "pim": "content/file/d7479cd684eb4636932e2e5651e92411.png",
+   "pn": "Da Costa",
+   "slr": "Maxin",
+   "t": 2,
+   "tid": "18",
+   "tim": "content/file/d4ac9675b44944039d463837f888cb1c.svg",
+   "trp": 6486146
+  },
+  "dt": "2026-11-28T22:30:12Z",
+  "t": 15
+ },
+ "13517896282": {
+  "data": {
+   "fn": "Eric",
+   "iposl": false,
+   "ln": "Martel",
+   "mv": 1294412,
+   "pi": "2702",
+   "pim": "content/file/8744ec1d907e4042b8afa0f7d030628c.png",
+   "tid": "18",
+   "tim": "content/file/d4ac9675b44944039d463837f888cb1c.svg"
+  },
+  "dt": "2026-11-28T22:53:33Z",
+  "t": 3
  }
 }
