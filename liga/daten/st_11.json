@@ -1,6 +1,6 @@
 {
- "abgerufen": "2026-11-30T02:13:45.048543Z",
- "fertig": false,
+ "abgerufen": "2026-11-30T19:14:51.127203Z",
+ "fertig": true,
  "manager": [
   {
    "adm": true,
@@ -115,7 +115,7 @@
     670
    ],
    "mdp": 797,
-   "mdpl": 12,
+   "mdpl": 13,
    "n": "Cello",
    "sp": 9389,
    "spl": 12,
@@ -162,10 +162,10 @@
     1012,
     3204
    ],
-   "mdp": 796,
-   "mdpl": 13,
+   "mdp": 811,
+   "mdpl": 12,
    "n": "Poeti",
-   "sp": 9048,
+   "sp": 9063,
    "spl": 15,
    "tv": 187597340.0,
    "uim": "user/a0457540a3f8482caf91a5575c2c785f.jpeg"
@@ -186,10 +186,10 @@
     608,
     3183
    ],
-   "mdp": 886,
+   "mdp": 871,
    "mdpl": 9,
    "n": "kianrm9",
-   "sp": 10040,
+   "sp": 10025,
    "spl": 9,
    "tv": 117524658.0,
    "uim": "user/d0b49a83ec45438fb4136d487927f5e8.jpeg"
@@ -210,10 +210,10 @@
     2746,
     2661
    ],
-   "mdp": 1042,
+   "mdp": 1027,
    "mdpl": 5,
    "n": "Freezy",
-   "sp": 10057,
+   "sp": 10042,
    "spl": 8,
    "tv": 141409847.0,
    "uim": "user/d5d6ca95fd054d58bba16448df40ea29.png"
@@ -282,10 +282,10 @@
     18550,
     2854
    ],
-   "mdp": 796,
+   "mdp": 771,
    "mdpl": 14,
    "n": "Maxin",
-   "sp": 10419,
+   "sp": 10394,
    "spl": 6,
    "tv": 163792172.0,
    "uim": "user/a58ed705ca0546feb7bab34ee8a8b955.jpeg"
@@ -330,10 +330,10 @@
     2255,
     8061
    ],
-   "mdp": 1075,
+   "mdp": 1105,
    "mdpl": 4,
    "n": "Gandalf der Grüne",
-   "sp": 9533,
+   "sp": 9563,
    "spl": 11,
    "tv": 150190043.0,
    "uim": "user/5feedb49b96b4170ba43abe47c0fbcab.jpe"
