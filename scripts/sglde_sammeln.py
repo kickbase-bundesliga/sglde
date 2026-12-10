@@ -96,7 +96,9 @@ def scorer_sammeln(api, cfg, spielplan, fertige, sti, spieler, jetzt, alles=Fals
                   for m in md.get("it", [])}
         eintrag = {"_stand": jetzt.isoformat() + "Z"}
         for m in d["manager"]:
-            for pid in m.get("lp", []):
+            for pid in m.get("lp") or []:
+                if pid is None:
+                    continue
                 pid = str(pid)
                 if pid in eintrag:
                     continue
@@ -172,7 +174,7 @@ def main():
                 eintrag["manager"].append({
                     "i": m.get("i"), "n": m.get("n"), "adm": m.get("adm", False),
                     "mdp": m.get("mdp", 0), "mdpl": m.get("mdpl"), "sp": m.get("sp", 0),
-                    "spl": m.get("spl"), "tv": m.get("tv"), "lp": m.get("lp", []),
+                    "spl": m.get("spl"), "tv": m.get("tv"), "lp": [p for p in (m.get("lp") or []) if p is not None],
                     "uim": m.get("uim")})
             schreiben(datei, eintrag)
             geholt_am[str(st)] = jetzt.isoformat() + "Z"
@@ -254,7 +256,7 @@ def main():
         d = lesen("st_%02d.json" % st)
         if d:
             for m in d["manager"]:
-                ids.update(str(p) for p in m.get("lp", []))
+                ids.update(str(p) for p in (m.get("lp") or []) if p is not None)
     for liste in kader.values():
         ids.update(str(p["pi"]) for p in liste)
     for liste in transfers.values():
@@ -263,6 +265,7 @@ def main():
     laufend = [s for s in sti if sti[s]["begonnen"] and not sti[s]["fertig"]]
     geholt = 0
     print("Spieler pruefen:", len(ids))
+    ids.discard("None")
     for nr, pid in enumerate(sorted(ids, key=int), 1):
         if nr % 50 == 0:
             print("  %d / %d" % (nr, len(ids)))
