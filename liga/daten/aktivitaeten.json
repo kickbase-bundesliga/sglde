@@ -32406,5 +32406,161 @@
   },
   "dt": "2026-12-16T09:11:31Z",
   "t": 3
+ },
+ "13697323966": {
+  "data": {
+   "byr": "Hasan",
+   "pi": "2176",
+   "pim": "content/file/fd6c0b5e138c4a7382c1f0eade49e3f9.png",
+   "pn": "Höler",
+   "t": 1,
+   "tid": "5",
+   "tim": "content/file/6c1a9f14b668493283f966834891aa70.svg",
+   "trp": 1800000
+  },
+  "dt": "2026-12-16T09:43:37Z",
+  "t": 15
+ },
+ "13697516011": {
+  "data": {
+   "fn": "Jeffrey",
+   "iposl": false,
+   "ln": "Gouweleeuw",
+   "mv": 2659555,
+   "pi": "1811",
+   "pim": "content/file/12102af2b43f4161bfaeb1a6d0172ad2.png",
+   "prurl": "pool/players/1811.jpg",
+   "tid": "13",
+   "tim": "content/file/8d68c946b9774505b8292adfa910d0a0.svg"
+  },
+  "dt": "2026-12-16T10:20:10Z",
+  "t": 3
+ },
+ "13697619355": {
+  "data": {
+   "byr": "Rooth",
+   "pi": "2358",
+   "pim": "content/file/55c214adfaba4a839c1bb19ad5a5f8ed.png",
+   "pn": "Krauß",
+   "t": 1,
+   "tid": "28",
+   "tim": "content/file/dca70c4089fd4623932b245c0e81eaba.svg",
+   "trp": 24282828
+  },
+  "dt": "2026-12-16T10:39:40Z",
+  "t": 15
+ },
+ "13697899375": {
+  "data": {
+   "fn": "Yanik",
+   "iposl": false,
+   "ln": "Spalt",
+   "mv": 1544556,
+   "pi": "12367",
+   "pim": "content/file/24a90aa9d5424a56b80cc20de8a71f82.png",
+   "tid": "9",
+   "tim": "content/file/9a1bb78d0ccf45f895797c0c6d8c4d40.svg"
+  },
+  "dt": "2026-12-16T11:30:15Z",
+  "t": 3
+ },
+ "13698235717": {
+  "data": {
+   "fn": "Noël",
+   "iposl": false,
+   "ln": "Aséko",
+   "mv": 4349516,
+   "pi": "7417",
+   "pim": "content/file/4c3b212857824d74bed5f3922ab26e64.png",
+   "tid": "4",
+   "tim": "content/file/422de82bee3b47eb898699d6d27095ba.svg"
+  },
+  "dt": "2026-12-16T12:35:17Z",
+  "t": 3
+ },
+ "13698531565": {
+  "data": {
+   "fn": "Miro",
+   "iposl": false,
+   "ln": "Muheim",
+   "mv": 5177979,
+   "pi": "3277",
+   "pim": "content/file/6b31cba3484c46c98c5575fe4f79b349.png",
+   "tid": "6",
+   "tim": "content/file/c9b7d8772f324f9badeb285af4c5810a.svg"
+  },
+  "dt": "2026-12-16T13:38:00Z",
+  "t": 3
+ },
+ "13698759662": {
+  "data": {
+   "byr": "Freezy",
+   "pi": "1858",
+   "pim": "content/file/5de873b60e7a46eb83255e4a5297a974.png",
+   "pn": "Jung",
+   "t": 1,
+   "tid": "5",
+   "tim": "content/file/6c1a9f14b668493283f966834891aa70.svg",
+   "trp": 500009
+  },
+  "dt": "2026-12-16T14:32:29Z",
+  "t": 15
+ },
+ "13698815111": {
+  "data": {
+   "fn": "Malek",
+   "iposl": false,
+   "ln": "El Mala",
+   "mv": 2509753,
+   "pi": "8273",
+   "pim": "content/file/a795970780f742ed83c65afcad42c406.png",
+   "tid": "28",
+   "tim": "content/file/dca70c4089fd4623932b245c0e81eaba.svg"
+  },
+  "dt": "2026-12-16T14:43:13Z",
+  "t": 3
+ },
+ "13699140254": {
+  "data": {
+   "fn": "Derrick",
+   "iposl": false,
+   "ln": "Köhn",
+   "mv": 4158821,
+   "pi": "3453",
+   "pim": "content/file/336162df73db46fdb0d35c73c0928582.png",
+   "tid": "40",
+   "tim": "content/file/8f4c7c08ee9b4dca85c28260fc5917bd.svg"
+  },
+  "dt": "2026-12-16T15:51:18Z",
+  "t": 3
+ },
+ "13699226753": {
+  "data": {
+   "byr": "OligarchenRonny",
+   "pi": "1955",
+   "pim": "content/file/a76d8d4a531548f58ceb241fe4958952.png",
+   "pn": "Burke",
+   "t": 1,
+   "tid": "40",
+   "tim": "content/file/8f4c7c08ee9b4dca85c28260fc5917bd.svg",
+   "trp": 4199999
+  },
+  "dt": "2026-12-16T16:10:24Z",
+  "t": 15
+ },
+ "13699447127": {
+  "data": {
+   "fn": "Lukas",
+   "iposl": false,
+   "ln": "Kübler",
+   "mv": 599443,
+   "pi": "1257",
+   "pim": "content/file/a2d24146b6354e6f9b967bb58061f2ac.png",
+   "prurl": "pool/players/1257.jpg",
+   "tid": "5",
+   "tim": "content/file/6c1a9f14b668493283f966834891aa70.svg"
+  },
+  "dt": "2026-12-16T16:55:18Z",
+  "t": 3
  }
 }
