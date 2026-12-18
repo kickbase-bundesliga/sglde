@@ -298,6 +298,10 @@ function abgaben() {
   if (!sts.length) return `<section class="tafel"><p class="leise">Noch kein abgeschlossener Spieltag.</p></section>`;
   const st = ansicht.abST || sts[sts.length - 1];
   const a = D.abgaben[st];
+  const wahl = `<div class="wahl"><label for="abST" class="leise klein">Spieltag</label>
+    <select id="abST">${sts.map(s => `<option value="${s}" ${s === st ? "selected" : ""}>${s}. Spieltag</option>`).join("")}</select></div>`;
+  if (a.entfaellt) return `<section class="tafel"><div class="kopfzeile"><h2>Abgabeliste</h2>${wahl}</div>
+    <p class="leise">Keine Abgabepflicht nach dem ${st}. Spieltag – ${a.entfaellt === "Softreset" ? "danach werden die Kader beim Softreset neu gedraftet" : "die Saison ist vorbei"}.</p></section>`;
   let h = `<section class="tafel"><div class="kopfzeile"><h2>Abgabeliste</h2><div class="wahl"><label for="abST" class="leise klein">Spieltag</label>
     <select id="abST">${sts.map(s => `<option value="${s}" ${s === st ? "selected" : ""}>${s}. Spieltag</option>`).join("")}</select></div></div>
     <p class="hinweis">Frist: <strong>${datum(a.frist)}</strong>. Abgabe nur an den Markt. Gezählt werden nur die aufgestellten Spieler; bei Punktgleichstand an der Grenze zählen alle punktgleichen mit. Grün umrandet = an den Markt verkauft, durchgestrichen = an einen Mitmanager verkauft (zählt nicht).</p>`;

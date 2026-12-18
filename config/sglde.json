@@ -6,8 +6,8 @@
   "saison": "26/27 HR",
   "spieltage": {
     "von": 1,
-    "bis": 14,
-    "_hinweis": "Hinrunde bis Winterpause: ST 14 am 19.12.2026, ST 15 erst am 09.01.2027"
+    "bis": 34,
+    "_hinweis": "Saison bis ST 34. Nach ST 14 Softreset (Kader neu gedraftet, Budget zurueckgesetzt, Punkte bleiben)"
   },
   "admin_ids": [],
   "regeln": {
@@ -43,6 +43,8 @@
         "anzahl": 1
       }
     ],
+    "keine_abgabe_st": [14],
+    "_keine_abgabe": "Ohne Abgabepflicht: diese Spieltage (ST 14 = Softreset/Redraft) und der letzte Spieltag der Saison.",
     "nur_an_markt": true,
     "_markt": "Verkauf an einen Mitmanager zaehlt nicht -> es muss ein anderer Spieler aus der Auswahl an den Markt.",
     "frist": {

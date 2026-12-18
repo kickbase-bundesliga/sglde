@@ -223,7 +223,11 @@ def auswerten(jetzt=None):
     benutzt = set()   # jeder Verkauf erfuellt hoechstens eine Pflicht (frueheste zuerst)
     straf_offen = []
     bums_faelle = []
+    keine_abgabe = set(int(x) for x in cfg["abgabe"].get("keine_abgabe_st", [])) | {st_bis}
     for st in fertige:
+        if st in keine_abgabe:
+            abgaben[st] = {"frist": None, "liste": [], "entfaellt": "Saisonende" if st == st_bis else "Softreset"}
+            continue
         info = sti.get(st, {})
         st_start = utc(info["start"])
         frist = utc(frist_ueberschreiben[str(st)]) if str(st) in frist_ueberschreiben \
