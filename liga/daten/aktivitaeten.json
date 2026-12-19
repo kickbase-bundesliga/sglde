@@ -33527,5 +33527,184 @@
   },
   "dt": "2026-12-18T20:57:36Z",
   "t": 3
+ },
+ "13718077091": {
+  "data": {
+   "fn": "Ridle ",
+   "iposl": false,
+   "ln": "Baku",
+   "mv": 20321806,
+   "pi": "2141",
+   "pim": "content/file/938a124759354a928af165b155e6925a.png",
+   "prurl": "pool/players/2141.jpg",
+   "tid": "43",
+   "tim": "content/file/29ceb88867954b548ca9e27d39d050c2.svg"
+  },
+  "dt": "2026-12-18T21:59:34Z",
+  "t": 3
+ },
+ "13718273042": {
+  "data": {
+   "byr": "Freezy",
+   "pi": "8235",
+   "pim": "content/file/20ff107cb10149319ad76cc948de9e70.png",
+   "pn": "Gantenbein",
+   "slr": "Gandalf der Grüne",
+   "t": 1,
+   "tid": "8",
+   "tim": "content/file/fed743ec085c41a9b2453875157257fe.svg",
+   "trp": 5000000
+  },
+  "dt": "2026-12-18T22:35:38Z",
+  "t": 15
+ },
+ "13718490002": {
+  "data": {
+   "bn": 100000,
+   "day": 75
+  },
+  "dt": "2026-12-18T23:06:31Z",
+  "t": 22
+ },
+ "13718493209": {
+  "data": {
+   "fn": "Maxime",
+   "iposl": false,
+   "ln": "Estève",
+   "mv": 4348437,
+   "pi": "15376",
+   "pim": "content/file/a7416c976f85479b8ca67947eda7ef58.png",
+   "tid": "43",
+   "tim": "content/file/29ceb88867954b548ca9e27d39d050c2.svg"
+  },
+  "dt": "2026-12-18T23:06:32Z",
+  "t": 3
+ },
+ "13719034550": {
+  "data": {
+   "fn": "Young-Woo",
+   "iposl": false,
+   "ln": "Seol",
+   "mv": 978393,
+   "pi": "13806",
+   "pim": "content/file/289057255d0a4849abe36e235dc92700.png",
+   "tid": "13",
+   "tim": "content/file/8d68c946b9774505b8292adfa910d0a0.svg"
+  },
+  "dt": "2026-12-19T00:14:32Z",
+  "t": 3
+ },
+ "13719407081": {
+  "data": {
+   "fn": "Luca",
+   "iposl": false,
+   "ln": "Schnellbacher",
+   "mv": 500000,
+   "pi": "6158",
+   "pim": "content/file/082f309a17cb4c1b99372df2de90cc87.png",
+   "tid": "77",
+   "tim": "content/file/0316d4ec54e94ae4afac4ba34fcec8de.svg"
+  },
+  "dt": "2026-12-19T01:23:47Z",
+  "t": 3
+ },
+ "13719726257": {
+  "data": {
+   "fn": "Sheraldo",
+   "iposl": false,
+   "ln": "Becker",
+   "mv": 11273193,
+   "pi": "2646",
+   "pim": "content/file/e279d94dff1f46ea8a7f16ea6656528c.png",
+   "tid": "18",
+   "tim": "content/file/d4ac9675b44944039d463837f888cb1c.svg"
+  },
+  "dt": "2026-12-19T02:27:57Z",
+  "t": 3
+ },
+ "13720005860": {
+  "data": {
+   "fn": "Mick",
+   "iposl": false,
+   "ln": "Schmetgens",
+   "mv": 4795826,
+   "pi": "10134",
+   "pim": "content/file/cbb89b4949af4997a53ca8ecc1ce7c78.png",
+   "tid": "10",
+   "tim": "content/file/82f8ba6f2d9e46119e4deac25a0b5480.svg"
+  },
+  "dt": "2026-12-19T03:31:00Z",
+  "t": 3
+ },
+ "13720302869": {
+  "data": {
+   "fn": "Koki",
+   "iposl": false,
+   "ln": "Machida",
+   "mv": 16353192,
+   "pi": "11161",
+   "pim": "content/file/80f0a50727b54ea5a90a99a754cc7a6c.png",
+   "tid": "14",
+   "tim": "content/file/5212904732a04199aab426e44067347c.svg"
+  },
+  "dt": "2026-12-19T04:38:10Z",
+  "t": 3
+ },
+ "13720624889": {
+  "data": {
+   "fn": "Robert",
+   "iposl": false,
+   "ln": "Skov",
+   "mv": 500000,
+   "pi": "2717",
+   "pim": "content/file/ebae4e5c0fec43ebaed2b2aae064a346.png",
+   "tid": "40",
+   "tim": "content/file/8f4c7c08ee9b4dca85c28260fc5917bd.svg"
+  },
+  "dt": "2026-12-19T05:40:10Z",
+  "t": 3
+ },
+ "13721376233": {
+  "data": {
+   "fn": "Tom",
+   "iposl": false,
+   "ln": "Wisbereit",
+   "mv": 500000,
+   "pi": "13671",
+   "pim": "content/file/487a6f69783d4bf69fa8c1b023e108e1.png",
+   "tid": "13",
+   "tim": "content/file/8d68c946b9774505b8292adfa910d0a0.svg"
+  },
+  "dt": "2026-12-19T07:51:03Z",
+  "t": 3
+ },
+ "13722192665": {
+  "data": {
+   "fn": "Mitchell",
+   "iposl": false,
+   "ln": "Weiser",
+   "mv": 3652617,
+   "pi": "43",
+   "pim": "content/file/d4075d101f5c49f88113a719ed8f34e5.png",
+   "prurl": "pool/players/43.jpg",
+   "tid": "10",
+   "tim": "content/file/82f8ba6f2d9e46119e4deac25a0b5480.svg"
+  },
+  "dt": "2026-12-19T09:58:47Z",
+  "t": 3
+ },
+ "13722577106": {
+  "data": {
+   "fn": "Ragnar",
+   "iposl": false,
+   "ln": "Ache",
+   "mv": 4783290,
+   "pi": "2855",
+   "pim": "content/file/659aab812d23451ba8e47f520a7d0754.png",
+   "tid": "28",
+   "tim": "content/file/dca70c4089fd4623932b245c0e81eaba.svg"
+  },
+  "dt": "2026-12-19T11:04:42Z",
+  "t": 3
  }
 }
