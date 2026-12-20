@@ -1,0 +1,202 @@
+/* SGLDE-Draft – Cloudflare Worker
+ *
+ * Nimmt Picks von der Webseite entgegen, prueft PIN + Regeln und speichert sie als
+ * draft/draft.json im GitHub-Repo kickbase-bundesliga/sglde.
+ *
+ * NICHT diese Datei in Cloudflare einfuegen, sondern worker/worker_fertig.js
+ * (wird von scripts/worker_bauen.py erzeugt und enthaelt die Draft-Logik).
+ *
+ * Secrets im Worker (Cloudflare -> Worker -> Settings -> Variables and Secrets):
+ *   GITHUB_TOKEN  Fine-grained Token, nur Repo kickbase-bundesliga/sglde, "Contents: Read and write"
+ *   PINS          JSON aus scripts/draft_pins.py: {"manager": {"<id>": "<hash>"}, "admin": {"<name>": "<hash>"}}
+ *
+ * Endpunkte:
+ *   GET  /stand                       -> {einstellungen, draft, jetzt}
+ *   POST /anmelden {m, pin}           -> {ok, admin}
+ *   POST /pick {m, pin, pid | manuell:{name, verein, pos}}
+ *   POST /admin {pin, aktion: pick|loeschen|pause|weiter|verknuepfen, ...}
+ */
+/*__LOGIK__*/
+
+const REPO = "kickbase-bundesliga/sglde";
+const DATEI = "draft/draft.json";
+const CONFIG = "config/sglde.json";
+const ERLAUBT = ["https://kickbase-bundesliga.github.io", "http://localhost:8000", "http://127.0.0.1:8000"];
+const POS = {"Tor": "TW", "Abwehr": "ABW", "Mittelfeld": "MF", "Sturm": "ST"};
+
+function cors(req) {
+  const o = req.headers.get("Origin") || "";
+  return {"Access-Control-Allow-Origin": ERLAUBT.includes(o) ? o : ERLAUBT[0],
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type",
+    "Vary": "Origin"};
+}
+function antwort(req, daten, status) {
+  return new Response(JSON.stringify(daten), {status: status || 200,
+    headers: Object.assign({"Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store"}, cors(req))});
+}
+
+// ---------------------------------------------------------------- GitHub
+async function gh(env, pfad, opt) {
+  opt = opt || {};
+  const r = await fetch("https://api.github.com/repos/" + REPO + "/contents/" + pfad + (opt.method ? "" : "?ref=main"), {
+    method: opt.method || "GET",
+    headers: {"Authorization": "Bearer " + env.GITHUB_TOKEN, "Accept": "application/vnd.github+json",
+      "User-Agent": "sglde-draft-worker", "X-GitHub-Api-Version": "2022-11-28"},
+    body: opt.body ? JSON.stringify(opt.body) : undefined});
+  return r;
+}
+function b64decode(s) { const bin = atob(s.replace(/\n/g, "")); return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))); }
+function b64encode(s) { const b = new TextEncoder().encode(s); let bin = ""; for (const x of b) bin += String.fromCharCode(x); return btoa(bin); }
+
+async function datei(env, pfad) {
+  const r = await gh(env, pfad);
+  if (!r.ok) throw new Error("GitHub " + pfad + ": " + r.status);
+  const j = await r.json();
+  return {daten: JSON.parse(b64decode(j.content)), sha: j.sha};
+}
+
+let cache = {zeit: 0, wert: null};
+async function laden(env, frisch) {
+  if (!frisch && cache.wert && Date.now() - cache.zeit < 4000) return cache.wert;
+  const [c, d] = await Promise.all([datei(env, CONFIG), datei(env, DATEI)]);
+  const e = c.daten.draft;
+  cache = {zeit: Date.now(), wert: {e, d: d.daten, sha: d.sha}};
+  return cache.wert;
+}
+async function speichern(env, d, sha, nachricht) {
+  const r = await gh(env, DATEI, {method: "PUT", body: {message: nachricht, sha,
+    content: b64encode(JSON.stringify(d, null, 1) + "\n"), committer: {name: "sglde-draft", email: "41898282+github-actions[bot]@users.noreply.github.com"}}});
+  if (r.status === 409 || r.status === 422) return false; // jemand war schneller -> neu laden und nochmal
+  if (!r.ok) throw new Error("Speichern fehlgeschlagen: " + r.status + " " + (await r.text()).slice(0, 200));
+  cache.zeit = 0;
+  return true;
+}
+
+// ---------------------------------------------------------------- Spielerliste (Marktwerte von der KBL-Seite)
+let pool = {zeit: 0, liste: null};
+async function spieler(e, pid) {
+  if (!pool.liste || Date.now() - pool.zeit > 10 * 60000) {
+    const r = await fetch(e.spielerliste, {cf: {cacheTtl: 300}});
+    if (!r.ok) throw new Error("Spielerliste nicht erreichbar (" + r.status + ")");
+    const j = await r.json();
+    const karte = {};
+    j.spieler.forEach(z => karte[String(z[0])] = z);
+    pool = {zeit: Date.now(), liste: karte, stand: j.stand};
+  }
+  const z = pool.liste[String(pid)];
+  if (!z) return null;
+  return {pid: String(z[0]), name: (z[14] ? z[14] + " " : "") + z[1], verein: z[2], pos: POS[z[4]] || z[4], mw: z[5], mw_stand: pool.stand};
+}
+
+// ---------------------------------------------------------------- PIN
+async function hash(pin) {
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("sglde-draft:" + String(pin).trim()));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+}
+async function wer(env, m, pin) { // -> {manager: bool, admin: name|null}
+  const pins = JSON.parse(env.PINS || "{}"), h = await hash(pin);
+  let admin = null;
+  for (const [n, a] of Object.entries(pins.admin || {})) if (a === h) admin = n;
+  return {manager: !!m && (pins.manager || {})[m] === h, admin};
+}
+const fehlversuche = new Map();
+function gesperrt(ip) { const f = fehlversuche.get(ip); return f && f.n >= 8 && Date.now() - f.t < 10 * 60000; }
+function fehlschlag(ip) { const f = fehlversuche.get(ip) || {n: 0, t: 0}; f.n = Date.now() - f.t > 10 * 60000 ? 1 : f.n + 1; f.t = Date.now(); fehlversuche.set(ip, f); }
+
+// ---------------------------------------------------------------- Aktionen
+async function pickEintragen(env, e0, eingabe, von, alsAdmin) {
+  for (let versuch = 0; versuch < 4; versuch++) {
+    const {e, d, sha} = await laden(env, true);
+    const jetzt = Date.now();
+    let pick;
+    if (eingabe.manuell) {
+      const mn = eingabe.manuell;
+      const name = String(mn.name || "").trim().slice(0, 60), verein = String(mn.verein || "").trim().slice(0, 40);
+      if (!name) return {ok: false, fehler: "Name fehlt."};
+      pick = {m: eingabe.m, pid: null, name, verein, pos: String(mn.pos || "").slice(0, 3), mw: 0, manuell: true};
+    } else {
+      const s = await spieler(e, eingabe.pid);
+      if (!s) return {ok: false, fehler: "Spieler nicht in der Spielerliste."};
+      pick = Object.assign({m: eingabe.m, manuell: false}, s);
+    }
+    const p = DraftLogik.pruefen(e, d, pick, jetzt, alsAdmin);
+    if (!p.ok) return p;
+    const eintrag = Object.assign({nr: p.slot.nr, runde: p.slot.runde}, pick, {zeit: new Date(jetzt).toISOString(), von});
+    if (p.slot.verpasst) eintrag.nachgeholt = true;
+    d.picks = (d.picks || []).concat(eintrag).sort((a, b) => a.nr - b.nr);
+    const name = (e.namen && e.namen[pick.m]) || pick.m;
+    if (await speichern(env, d, sha, "Draft: Pick " + p.slot.nr + " " + name + " – " + pick.name + (von !== pick.m ? " (" + von + ")" : "")))
+      return {ok: true, pick: eintrag, warnung: p.warnung};
+  }
+  return {ok: false, fehler: "Gerade viel los – bitte nochmal versuchen."};
+}
+
+async function adminAktion(env, b, admin) {
+  for (let versuch = 0; versuch < 4; versuch++) {
+    const {e, d, sha} = await laden(env, true);
+    const jetzt = new Date().toISOString();
+    d.pausen = d.pausen || []; d.log = d.log || [];
+    let text;
+    if (b.aktion === "loeschen") {
+      const p = (d.picks || []).find(x => x.nr === +b.nr);
+      if (!p) return {ok: false, fehler: "Pick " + b.nr + " gibt es nicht."};
+      d.picks = d.picks.filter(x => x.nr !== +b.nr);
+      text = "Pick " + b.nr + " gelöscht (" + p.name + ")";
+    } else if (b.aktion === "pause") {
+      if (d.pausen.some(p => !p.bis)) return {ok: false, fehler: "Läuft schon eine Pause."};
+      d.pausen.push({von: jetzt, bis: null, grund: String(b.grund || "").slice(0, 100)});
+      text = "Clock pausiert";
+    } else if (b.aktion === "weiter") {
+      const p = d.pausen.find(x => !x.bis);
+      if (!p) return {ok: false, fehler: "Keine laufende Pause."};
+      p.bis = jetzt; text = "Clock läuft weiter";
+    } else if (b.aktion === "verknuepfen") {
+      const p = (d.picks || []).find(x => x.nr === +b.nr);
+      if (!p || !p.manuell) return {ok: false, fehler: "Pick " + b.nr + " ist kein manueller Spieler."};
+      const s = await spieler(e, b.pid);
+      if (!s) return {ok: false, fehler: "Spieler nicht in der Spielerliste."};
+      Object.assign(p, {pid: s.pid, kickbase_name: s.name, verein_jetzt: s.verein, pos: s.pos});
+      text = "Pick " + b.nr + " verknüpft mit " + s.name + " (bleibt 0 € und ohne Vereinsgrenze)";
+    } else {
+      return {ok: false, fehler: "Unbekannte Aktion."};
+    }
+    d.log.push({zeit: jetzt, admin, text});
+    if (await speichern(env, d, sha, "Draft (Admin " + admin + "): " + text)) return {ok: true, text};
+  }
+  return {ok: false, fehler: "Gerade viel los – bitte nochmal versuchen."};
+}
+
+export default {
+  async fetch(req, env) {
+    if (req.method === "OPTIONS") return new Response(null, {headers: cors(req)});
+    const url = new URL(req.url), ip = req.headers.get("CF-Connecting-IP") || "?";
+    try {
+      if (req.method === "GET" && url.pathname === "/stand") {
+        const {e, d} = await laden(env, false);
+        return antwort(req, {einstellungen: e, draft: d, jetzt: new Date().toISOString()});
+      }
+      if (req.method !== "POST") return antwort(req, {ok: false, fehler: "Nicht gefunden."}, 404);
+      if (gesperrt(ip)) return antwort(req, {ok: false, fehler: "Zu viele falsche PINs – in 10 Minuten nochmal."}, 429);
+      const b = await req.json().catch(() => ({}));
+      const w = await wer(env, b.m, b.pin);
+      if (url.pathname === "/anmelden") {
+        if (!w.manager && !w.admin) { fehlschlag(ip); return antwort(req, {ok: false, fehler: "PIN falsch."}, 403); }
+        return antwort(req, {ok: true, manager: w.manager, admin: w.admin});
+      }
+      if (url.pathname === "/pick") {
+        if (!w.manager && !w.admin) { fehlschlag(ip); return antwort(req, {ok: false, fehler: "PIN falsch."}, 403); }
+        if (!b.pid && !b.manuell) return antwort(req, {ok: false, fehler: "Kein Spieler gewählt."}, 400);
+        const r = await pickEintragen(env, null, b, w.manager ? b.m : "Admin " + w.admin, !w.manager && !!w.admin);
+        return antwort(req, r, r.ok ? 200 : 409);
+      }
+      if (url.pathname === "/admin") {
+        if (!w.admin) { fehlschlag(ip); return antwort(req, {ok: false, fehler: "Admin-PIN falsch."}, 403); }
+        const r = await adminAktion(env, b, w.admin);
+        return antwort(req, r, r.ok ? 200 : 409);
+      }
+      return antwort(req, {ok: false, fehler: "Nicht gefunden."}, 404);
+    } catch (err) {
+      return antwort(req, {ok: false, fehler: String(err.message || err)}, 500);
+    }
+  }
+};

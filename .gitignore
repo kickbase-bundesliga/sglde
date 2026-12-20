@@ -11,3 +11,5 @@ api_dump/
 *.zip
 __pycache__/
 *.pyc
+config/draft_pins.txt
+config/draft_pins_secret.json

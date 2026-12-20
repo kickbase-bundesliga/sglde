@@ -43,7 +43,9 @@
         "anzahl": 1
       }
     ],
-    "keine_abgabe_st": [14],
+    "keine_abgabe_st": [
+      14
+    ],
     "_keine_abgabe": "Ohne Abgabepflicht: diese Spieltage (ST 14 = Softreset/Redraft) und der letzte Spieltag der Saison.",
     "nur_an_markt": true,
     "_markt": "Verkauf an einen Mitmanager zaehlt nicht -> es muss ein anderer Spieler aus der Auswahl an den Markt.",
@@ -76,5 +78,69 @@
   },
   "_admin_hinweis": "WaveDaBreaker ist Liga-Admin, spielt aber mit und zaehlt normal. admin_ids nur fuer Accounts, die NICHT gewertet werden.",
   "transfers_ab": "2026-08-01",
-  "_transfers_ab_hinweis": "Transfers vor diesem Datum (Vorsaison) werden ignoriert. Muss vor dem Draft liegen."
+  "_transfers_ab_hinweis": "Transfers vor diesem Datum (Vorsaison) werden ignoriert. Muss vor dem Draft liegen.",
+  "draft": {
+    "_hinweis": "Rueckrunden-Draft 26/27. Picks laufen ueber die Webseite (draft.html) und den Cloudflare Worker. Zeiten in UTC (12:00 deutsche Zeit = 11:00Z im Winter).",
+    "name": "Draft Rückrunde 26/27",
+    "start": "2027-01-03T11:00:00Z",
+    "budget": 160000000,
+    "budget_hart": false,
+    "_budget_hart": "false = ueber dem Budget picken ist erlaubt (Warnung), true = Pick wird abgelehnt",
+    "runden": 11,
+    "snake": true,
+    "max_je_verein": 2,
+    "clock_stunden": 3,
+    "clock_von": 8,
+    "clock_bis": 22,
+    "_clock": "Uhr laeuft nur von clock_von bis clock_bis Uhr (deutsche Zeit). Zeit abgelaufen -> der Naechste ist dran, der Verpasser darf jederzeit nachpicken.",
+    "reihenfolge": [
+      "prof",
+      "63108",
+      "2256286",
+      "1403991",
+      "2179845",
+      "2092757",
+      "1646647",
+      "1579476",
+      "2259396",
+      "1487878",
+      "1998175",
+      "1888476",
+      "1589078",
+      "1062745",
+      "2582819",
+      "1478741",
+      "1787875",
+      "841764"
+    ],
+    "_reihenfolge": "VORLAEUFIG: umgekehrte Tabelle nach ST 14 (Stand 19.12. abends, vorlaeufig) - vor dem Start pruefen. 'prof' = Prof (ersetzt Yannick, Kickbase-ID noch unbekannt).",
+    "namen": {
+      "63108": "WaveDaBreaker",
+      "2256286": "Charco8",
+      "1403991": "Cello",
+      "2179845": "Zügi",
+      "2092757": "Gandalf der Grüne",
+      "1646647": "Baumann",
+      "1579476": "kianrm9",
+      "2259396": "Oli",
+      "1487878": "Poeti",
+      "1998175": "JayL",
+      "1888476": "Maxin",
+      "1589078": "Freezy",
+      "1062745": "mircodinho",
+      "2582819": "Baumhaus",
+      "1478741": "Rooth",
+      "1787875": "OligarchenRonny",
+      "841764": "Hasan",
+      "prof": "Prof"
+    },
+    "worker_url": "",
+    "_worker_url": "Adresse des Cloudflare Workers, z. B. https://sglde-draft.<name>.workers.dev - leer = Seite nur lesend",
+    "spielerliste": "https://kickbase-bundesliga.github.io/data/marktwerte/bundesliga.json",
+    "admins": [
+      "1487878",
+      "63108"
+    ],
+    "_admins": "Nur Anzeige; Admin-Rechte kommen vom Admin-PIN im Worker."
+  }
 }

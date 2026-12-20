@@ -14,8 +14,11 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kickbase import ORDNER  # noqa: E402
 from sglde_auswerten import auswerten  # noqa: E402
+from sglde_draft import draft_daten  # noqa: E402
 
 VORLAGE = os.path.join(ORDNER, "scripts", "sglde_vorlage.html")
+DRAFT_VORLAGE = os.path.join(ORDNER, "scripts", "sglde_draft_vorlage.html")
+LOGIK = os.path.join(ORDNER, "scripts", "draft_logik.js")
 BILDER = os.path.join(ORDNER, "liga", "bilder")
 ZIEL = os.path.join(ORDNER, "liga", "webseite")
 MIME = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp",
@@ -70,9 +73,12 @@ def eingebettete_bilder(daten, max_bytes=1000000):
     return karte
 
 
-def bauen(daten, bilder_karte):
-    with open(VORLAGE, encoding="utf-8") as f:
+def bauen(daten, bilder_karte, vorlage=VORLAGE):
+    with open(vorlage, encoding="utf-8") as f:
         html = f.read()
+    if "/*__LOGIK__*/" in html:
+        with open(LOGIK, encoding="utf-8") as f:
+            html = html.replace("/*__LOGIK__*/", f.read().replace("</", "<\\/"), 1)
     roh = json.dumps(daten, ensure_ascii=False, separators=(",", ":"), default=str)
     roh = roh.replace("</", "<\\/")  # kein vorzeitiges </script>
     html = html.replace("/*__DATEN__*/null", roh, 1)
@@ -82,6 +88,9 @@ def bauen(daten, bilder_karte):
 
 def main():
     daten = auswerten()
+    draft = draft_daten(daten, mit_spielerliste="--ohne-spielerliste" not in sys.argv)
+    if draft:
+        daten["draft_reiter"] = "Draft"
     os.makedirs(ZIEL, exist_ok=True)
     # Webseite mit Bilderordner
     ziel_bilder = os.path.join(ZIEL, "bilder")
@@ -92,11 +101,20 @@ def main():
     with open(os.path.join(ZIEL, "index.html"), "w", encoding="utf-8") as f:
         f.write(KOPF + bauen(daten, {}) + FUSS)
     print("Webseite:", os.path.join(ZIEL, "index.html"))
+    if draft:
+        with open(os.path.join(ZIEL, "draft.html"), "w", encoding="utf-8") as f:
+            f.write(KOPF + bauen(draft, {}, DRAFT_VORLAGE) + FUSS)
+        print("Draft-Seite:", os.path.join(ZIEL, "draft.html"))
     if "--vorschau" in sys.argv:
         pfad = os.path.join(ORDNER, "liga", "vorschau.html")
         with open(pfad, "w", encoding="utf-8") as f:
             f.write(bauen(daten, eingebettete_bilder(daten)))
         print("Vorschau (eine Datei):", pfad)
+        if draft:
+            pfad = os.path.join(ORDNER, "liga", "vorschau_draft.html")
+            with open(pfad, "w", encoding="utf-8") as f:
+                f.write(KOPF + bauen(draft, eingebettete_bilder(daten), DRAFT_VORLAGE) + FUSS)
+            print("Draft-Vorschau (eine Datei):", pfad)
 
 
 if __name__ == "__main__":

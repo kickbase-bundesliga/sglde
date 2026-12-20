@@ -164,6 +164,7 @@ const merken = (k, v) => { try { localStorage.setItem("sglde_" + k, JSON.stringi
 const REITER = [
   ["uebersicht", "Übersicht"], ["tabelle", "Tabelle"], ["abgaben", "Abgabeliste"], ["bumstabelle", "Bumstabelle"],
   ["manager", "Manager"], ["transfers", "Transfers"], ["aufstellungen", "Aufstellungen"], ["regeln", "Regeln"]];
+if (D.draft_reiter) REITER.splice(1, 0, ["draft", D.draft_reiter]);
 const ansicht = {};
 
 // ------------------------------------------------------------ Kopf
@@ -173,7 +174,7 @@ function kopf() {
   document.getElementById("titel").textContent = D.liga.name;
   const st = fertig.length ? `Stand nach ${fertig[fertig.length - 1]}. Spieltag` : "Saison noch nicht gestartet";
   document.getElementById("unter").textContent = `Hinrunde 26/27 · Spieltag ${D.spieltage.von}–${D.spieltage.bis} · ${st}` + (D.spieltage.laufend.length ? ` · ${D.spieltage.laufend[0]}. Spieltag läuft` : "");
-  document.getElementById("reiter").innerHTML = REITER.map(([k, t]) => `<a href="#${k}" data-k="${k}">${t}</a>`).join("");
+  document.getElementById("reiter").innerHTML = REITER.map(([k, t]) => `<a href="${k === "draft" ? "draft.html" : "#" + k}" data-k="${k}">${t}</a>`).join("");
   document.getElementById("fuss").textContent = "Daten: Kickbase · aktualisiert " + datum(D.erstellt) + " · Aufstellungen und Punkte nur abgeschlossener Spieltage, außer markiert.";
 }
 
