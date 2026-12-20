@@ -259,7 +259,7 @@ function kopf() {
 }
 function unterzeile(st) {
   const s = Date.parse(E.start);
-  document.getElementById("unter").textContent = `${D.liga.name} · Snake, ${E.runden} Runden · ${mio(E.budget, 0)} Budget · ${E.clock_stunden} h je Pick (Uhr läuft ${E.clock_von}–${E.clock_bis} Uhr) · Start ${zeitText(s)}`;
+  document.getElementById("unter").textContent = `${D.liga.name} · Snake, ${E.runden} Runden · ${mio(E.budget, 0)} Budget${E.minus_quote != null && !E.budget_hart ? ` (Minus bis ${Math.round(E.minus_quote * 100)} % des Kaderwerts)` : ""} · ${E.clock_stunden} h je Pick (Uhr läuft ${E.clock_von}–${E.clock_bis} Uhr) · Start ${zeitText(s)}`;
 }
 
 // ------------------------------------------------------------ Clock
@@ -375,7 +375,7 @@ function spielerListe() {
     if (ansicht.nurStern && !sterne.includes(p.pid)) return false;
     if (ansicht.nurMoeglich && fuer) {
       if (DraftLogik.vereinsZahl(DR, fuer, p.verein) >= (E.max_je_verein || 2)) return false;
-      if (E.budget_hart && aus + p.mw > E.budget) return false;
+      if (p.mw > DraftLogik.spielraum(E, DR, fuer)) return false;
     }
     return true;
   });
@@ -400,14 +400,15 @@ function spielerListe() {
   h += `<div class="scroll"><table class="liste"><thead><tr><th></th>` + SPALTEN.map(([k, t, num]) =>
     `<th data-sort="${k}" class="${num ? "r" : ""} ${sk === k ? "akt" : ""}">${t}${sk === k ? (sr > 0 ? " ▲" : " ▼") : ""}</th>`).join("") + `<th></th></tr></thead><tbody>` +
     l.map(p => { const w = weg[p.pid]; const voll = fuer && DraftLogik.vereinsZahl(DR, fuer, p.verein) >= (E.max_je_verein || 2);
+      const zuTeuer = fuer && p.mw > DraftLogik.spielraum(E, DR, fuer);
       return `<tr class="${w ? "weg" : ""}"><td><button class="stern ${sterne.includes(p.pid) ? "an" : ""}" data-stern="${p.pid}" title="Merkliste">★</button></td>
       <td class="sname"><strong>${esc(p.name)}</strong>${w ? ` <span class="leise klein">→ ${esc(name(w.m))}</span>` : ""}</td>
       <td>${vlogo(p.verein)} ${esc(p.verein)}${voll && !w ? ` <span class="warn klein" title="schon ${E.max_je_verein} Spieler dieses Vereins">voll</span>` : ""}</td>
-      <td>${posTag(p.pos)}</td><td class="r zahl">${mio(p.mw)}</td>
+      <td>${posTag(p.pos)}</td><td class="r zahl ${zuTeuer && !w ? "schlecht" : ""}" ${zuTeuer && !w ? `title="zu teuer – über der Minus-Grenze"` : ""}>${mio(p.mw)}</td>
       <td class="r zahl ${p.d7 > 0 ? "gut" : p.d7 < 0 ? "schlecht" : ""}">${p.d7 == null ? "–" : (p.d7 > 0 ? "+" : "") + mio(p.d7)}</td>
       <td class="r zahl">${fmt(p.tp)}</td><td class="r zahl">${fmt(p.ap)}</td><td class="r zahl">${p.l5 == null ? "–" : fmt(p.l5)}</td>
       <td class="r zahl leise">${fmt(p.e)}</td><td class="r zahl leise">${fmt(p.s11)}</td>
-      <td class="r">${E.worker_url && !w ? `<button class="klein ${d && !voll ? "haupt" : ""}" data-pick="${p.pid}" ${d && !voll ? "" : "disabled"}>Pick</button>` : ""}</td></tr>`; }).join("") +
+      <td class="r">${E.worker_url && !w ? `<button class="klein ${d && !voll && !zuTeuer ? "haupt" : ""}" data-pick="${p.pid}" ${d && !voll && !zuTeuer ? "" : "disabled"}>Pick</button>` : ""}</td></tr>`; }).join("") +
     `</tbody></table></div>${gesamt > l.length ? `<p style="text-align:center"><button data-akt="mehr">Weitere ${Math.min(100, gesamt - l.length)} zeigen</button></p>` : ""}
     <p class="hinweis">Punkte, Ø, Einsätze, Startelf: Bundesliga-Saison 26/27 bis zum letzten Spieltag (Kickbase). „Ø letzte 5“: nur Spieler, die in der SGLDE schon in einem Kader standen.</p></section>`;
   h += `<aside class="stapel" style="display:grid;gap:14px">${fuer ? kaderKarte(fuer, true) : `<section class="tafel"><h3>Mein Kader</h3><p class="hinweis">Anmelden, dann siehst du hier deinen Kader, das Restbudget und die belegten Vereine.</p></section>`}</aside></div>`;
@@ -417,18 +418,19 @@ function spielerListe() {
 // ------------------------------------------------------------ Budget & Kader
 function kaderKarte(m, gross) {
   const k = DraftLogik.kader(DR, m).slice().sort((a, b) => a.nr - b.nr), aus = DraftLogik.ausgaben(DR, m), rest = E.budget - aus;
-  const proz = Math.min(100, aus / E.budget * 100);
+  const proz = Math.min(100, aus / (isFinite(DraftLogik.grenze(E)) ? DraftLogik.grenze(E) : E.budget) * 100);
   const vz = {}; k.forEach(p => { if (!p.manuell && p.verein) vz[p.verein] = (vz[p.verein] || 0) + 1; });
   const pz = {}; k.forEach(p => pz[p.pos] = (pz[p.pos] || 0) + 1);
   const meins = ich && !ich.admin && ich.m === m;
   return `<div class="karte ${meins ? "ich-karte" : ""}"><div class="kk">${mgr(m)}<span class="zahl ${rest < 0 ? "schlecht" : ""}">${mio(rest)}</span></div>
     <div class="budget ${rest < 0 ? "ueber" : ""}"><i style="width:${proz.toFixed(1)}%"></i></div>
-    <div class="leise klein" style="display:flex;justify-content:space-between"><span>${k.length}/${E.runden} Spieler · ${mio(aus)} ausgegeben</span><span>${POSL.map(p => `${p} ${pz[p] || 0}`).join(" · ")}</span></div>
+    ${isFinite(DraftLogik.grenze(E)) ? `<div class="klein" style="display:flex;justify-content:space-between;margin-bottom:2px"><span class="leise">${E.budget_hart ? "Budget-Grenze" : "max. Minus " + Math.round(E.minus_quote * 100) + " % vom Kaderwert"}${!E.budget_hart ? ` (jetzt ${mio(-E.minus_quote * aus)})` : ""}</span><span>noch möglich <strong class="zahl">${mio(Math.max(0, DraftLogik.spielraum(E, DR, m)))}</strong></span></div>` : ""}
+    <div class="leise klein" style="display:flex;justify-content:space-between"><span>${k.length}/${E.runden} Spieler · Kaderwert ${mio(aus)}</span><span>${POSL.map(p => `${p} ${pz[p] || 0}`).join(" · ")}</span></div>
     <div class="kz" style="margin-top:8px">${k.map(p => `<span class="leise zahl">${p.runde}.</span><span>${posTag(p.pos)} ${esc(p.name)}${p.manuell ? ` <em class="leise">manuell</em>` : ""} <span class="leise klein">${esc(p.verein || "")}</span></span><span class="mw">${p.manuell ? "0 €" : mio(p.mw)}</span>`).join("") || `<span></span><span class="leise">noch kein Spieler</span><span></span>`}</div>
     ${Object.keys(vz).length ? `<div class="vereine">${Object.entries(vz).sort((a, b) => b[1] - a[1]).map(([v, n]) => `<span class="${n >= (E.max_je_verein || 2) ? "voll" : ""}">${esc(v)} ${n}/${E.max_je_verein || 2}</span>`).join("")}</div>` : ""}</div>`;
 }
 function kaderSeite() {
-  return `<p class="hinweis" style="margin-top:0">Budget ${mio(E.budget, 0)} je Manager${E.budget_hart ? " (darf nicht überschritten werden)" : " – Überschreiten ist beim Draft erlaubt, rot markiert"}. Manuell eingetragene Spieler kosten 0 € und zählen nicht zur Vereinsgrenze (max. ${E.max_je_verein} je Verein).</p>
+  return `<p class="hinweis" style="margin-top:0">Budget ${mio(E.budget, 0)} je Manager${E.budget_hart ? " (darf nicht überschritten werden)" : E.minus_quote != null ? ` – ins Minus darf man bis ${Math.round(E.minus_quote * 100)} % des Kaderwerts (Kickbase-Regel), d. h. Kaderwert höchstens ${mio(DraftLogik.grenze(E))}` : " – Überschreiten ist beim Draft erlaubt, rot markiert"}. Kaderwert = Marktwerte zum Zeitpunkt des Picks. Manuell eingetragene Spieler kosten 0 € und zählen nicht zur Vereinsgrenze (max. ${E.max_je_verein} je Verein).</p>
     <div class="karten">${E.reihenfolge.map(m => kaderKarte(m)).join("")}</div>`;
 }
 
@@ -491,7 +493,7 @@ function pickDialog(pid) {
     <p class="leise klein" style="margin-top:0">${esc(name(d.m))} · Runde ${d.slot.runde}${d.slot.verpasst ? " · nachgeholt" : ""}</p>
     <div class="tafel" style="display:grid;gap:4px;margin:10px 0"><strong style="font-size:1.15rem">${esc(p.name)}</strong><span>${posTag(p.pos)} ${vlogo(p.verein)} ${esc(p.vname || p.verein)}</span>
       <span class="zahl">${mio(p.mw)} <span class="leise klein">(Wert wird beim Pick festgeschrieben)</span></span></div>
-    <p class="klein">Restbudget danach: <strong class="zahl ${rest < 0 ? "schlecht" : ""}">${mio(rest)}</strong>${rest < 0 && !E.budget_hart ? " – über dem Budget" : ""}</p>
+    <p class="klein">Kontostand danach: <strong class="zahl ${rest < 0 ? "schlecht" : ""}">${mio(rest)}</strong>${rest < 0 && E.minus_quote != null ? ` – erlaubt bis ${mio(-E.minus_quote * (DraftLogik.ausgaben(DR, d.m) + p.mw))} (${Math.round(E.minus_quote * 100)} % vom Kaderwert)` : ""}</p>
     <div class="knoepfe"><button data-akt="schliessen">Abbrechen</button><button class="haupt" data-akt="pickOk" data-pid="${p.pid}">Verbindlich picken</button></div>`);
 }
 function manuellDialog() {

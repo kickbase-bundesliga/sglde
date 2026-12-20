@@ -86,6 +86,8 @@
     "budget": 160000000,
     "budget_hart": false,
     "_budget_hart": "false = ueber dem Budget picken ist erlaubt (Warnung), true = Pick wird abgelehnt",
+    "minus_quote": 0.33,
+    "_minus_quote": "Kickbase-Regel: Kontostand darf bis minus 33 % des Kaderwerts gehen (Kaderwert = Marktwerte der gedrafteten Spieler beim Pick). Bei 160 Mio. Budget -> Kaderwert max. 238,8 Mio. null = unbegrenzt.",
     "runden": 11,
     "snake": true,
     "max_je_verein": 2,
