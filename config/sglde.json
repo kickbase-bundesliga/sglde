@@ -113,7 +113,7 @@
       "1787875",
       "841764"
     ],
-    "_reihenfolge": "VORLAEUFIG: umgekehrte Tabelle nach ST 14 (Stand 19.12. abends, vorlaeufig) - vor dem Start pruefen. 'prof' = Prof (ersetzt Yannick, Kickbase-ID noch unbekannt).",
+    "_reihenfolge": "Umgekehrte Tabelle nach ST 14 (vom Nutzer bestaetigt); Prof uebernimmt Yannicks Platz. Wird nach der endgueltigen ST-14-Abrechnung (20.12. abends) noch einmal geprueft.",
     "namen": {
       "63108": "WaveDaBreaker",
       "2256286": "Charco8",
@@ -139,7 +139,10 @@
     "spielerliste": "https://kickbase-bundesliga.github.io/data/marktwerte/bundesliga.json",
     "admins": [
       "1487878",
-      "63108"
+      "63108",
+      "1062745",
+      "1478741",
+      "1646647"
     ],
     "_admins": "Nur Anzeige; Admin-Rechte kommen vom Admin-PIN im Worker."
   }

@@ -33,7 +33,7 @@ committen und pushen (oder Claude Bescheid geben). Die Seite wird automatisch ne
 ## PINs
 - `draft_pins.txt` = Liste zum Verteilen (jeder Manager bekommt nur seinen PIN, z. B. per Discord-DM).
   Nie ins Repo – ist per `.gitignore` gesperrt.
-- Admin-PINs (Poeti, Wave): können für jeden Manager picken (wenn er dran ist oder verpasst hat),
+- Admin-PINs (Poeti, Wave, Mirco, Roth, Baumann): können für jeden Manager picken (wenn er dran ist oder verpasst hat),
   Picks löschen, die Clock pausieren und manuelle Spieler mit Kickbase-Spielern verknüpfen.
 - PIN verloren: `python scripts/draft_pins.py --neu <manager-id>` → neuen Inhalt von
   `config/draft_pins_secret.json` als Secret `PINS` in Cloudflare ersetzen.
