@@ -373,7 +373,7 @@ function managerSeite() {
       <div class="kz"><div class="bez">Abgaben</div><div class="wert zahl">${bt.anzahl || 0}</div></div>
       <div class="kz"><div class="bez">Kaderwert</div><div class="wert zahl">${mio(t.tv)}</div></div>
       <div class="kz"><div class="bez">Transfergewinn</div><div class="wert zahl" style="color:var(--${(b.gewinn || 0) >= 0 ? "gut" : "schlecht"})">${mio(b.gewinn)}</div></div>
-    </div></section><div class="raster">`;
+    </div></section>` + histGrafik(u) + `<div class="raster">`;
   // Spieltage im Verlauf
   const sieger = s => Math.max(...Object.keys(D.manager).map(x => D.verlauf[x].mdp[s] || 0));
   const maxW = Math.max(1, ...fertig.map(sieger));
@@ -442,16 +442,13 @@ function aufstellungen() {
 }
 
 // ------------------------------------------------------------ Historie
-function historie() {
+const HIST_FARBEN = ["#7fa6c9", "#74b77a", "#b48ad1", "#e39a5c", "#c9b052", "#d9705e"];
+function histDaten(mitAktuell) {
   const H = D.historie;
-  if (!H) return `<section class="tafel"><p class="leise">Keine Historie hinterlegt.</p></section>`;
-  const logo = BILDER.logo || (D.liga.logo ? "bilder/" + D.liga.logo : "");
-  const mitAktuell = ansicht.hAktuell !== false;
   const tabAkt = D.tabellen[letzterST] || [];
   const aktPunkte = {}; tabAkt.forEach(t => aktPunkte[t.i] = t.sp);
   const saisons = H.saisons.slice();
   if (mitAktuell) saisons.push({k: "akt", name: "26/27", art: fertig.includes(D.spieltage.bis) ? "Saison 26/27" : `Saison 26/27 · läuft (nach ${letzterST}. ST)`, laeuft: !fertig.includes(D.spieltage.bis)});
-  const SF = ["#7fa6c9", "#74b77a", "#b48ad1", "#e39a5c", "#c9b052", "#d9705e"];
   // Zeilen: historische Manager + aktuelle ohne Historie
   const zeilen = H.manager.map(m => ({name: m.name, id: m.id, punkte: m.punkte.slice()}));
   const bekannt = new Set(zeilen.map(z => z.id).filter(Boolean));
@@ -465,6 +462,46 @@ function historie() {
   zeilen.forEach(z => { z.plaetze = plaetze.map(p => p.k.get(z) || null); const fix = z.plaetze.filter((p, i) => !saisons[i].laeuft); z.siege = fix.filter(p => p === 1).length; z.podium = fix.filter(p => p && p <= 3).length; });
   // ewige Platzierung nach Gesamtpunkten
   zeilen.slice().sort((a, b) => b.gesamt - a.gesamt).forEach((z, i) => z.ewig = i + 1);
+  return {saisons, zeilen, plaetze};
+}
+
+function histGrafik(u) {
+  if (!D.historie) return "";
+  const {saisons, zeilen, plaetze} = histDaten(true);
+  const z = zeilen.find(x => x.id === u);
+  if (!z || !z.plaetze.some(Boolean)) return "";
+  const W = 640, Hh = 210, L = 40, R = 40, T = 22, B = 40;
+  const maxN = Math.max(...plaetze.map(p => p.n));
+  const x = i => L + (saisons.length === 1 ? 0 : i * (W - L - R) / (saisons.length - 1));
+  const y = pl => T + (pl - 1) * (Hh - T - B) / (maxN - 1);
+  let svg = `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Platzierung je Runde">`;
+  [1, 3, 6, 9, 12, 15, 18].filter(v => v <= maxN).forEach(v => svg += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--linie)" stroke-width="1"${v === 3 ? ' stroke-dasharray="4 3"' : ""}/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v}.</text>`);
+  saisons.forEach((s, i) => svg += `<text x="${x(i)}" y="${Hh - 18}" text-anchor="middle">${esc(s.name)}${s.laeuft ? "*" : ""}</text><text x="${x(i)}" y="${Hh - 5}" text-anchor="middle" style="font-size:9px">${plaetze[i].n} Mgr.</text>`);
+  // Linie in Stuecken (Luecken = nicht dabei)
+  let stueck = [];
+  const linien = [];
+  z.plaetze.forEach((pl, i) => { if (pl) stueck.push([x(i), y(pl)]); else { if (stueck.length) linien.push(stueck); stueck = []; } });
+  if (stueck.length) linien.push(stueck);
+  linien.forEach(l => { if (l.length > 1) svg += `<polyline points="${l.map(p => p.join(",")).join(" ")}" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/>`; });
+  z.plaetze.forEach((pl, i) => { if (!pl) return;
+    const f = pl === 1 ? "#c9b052" : pl === 2 ? "#b8b8b0" : pl === 3 ? "#b07a4a" : "var(--flaeche)";
+    svg += `<circle cx="${x(i)}" cy="${y(pl)}" r="${pl <= 3 ? 9 : 7}" fill="${f}" stroke="var(--gold)" stroke-width="2"${saisons[i].laeuft ? ' stroke-dasharray="3 2"' : ""}><title>${esc(saisons[i].name)}: ${pl}. Platz · ${fmt(z.punkte[i])} Punkte</title></circle>
+      <text x="${x(i)}" y="${y(pl) - 13}" text-anchor="middle" style="fill:var(--text);font-weight:600">${pl}.</text>`; });
+  svg += `</svg>`;
+  const fix = z.plaetze.filter((p, i) => p && !saisons[i].laeuft);
+  const bester = fix.length ? Math.min(...fix) : null;
+  return `<section class="tafel"><div class="kopfzeile"><h3 style="margin:0">SGLDE-Historie</h3><span class="leise klein">${z.name !== name(u) ? `als „${esc(z.name)}“ · ` : ""}${z.runden} Runden · ${fmt(z.gesamt)} Punkte gesamt · ewiger Platz ${z.ewig}</span></div>
+    <div class="diagramm">${svg}</div>
+    <p class="hinweis" style="margin-bottom:0">Platzierung je Runde (oben = besser). ${bester ? `Beste Platzierung: ${bester}.` : ""} ${z.siege ? `${z.siege}× Rundensieg.` : ""} 25/26 = ganze Saison mit 17 Managern${saisons.some(s => s.laeuft) ? ", * = laufende Saison" : ""}. <a href="#historie">Zur Historie</a></p></section>`;
+}
+
+function historie() {
+  const H = D.historie;
+  if (!H) return `<section class="tafel"><p class="leise">Keine Historie hinterlegt.</p></section>`;
+  const logo = BILDER.logo || (D.liga.logo ? "bilder/" + D.liga.logo : "");
+  const mitAktuell = ansicht.hAktuell !== false;
+  const {saisons, zeilen, plaetze} = histDaten(mitAktuell);
+  const SF = HIST_FARBEN;
   const filter = ansicht.hFilter || "alle";
   let liste = zeilen.filter(z => filter === "alle" || (filter === "aktiv" ? z.aktiv : !z.aktiv));
   const [sk, sr] = ansicht.hSort || ["gesamt", -1];
