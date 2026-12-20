@@ -20,7 +20,7 @@ DATEN = os.path.join(ORDNER, "liga", "daten")
 DRAFT = os.path.join(ORDNER, "draft", "draft.json")
 REITER = [["uebersicht", "Übersicht"], ["draft", "Draft"], ["tabelle", "Tabelle"], ["abgaben", "Abgabeliste"],
           ["bumstabelle", "Bumstabelle"], ["manager", "Manager"], ["transfers", "Transfers"],
-          ["aufstellungen", "Aufstellungen"], ["regeln", "Regeln"]]
+          ["aufstellungen", "Aufstellungen"], ["historie", "Historie"], ["regeln", "Regeln"]]
 
 
 def _lesen(pfad, standard=None):

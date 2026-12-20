@@ -1,0 +1,35 @@
+{
+  "_hinweis": "Historie der SGLDE ab HR 23/24 (Quelle: Excel-Uebersicht des Nutzers, 20.12.2026). Werte = Gesamtpunkte je Runde, 0 = nicht dabei. 25/26 wurde als eine Saison mit 17 Managern ohne Wechsel gespielt. 'id' = aktuelle Kickbase-ID (fuer Profilbild), null = nicht mehr dabei. Die laufende Saison 26/27 kommt automatisch aus der aktuellen Tabelle dazu.",
+  "saisons": [
+    {"k": "hr2324", "name": "HR 23/24", "art": "Hinrunde"},
+    {"k": "rr2324", "name": "RR 23/24", "art": "Rückrunde"},
+    {"k": "hr2425", "name": "HR 24/25", "art": "Hinrunde"},
+    {"k": "rr2425", "name": "RR 24/25", "art": "Rückrunde"},
+    {"k": "s2526", "name": "25/26", "art": "Gesamte Saison (17 Manager)"}
+  ],
+  "manager": [
+    {"name": "Cello", "id": "1403991", "punkte": [12802, 17373, 16355, 18132, 29829]},
+    {"name": "Hasan", "id": "841764", "punkte": [15319, 17719, 12200, 18082, 30621]},
+    {"name": "Maxin", "id": "1888476", "punkte": [15522, 17742, 13415, 16680, 30015]},
+    {"name": "Mirco", "id": "1062745", "punkte": [15586, 16736, 14100, 16845, 29006]},
+    {"name": "Ronny", "id": "1787875", "punkte": [14546, 16995, 11767, 17279, 31238]},
+    {"name": "Julian", "id": "2092757", "punkte": [13907, 15187, 14512, 17604, 26643]},
+    {"name": "Roth", "id": "1478741", "punkte": [13618, 15725, 14763, 17012, 26450]},
+    {"name": "Wave", "id": "63108", "punkte": [14162, 16066, 12818, 15448, 25886]},
+    {"name": "Freezy", "id": "1589078", "punkte": [11873, 16610, 13766, 15250, 25361]},
+    {"name": "Domi", "id": null, "punkte": [15830, 13773, 10483, 15275, 23992]},
+    {"name": "Yannick", "id": "1385068", "punkte": [10940, 13921, 10984, 17166, 25540]},
+    {"name": "Kian", "id": "1579476", "punkte": [15428, 13095, 11518, 11912, 22322]},
+    {"name": "Sezmu", "id": "1646647", "punkte": [0, 17472, 11552, 16550, 26915]},
+    {"name": "Jay", "id": "1998175", "punkte": [13086, 14346, 13226, 14363, 0]},
+    {"name": "Carsten", "id": null, "punkte": [12329, 15064, 10695, 14857, 0]},
+    {"name": "Rames", "id": null, "punkte": [13206, 13630, 12570, 12578, 0]},
+    {"name": "Poeti", "id": "1487878", "punkte": [10929, 15186, 0, 0, 24689]},
+    {"name": "Oli", "id": "2259396", "punkte": [0, 0, 0, 0, 27928]},
+    {"name": "ChongTese", "id": null, "punkte": [12953, 13747, 0, 0, 0]},
+    {"name": "Charco", "id": "2256286", "punkte": [0, 0, 0, 0, 25879]},
+    {"name": "Dani", "id": null, "punkte": [0, 0, 0, 0, 25069]},
+    {"name": "Candywatt", "id": null, "punkte": [0, 0, 11147, 12401, 0]},
+    {"name": "Outback", "id": null, "punkte": [14507, 0, 4791, 0, 0]}
+  ]
+}

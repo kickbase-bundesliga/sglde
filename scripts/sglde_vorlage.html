@@ -119,6 +119,17 @@ button.an { background: var(--gold); color: var(--grund); border-color: var(--go
 .regel { border-bottom: 1px solid var(--linie); padding: 10px 0 }
 .regel summary { cursor: pointer; font-weight: 600 }
 .regel p, .regel ul { margin: 8px 0 0; max-width: 70ch }
+/* Historie */
+.medaille { display: inline-block; min-width: 1.7em; text-align: center; font: 700 .7rem var(--f-titel); border-radius: 3px; padding: 0 4px; margin-left: 4px; color: var(--leise); background: var(--flaeche2) }
+.medaille.m1 { background: #c9b052; color: #121210 } .medaille.m2 { background: #b8b8b0; color: #121210 } .medaille.m3 { background: #b07a4a; color: #121210 }
+.ehemalig td { color: var(--leise) }
+.ehemalig .mgr img { filter: grayscale(.6); opacity: .8 }
+.stapelbalken { display: flex; height: 10px; width: 160px; background: var(--flaeche2); border-radius: 2px; overflow: hidden }
+.stapelbalken i { display: block; height: 100% }
+.podeste { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)) }
+.podest { background: var(--flaeche2); border-radius: 6px; padding: 12px; display: grid; gap: 6px; border-top: 3px solid var(--sf, var(--gold)) }
+.podest .z { display: grid; grid-template-columns: 1.6em 1fr auto; gap: 8px; align-items: center; font-size: .9rem }
+th.sortierbar { cursor: pointer } th.sortierbar.akt { color: var(--gold) }
 footer { color: var(--leise); font-size: .8rem; margin-top: 36px }
 @media (max-width: 560px) { header.kopf img { width: 56px; height: 56px } .spl { width: 78px } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important } }
@@ -163,7 +174,7 @@ const merken = (k, v) => { try { localStorage.setItem("sglde_" + k, JSON.stringi
 
 const REITER = [
   ["uebersicht", "Übersicht"], ["tabelle", "Tabelle"], ["abgaben", "Abgabeliste"], ["bumstabelle", "Bumstabelle"],
-  ["manager", "Manager"], ["transfers", "Transfers"], ["aufstellungen", "Aufstellungen"], ["regeln", "Regeln"]];
+  ["manager", "Manager"], ["transfers", "Transfers"], ["aufstellungen", "Aufstellungen"], ["historie", "Historie"], ["regeln", "Regeln"]];
 if (D.draft_reiter) REITER.splice(1, 0, ["draft", D.draft_reiter]);
 const ansicht = {};
 
@@ -430,6 +441,72 @@ function aufstellungen() {
   return h + `</div></section>`;
 }
 
+// ------------------------------------------------------------ Historie
+function historie() {
+  const H = D.historie;
+  if (!H) return `<section class="tafel"><p class="leise">Keine Historie hinterlegt.</p></section>`;
+  const logo = BILDER.logo || (D.liga.logo ? "bilder/" + D.liga.logo : "");
+  const mitAktuell = ansicht.hAktuell !== false;
+  const tabAkt = D.tabellen[letzterST] || [];
+  const aktPunkte = {}; tabAkt.forEach(t => aktPunkte[t.i] = t.sp);
+  const saisons = H.saisons.slice();
+  if (mitAktuell) saisons.push({k: "akt", name: "26/27", art: fertig.includes(D.spieltage.bis) ? "Saison 26/27" : `Saison 26/27 · läuft (nach ${letzterST}. ST)`, laeuft: !fertig.includes(D.spieltage.bis)});
+  const SF = ["#7fa6c9", "#74b77a", "#b48ad1", "#e39a5c", "#c9b052", "#d9705e"];
+  // Zeilen: historische Manager + aktuelle ohne Historie
+  const zeilen = H.manager.map(m => ({name: m.name, id: m.id, punkte: m.punkte.slice()}));
+  const bekannt = new Set(zeilen.map(z => z.id).filter(Boolean));
+  if (mitAktuell) {
+    zeilen.forEach(z => z.punkte.push(z.id && aktPunkte[z.id] != null ? aktPunkte[z.id] : 0));
+    Object.keys(D.manager).forEach(u => { if (!bekannt.has(u) && aktPunkte[u] != null) zeilen.push({name: name(u), id: u, punkte: H.saisons.map(() => 0).concat(aktPunkte[u])}); });
+  }
+  zeilen.forEach(z => { z.gesamt = z.punkte.reduce((a, b) => a + b, 0); z.runden = z.punkte.filter(p => p > 0).length; z.aktiv = !!(z.id && D.manager[z.id]); });
+  // Platz je Saison
+  const plaetze = saisons.map((s, i) => { const l = zeilen.filter(z => z.punkte[i] > 0).sort((a, b) => b.punkte[i] - a.punkte[i]); const k = new Map(); l.forEach((z, r) => k.set(z, r + 1)); return {k, n: l.length, top: l.slice(0, 3), i}; });
+  zeilen.forEach(z => { z.plaetze = plaetze.map(p => p.k.get(z) || null); const fix = z.plaetze.filter((p, i) => !saisons[i].laeuft); z.siege = fix.filter(p => p === 1).length; z.podium = fix.filter(p => p && p <= 3).length; });
+  // ewige Platzierung nach Gesamtpunkten
+  zeilen.slice().sort((a, b) => b.gesamt - a.gesamt).forEach((z, i) => z.ewig = i + 1);
+  const filter = ansicht.hFilter || "alle";
+  let liste = zeilen.filter(z => filter === "alle" || (filter === "aktiv" ? z.aktiv : !z.aktiv));
+  const [sk, sr] = ansicht.hSort || ["gesamt", -1];
+  const wert = (z, k) => k === "name" ? z.name.toLowerCase() : k === "gesamt" ? z.gesamt : k === "runden" ? z.runden : k === "siege" ? z.siege * 100 + z.podium : z.punkte[+k] || 0;
+  liste.sort((a, b) => { const x = wert(a, sk), y = wert(b, sk); return (typeof x === "string" ? x.localeCompare(y) : x - y) * sr || b.gesamt - a.gesamt; });
+  const maxGes = Math.max(...zeilen.map(z => z.gesamt), 1);
+  const ava = z => { const b = z.aktiv ? bild(z.id) : logo; return b ? `<img src="${esc(b)}" alt="" loading="lazy">` : `<span class="ini">${esc(z.name.slice(0, 2))}</span>`; };
+  const kopfSort = (k, t, cls) => `<th class="sortierbar ${cls || ""} ${sk === String(k) ? "akt" : ""}" data-hsort="${k}">${t}${sk === String(k) ? (sr > 0 ? " ▲" : " ▼") : ""}</th>`;
+  // Kennzahlen
+  const halb = []; zeilen.forEach(z => H.saisons.forEach((s, i) => { if (s.k !== "s2526" && z.punkte[i] > 0) halb.push([z.punkte[i], z, s]); }));
+  halb.sort((a, b) => b[0] - a[0]);
+  const ganz = zeilen.filter(z => z.punkte[4] > 0).sort((a, b) => b.punkte[4] - a.punkte[4])[0];
+  const spitze = zeilen.slice().sort((a, b) => b.gesamt - a.gesamt)[0];
+  const meisteSiege = zeilen.slice().sort((a, b) => b.siege - a.siege || b.podium - a.podium)[0];
+  let h = `<div class="stapel"><section class="tafel"><div class="kopfzeile"><h2>Historie</h2><span class="leise klein">seit HR 23/24 · ${zeilen.length} Manager · ${saisons.length} Runden</span></div>
+    <div class="kennzahlen">
+      <div class="kz"><div class="bez">Ewiger Spitzenreiter</div><div class="wert zahl">${fmt(spitze.gesamt)}</div><span class="klein">${esc(spitze.name)}</span></div>
+      <div class="kz"><div class="bez">Meiste Rundensiege</div><div class="wert zahl">${meisteSiege.siege}×</div><span class="klein">${esc(meisteSiege.name)}</span></div>
+      <div class="kz"><div class="bez">Beste Halbserie</div><div class="wert zahl">${fmt(halb[0][0])}</div><span class="klein">${esc(halb[0][1].name)} <span class="leise">${esc(halb[0][2].name)}</span></span></div>
+      ${ganz ? `<div class="kz"><div class="bez">Beste ganze Saison</div><div class="wert zahl">${fmt(ganz.punkte[4])}</div><span class="klein">${esc(ganz.name)} <span class="leise">25/26</span></span></div>` : ""}
+      <div class="kz"><div class="bez">Dabei seit Beginn</div><div class="wert zahl">${zeilen.filter(z => z.runden === saisons.length || (z.punkte.slice(0, 5).every(p => p > 0))).length}</div><span class="leise klein">alle Runden ab HR 23/24</span></div>
+    </div></section>`;
+  // Ewige Tabelle
+  h += `<section class="tafel"><div class="kopfzeile"><h3 style="margin:0">Ewige Tabelle</h3><div class="wahl">
+      ${[["alle", "Alle"], ["aktiv", "Aktuell dabei"], ["ehemalig", "Ehemalige"]].map(([k, t]) => `<button data-hfilter="${k}" class="${filter === k ? "an" : ""}">${t}</button>`).join("")}
+      <button data-haktuell="1" class="${mitAktuell ? "an" : ""}" title="laufende Saison 26/27 einrechnen">mit 26/27</button></div></div>
+    <p class="hinweis" style="margin-top:0">Gesamtpunkte je Runde, klein der Platz in dieser Runde (Gold/Silber/Bronze = Top 3). 25/26 wurde als eine ganze Saison mit 17 Managern gespielt${mitAktuell ? ", 26/27 kommt live aus der aktuellen Tabelle" : ""}. Ehemalige mit SGLDE-Logo.</p>
+    <div class="scroll"><table><thead><tr><th>Pl.</th>${kopfSort("name", "Manager")}${saisons.map((s, i) => kopfSort(i, s.name + (s.laeuft ? "*" : ""), "r")).join("")}${kopfSort("gesamt", "Gesamt", "r")}${kopfSort("siege", "Siege", "r")}${kopfSort("runden", "Runden", "r")}<th>Anteil je Runde</th></tr></thead><tbody>` +
+    liste.map(z => `<tr class="${z.aktiv ? "klickbar" : "ehemalig"}" ${z.aktiv ? `data-mgr="${z.id}"` : ""}>
+      <td><span class="rang ${z.ewig === 1 ? "r1" : ""}">${z.ewig}</span></td>
+      <td><span class="mgr">${ava(z)}<span><strong>${esc(z.name)}</strong>${z.aktiv && name(z.id) !== z.name ? ` <span class="leise klein">${esc(name(z.id))}</span>` : ""}${!z.aktiv ? ` <span class="leise klein">ehemalig</span>` : ""}</span></span></td>
+      ${z.punkte.map((p, i) => `<td class="r zahl">${p ? fmt(p) + `<span class="medaille ${z.plaetze[i] <= 3 ? "m" + z.plaetze[i] : ""}">${z.plaetze[i]}.</span>` : `<span class="leise">–</span>`}</td>`).join("")}
+      <td class="r zahl"><strong>${fmt(z.gesamt)}</strong></td><td class="r zahl">${z.siege || "–"}${z.podium ? ` <span class="leise klein">(${z.podium}× Top 3)</span>` : ""}</td><td class="r zahl">${z.runden}</td>
+      <td><span class="stapelbalken" style="width:${Math.max(8, z.gesamt / maxGes * 160).toFixed(0)}px" title="${saisons.map((s, i) => s.name + ": " + fmt(z.punkte[i])).join(" · ")}">${z.punkte.map((p, i) => p ? `<i style="width:${(p / z.gesamt * 100).toFixed(1)}%;background:${SF[i % SF.length]}"></i>` : "").join("")}</span></td></tr>`).join("") +
+    `</tbody></table></div><div class="legende">${saisons.map((s, i) => `<span class="klein leise" style="display:inline-flex;align-items:center;gap:5px;margin-right:10px"><span class="punkt" style="background:${SF[i % SF.length]}"></span>${s.name}</span>`).join("")}</div>
+    ${saisons.some(s => s.laeuft) ? `<p class="hinweis">* läuft noch – Stand nach dem ${letzterST}. Spieltag, zählt noch nicht bei den Siegen.</p>` : ""}</section>`;
+  // Podeste je Runde
+  h += `<section class="tafel"><h3>Top 3 je Runde</h3><div class="podeste">` + saisons.map((s, i) => `<div class="podest" style="--sf:${SF[i % SF.length]}"><div class="kopfzeile" style="margin:0"><strong>${esc(s.name)}</strong><span class="leise klein">${esc(s.art)} · ${plaetze[i].n} Manager</span></div>
+      ${plaetze[i].top.map((z, r) => `<div class="z"><span class="medaille m${r + 1}">${r + 1}.</span><span class="mgr">${ava(z)}<span>${esc(z.name)}</span></span><span class="zahl">${fmt(z.punkte[i])}</span></div>`).join("")}</div>`).join("") + `</div></section></div>`;
+  return h;
+}
+
 // ------------------------------------------------------------ Regeln
 function regeln() {
   const r = D.regeln || {};
@@ -457,7 +534,7 @@ function regeln() {
 }
 
 // ------------------------------------------------------------ Steuerung
-const SEITEN = {uebersicht, tabelle, abgaben, bumstabelle, manager: managerSeite, transfers, aufstellungen, regeln};
+const SEITEN = {uebersicht, tabelle, abgaben, bumstabelle, manager: managerSeite, transfers, aufstellungen, historie, regeln};
 function zeigen() {
   let k = location.hash.slice(1); if (!SEITEN[k]) k = "uebersicht";
   document.querySelectorAll("#reiter a").forEach(a => a.classList.toggle("aktiv", a.dataset.k === k));
@@ -481,6 +558,10 @@ document.addEventListener("click", e => {
   const ha = e.target.closest("[data-hlalle]"); if (ha) { const a = ha.dataset.hlalle;
     ansicht.diaWahl = a === "alle" ? Object.keys(D.manager) : a === "keine" ? [] : (D.tabellen[letzterST] || []).slice(0, 5).map(t => t.i);
     merken("diaWahl", ansicht.diaWahl); zeigen(); return; }
+  const hs = e.target.closest("[data-hsort]"); if (hs) { const k = hs.dataset.hsort, alt = ansicht.hSort || ["gesamt", -1];
+    ansicht.hSort = alt[0] === k ? [k, -alt[1]] : [k, k === "name" ? 1 : -1]; zeigen(); return; }
+  const hf = e.target.closest("[data-hfilter]"); if (hf) { ansicht.hFilter = hf.dataset.hfilter; zeigen(); return; }
+  if (e.target.closest("[data-haktuell]")) { ansicht.hAktuell = ansicht.hAktuell === false; zeigen(); return; }
   if (e.target.id === "trMehr") { ansicht.trAnz = (ansicht.trAnz || 60) + 100; zeigen(); }
 });
 window.addEventListener("hashchange", () => { zeigen(); window.scrollTo(0, 0); });

@@ -88,6 +88,10 @@ def bauen(daten, bilder_karte, vorlage=VORLAGE):
 
 def main():
     daten = auswerten()
+    hist_pfad = os.path.join(ORDNER, "config", "historie.json")
+    if os.path.exists(hist_pfad):
+        with open(hist_pfad, encoding="utf-8") as f:
+            daten["historie"] = json.load(f)
     draft = draft_daten(daten, mit_spielerliste="--ohne-spielerliste" not in sys.argv)
     if draft:
         daten["draft_reiter"] = "Draft"
