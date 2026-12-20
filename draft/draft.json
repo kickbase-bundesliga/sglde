@@ -3,7 +3,7 @@
  "pausen": [
   {
    "von": "2026-12-20T09:11:15.763Z",
-   "bis": null,
+   "bis": "2026-12-20T09:11:17.250Z",
    "grund": "Einrichtungstest"
   }
  ],
@@ -12,6 +12,11 @@
    "zeit": "2026-12-20T09:11:15.763Z",
    "admin": "Poeti",
    "text": "Clock pausiert"
+  },
+  {
+   "zeit": "2026-12-20T09:11:17.250Z",
+   "admin": "Poeti",
+   "text": "Clock läuft weiter"
   }
  ]
 }
