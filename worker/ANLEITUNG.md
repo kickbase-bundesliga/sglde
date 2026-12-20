@@ -23,7 +23,7 @@ freie Spieler. Damit dort gepickt werden kann, braucht es einen kleinen **Cloudf
    - Typ *Secret*, Name `GITHUB_TOKEN`, Wert = Token aus Schritt 1
    - Typ *Secret*, Name `PINS`, Wert = kompletter Inhalt von `draft_pins_secret.json`
    → **Deploy**.
-5. Die Worker-Adresse kopieren (z. B. `https://sglde-draft.<dein-name>.workers.dev`).
+5. Die Worker-Adresse kopieren (hier `https://sglde-draft.stefan-poetukat.workers.dev`).
    Test im Browser: `<Adresse>/stand` muss JSON anzeigen.
 
 ## 3. Seite freischalten

@@ -134,7 +134,7 @@
       "841764": "Hasan",
       "prof": "Prof"
     },
-    "worker_url": "",
+    "worker_url": "https://sglde-draft.stefan-poetukat.workers.dev",
     "_worker_url": "Adresse des Cloudflare Workers, z. B. https://sglde-draft.<name>.workers.dev - leer = Seite nur lesend",
     "spielerliste": "https://kickbase-bundesliga.github.io/data/marktwerte/bundesliga.json",
     "admins": [
