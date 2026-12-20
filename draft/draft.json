@@ -25,6 +25,19 @@
    "manuell": true,
    "zeit": "2026-12-20T09:41:56.203Z",
    "von": "Admin Mirco"
+  },
+  {
+   "nr": 3,
+   "runde": 1,
+   "m": "2256286",
+   "pid": null,
+   "name": "Thomas Müller",
+   "verein": "FC Bayern München",
+   "pos": "ST",
+   "mw": 0,
+   "manuell": true,
+   "zeit": "2026-12-20T09:43:06.937Z",
+   "von": "Admin Mirco"
   }
  ],
  "pausen": [],
