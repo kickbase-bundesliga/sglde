@@ -51,5 +51,6 @@ committen und pushen (oder Claude Bescheid geben). Die Seite wird automatisch ne
 - `scripts/draft_logik.js` – Regeln (Snake, Clock, Vereinsgrenze, Budget); steckt in Seite und Worker.
 - `worker/draft_worker.js` – Worker-Quelle; `python scripts/worker_bauen.py` erzeugt `worker/worker_fertig.js`.
   Nach jeder Änderung an Logik oder Worker neu bauen und in Cloudflare neu einfügen.
+- MW-Update: Picks ab 22:04 Uhr (Config `mw_update`) bekommen den alten MW als vorläufig (`mw_vorlaeufig`, `mw_soll`). Sobald die KBL-Tagesliste `marktwerte/bundesliga/<mw_soll>.csv` existiert, trägt der Worker beim nächsten Seitenabruf den neuen MW ein (Log „System“, `mw_alt`). Admin-Knopf „MW nachtragen“ stößt das sofort an.
 - Marktwerte: Liste der KBL-Seite (`/data/marktwerte/bundesliga.json`, täglich ca. 1 Uhr). Der Wert
   wird beim Pick festgeschrieben. Manuelle Spieler: 0 €, zählen nicht zur Vereinsgrenze.
