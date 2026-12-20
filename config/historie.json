@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Historie der SGLDE ab HR 23/24 (Quelle: Excel-Uebersicht des Nutzers, 20.12.2026). Werte = Gesamtpunkte je Runde, 0 = nicht dabei. 25/26 wurde als eine Saison mit 17 Managern ohne Wechsel gespielt. 'id' = aktuelle Kickbase-ID (fuer Profilbild), null = nicht mehr dabei. Die laufende Saison 26/27 kommt automatisch aus der aktuellen Tabelle dazu.",
+  "_hinweis": "Historie der SGLDE ab HR 23/24 (Quelle: Excel-Uebersicht des Nutzers, 20.12.2026). Werte = Gesamtpunkte je Runde, 0 = nicht dabei. 25/26 wurde als eine Saison mit 17 Managern ohne Wechsel gespielt. 'id' = aktuelle Kickbase-ID (fuer Profilbild), null = nicht mehr dabei. Die laufende Saison 26/27 kommt automatisch aus der aktuellen Tabelle dazu. 'spieltage' = gespielte Spieltage bis einschliesslich 25/26 (fuer Punkte je Spieltag).",
   "saisons": [
     {
       "k": "hr2324",
@@ -42,7 +42,8 @@
         16355,
         18132,
         29829
-      ]
+      ],
+      "spieltage": 102
     },
     {
       "name": "Hasan",
@@ -53,7 +54,8 @@
         12200,
         18082,
         30621
-      ]
+      ],
+      "spieltage": 102
     },
     {
       "name": "Maxin",
@@ -64,7 +66,8 @@
         13415,
         16680,
         30015
-      ]
+      ],
+      "spieltage": 102
     },
     {
       "name": "Mirco",
@@ -75,7 +78,8 @@
         14100,
         16845,
         29006
-      ]
+      ],
+      "spieltage": 102
     },
     {
       "name": "Ronny",
@@ -86,7 +90,8 @@
         11767,
         17279,
         31238
-      ]
+      ],
+      "spieltage": 102
     },
     {
       "name": "Julian",
@@ -97,7 +102,8 @@
         14512,
         17604,
         26643
-      ]
+      ],
+      "spieltage": 102
     },
     {
       "name": "Roth",
@@ -108,7 +114,8 @@
         14763,
         17012,
         26450
-      ]
+      ],
+      "spieltage": 102
     },
     {
       "name": "Wave",
@@ -119,7 +126,8 @@
         12818,
         15448,
         25886
-      ]
+      ],
+      "spieltage": 102
     },
     {
       "name": "Freezy",
@@ -130,7 +138,8 @@
         13766,
         15250,
         25361
-      ]
+      ],
+      "spieltage": 102
     },
     {
       "name": "Domi",
@@ -141,7 +150,8 @@
         10483,
         15275,
         23992
-      ]
+      ],
+      "spieltage": 102
     },
     {
       "name": "Yannick",
@@ -152,7 +162,8 @@
         10984,
         17166,
         25540
-      ]
+      ],
+      "spieltage": 102
     },
     {
       "name": "Kian",
@@ -163,7 +174,8 @@
         11518,
         11912,
         22322
-      ]
+      ],
+      "spieltage": 102
     },
     {
       "name": "Sezmu",
@@ -174,7 +186,8 @@
         11552,
         16550,
         26915
-      ]
+      ],
+      "spieltage": 86
     },
     {
       "name": "Jay",
@@ -185,7 +198,8 @@
         13226,
         14363,
         0
-      ]
+      ],
+      "spieltage": 68
     },
     {
       "name": "Carsten",
@@ -196,7 +210,8 @@
         10695,
         14857,
         0
-      ]
+      ],
+      "spieltage": 68
     },
     {
       "name": "Rames",
@@ -207,7 +222,8 @@
         12570,
         12578,
         0
-      ]
+      ],
+      "spieltage": 68
     },
     {
       "name": "Poeti",
@@ -218,7 +234,8 @@
         0,
         0,
         24689
-      ]
+      ],
+      "spieltage": 68
     },
     {
       "name": "Oli",
@@ -229,7 +246,8 @@
         0,
         0,
         27928
-      ]
+      ],
+      "spieltage": 34
     },
     {
       "name": "ChongTese",
@@ -240,7 +258,8 @@
         0,
         0,
         0
-      ]
+      ],
+      "spieltage": 34
     },
     {
       "name": "Charco",
@@ -251,7 +270,8 @@
         0,
         0,
         25879
-      ]
+      ],
+      "spieltage": 34
     },
     {
       "name": "Dani",
@@ -262,7 +282,8 @@
         0,
         0,
         25069
-      ]
+      ],
+      "spieltage": 34
     },
     {
       "name": "Candywatt",
@@ -273,7 +294,8 @@
         11147,
         12401,
         0
-      ]
+      ],
+      "spieltage": 34
     },
     {
       "name": "Outback",
@@ -284,7 +306,8 @@
         4791,
         0,
         0
-      ]
+      ],
+      "spieltage": 31
     }
   ]
 }
