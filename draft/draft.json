@@ -1,5 +1,19 @@
 {
- "picks": [],
+ "picks": [
+  {
+   "nr": 1,
+   "runde": 1,
+   "m": "prof",
+   "pid": null,
+   "name": "Lamine Yamal",
+   "verein": "Bayern",
+   "pos": "ST",
+   "mw": 0,
+   "manuell": true,
+   "zeit": "2026-12-20T09:22:48.380Z",
+   "von": "Admin Poeti"
+  }
+ ],
  "pausen": [],
  "log": []
 }
