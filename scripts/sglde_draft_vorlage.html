@@ -180,7 +180,9 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&am
 const zeitText = (ms, mitTag) => { if (ms == null || !isFinite(ms)) return "–"; const d = new Date(ms);
   return (mitTag === false ? "" : d.toLocaleDateString("de-DE", {weekday: "short", day: "2-digit", month: "2-digit"}) + " ") + d.toLocaleTimeString("de-DE", {hour: "2-digit", minute: "2-digit"}); };
 const dauer = ms => { if (ms == null || !isFinite(ms)) return "–"; ms = Math.max(0, ms); const s = Math.floor(ms / 1000);
-  const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(x).padStart(2, "0"); };
+  const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+  if (h >= 48) return Math.floor(h / 24) + " Tage " + (h % 24) + ":" + String(m).padStart(2, "0") + " h";
+  return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(x).padStart(2, "0"); };
 const lesen = (k, s) => { try { const v = localStorage.getItem("sglde_draft_" + k); return v == null ? s : JSON.parse(v); } catch (e) { return s; } };
 const merken = (k, v) => { try { if (v == null) localStorage.removeItem("sglde_draft_" + k); else localStorage.setItem("sglde_draft_" + k, JSON.stringify(v)); } catch (e) {} };
 const POSN = {"Tor": "TW", "Abwehr": "ABW", "Mittelfeld": "MF", "Sturm": "ST"};
