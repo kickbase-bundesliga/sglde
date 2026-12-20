@@ -341,7 +341,7 @@ function board() {
       else { kl.push("leer"); if (st.aktuell === s) kl.push("dran"); else if (s.verpasst) kl.push("verpasst"); }
       if (m === meinM) kl.push("meins");
       let inhalt;
-      if (p) inhalt = `<span class="sn" title="${esc(p.name)}">${esc(p.name)}</span><span class="vn">${posTag(p.pos)} ${vlogo(p.verein)}${esc(p.verein || "")}${p.manuell ? ` <em>manuell</em>` : ""}</span><span class="vn zahl">${p.manuell ? "0 €" : mio(p.mw)}${p.nachgeholt ? ` · <span class="warn">nachgeholt</span>` : ""}</span>`;
+      if (p) inhalt = `<span class="sn" title="${esc(p.name)}">${esc(p.name)}</span><span class="vn">${posTag(p.pos)} ${vlogo(p.verein)}${esc(p.verein || "")}${p.manuell ? ` <em>manuell</em>` : ""}</span><span class="vn zahl">${p.manuell ? "0 €" : mio(p.mw)}${p.mw_vorlaeufig ? `<span class="warn" title="nach dem MW-Update um ${esc(E.mw_update || "22:04")} gepickt – wird auf den neuen MW angepasst"> (vorl.)</span>` : ""}${p.nachgeholt ? ` · <span class="warn">nachgeholt</span>` : ""}</span>`;
       else if (st.aktuell === s) inhalt = `<span class="sn">am Zug</span><span class="vn zahl">${dauer(st.rest)}</span>`;
       else if (s.verpasst) inhalt = `<span class="sn">verpasst</span><span class="vn">darf nachpicken</span>`;
       else inhalt = `<span class="sn">–</span>`;
@@ -393,7 +393,7 @@ function spielerListe() {
     <label class="haken"><input type="checkbox" id="fMoeglich" ${ansicht.nurMoeglich ? "checked" : ""}> nur für ${fuer ? esc(name(fuer)) : "mich"} möglich</label>
     <label class="haken"><input type="checkbox" id="fStern" ${ansicht.nurStern ? "checked" : ""}> nur Merkliste ★</label>
     <label class="haken"><input type="checkbox" id="fWeg" ${ansicht.zeigeWeg ? "checked" : ""}> vergebene zeigen</label>
-    <span class="leise klein" style="margin-left:auto">${fmt(gesamt)} Spieler · Marktwerte ${POOL_STAND ? "vom " + new Date(POOL_STAND).toLocaleDateString("de-DE") : "–"}</span>
+    <span class="leise klein" style="margin-left:auto">${fmt(gesamt)} Spieler · Marktwerte ${POOL_STAND ? "vom " + new Date(POOL_STAND).toLocaleDateString("de-DE") : "–"}${POOL_STAND && POOL_STAND < DraftLogik.mwStand(jetzt(), E) ? ` <span class="warn" title="Kickbase hat die MW um ${esc(E.mw_update || "22:04")} aktualisiert, die neue Liste kommt meist früh morgens. Picks jetzt werden danach automatisch angepasst.">· neue MW folgen</span>` : ""}</span>
     ${E.worker_url ? `<button data-akt="manuell" ${d ? "" : "disabled"}>+ Spieler manuell</button>` : ""}
   </div>`;
   if (!POOL.length) h += `<p class="hinweis">Spielerliste wird geladen…</p>`;
@@ -426,7 +426,7 @@ function kaderKarte(m, gross) {
     <div class="budget ${rest < 0 ? "ueber" : ""}"><i style="width:${proz.toFixed(1)}%"></i></div>
     ${isFinite(DraftLogik.grenze(E)) ? `<div class="klein" style="display:flex;justify-content:space-between;margin-bottom:2px"><span class="leise">${E.budget_hart ? "Budget-Grenze" : "max. Minus " + Math.round(E.minus_quote * 100) + " % vom Kaderwert"}${!E.budget_hart ? ` (jetzt ${mio(-E.minus_quote * aus)})` : ""}</span><span>noch möglich <strong class="zahl">${mio(Math.max(0, DraftLogik.spielraum(E, DR, m)))}</strong></span></div>` : ""}
     <div class="leise klein" style="display:flex;justify-content:space-between"><span>${k.length}/${E.runden} Spieler · Kaderwert ${mio(aus)}</span><span>${POSL.map(p => `${p} ${pz[p] || 0}`).join(" · ")}</span></div>
-    <div class="kz" style="margin-top:8px">${k.map(p => `<span class="leise zahl">${p.runde}.</span><span>${posTag(p.pos)} ${esc(p.name)}${p.manuell ? ` <em class="leise">manuell</em>` : ""} <span class="leise klein">${esc(p.verein || "")}</span></span><span class="mw">${p.manuell ? "0 €" : mio(p.mw)}</span>`).join("") || `<span></span><span class="leise">noch kein Spieler</span><span></span>`}</div>
+    <div class="kz" style="margin-top:8px">${k.map(p => `<span class="leise zahl">${p.runde}.</span><span>${posTag(p.pos)} ${esc(p.name)}${p.manuell ? ` <em class="leise">manuell</em>` : ""} <span class="leise klein">${esc(p.verein || "")}</span></span><span class="mw">${p.manuell ? "0 €" : mio(p.mw)}${p.mw_vorlaeufig ? `<span class="warn" title="MW vorläufig – wird nach dem 22:04-Update angepasst">*</span>` : ""}</span>`).join("") || `<span></span><span class="leise">noch kein Spieler</span><span></span>`}</div>
     ${Object.keys(vz).length ? `<div class="vereine">${Object.entries(vz).sort((a, b) => b[1] - a[1]).map(([v, n]) => `<span class="${n >= (E.max_je_verein || 2) ? "voll" : ""}">${esc(v)} ${n}/${E.max_je_verein || 2}</span>`).join("")}</div>` : ""}</div>`;
 }
 function kaderSeite() {
@@ -438,7 +438,7 @@ function kaderSeite() {
 function verlauf() {
   const p = (DR.picks || []).slice().sort((a, b) => Date.parse(b.zeit) - Date.parse(a.zeit));
   let h = `<div class="spalten"><section class="tafel"><h3 style="margin-bottom:8px">Picks (neueste zuerst)</h3><div class="verlauf">` +
-    (p.map(x => `<div class="z"><span class="zahl leise">#${x.nr}</span><span>${mgr(x.m)} <span class="leise">wählt</span> <strong>${esc(x.name)}</strong> ${posTag(x.pos)} <span class="leise klein">${esc(x.verein || "")} · ${x.manuell ? "manuell, 0 €" : mio(x.mw)}${x.nachgeholt ? " · nachgeholt" : ""}${String(x.von || "").startsWith("Admin") ? " · eingetragen von " + esc(x.von) : ""}</span></span><span class="leise klein">${zeitText(Date.parse(x.zeit))}</span></div>`).join("") || `<p class="hinweis">Noch keine Picks.</p>`) +
+    (p.map(x => `<div class="z"><span class="zahl leise">#${x.nr}</span><span>${mgr(x.m)} <span class="leise">wählt</span> <strong>${esc(x.name)}</strong> ${posTag(x.pos)} <span class="leise klein">${esc(x.verein || "")} · ${x.manuell ? "manuell, 0 €" : mio(x.mw)}${x.mw_vorlaeufig ? " (MW vorläufig)" : x.mw_alt ? " (angepasst von " + mio(x.mw_alt) + ")" : ""}${x.nachgeholt ? " · nachgeholt" : ""}${String(x.von || "").startsWith("Admin") ? " · eingetragen von " + esc(x.von) : ""}</span></span><span class="leise klein">${zeitText(Date.parse(x.zeit))}</span></div>`).join("") || `<p class="hinweis">Noch keine Picks.</p>`) +
     `</div></section><aside class="tafel"><h3 style="margin-bottom:8px">Admin-Protokoll</h3>${(DR.log || []).slice().reverse().map(l => `<div class="klein" style="padding:5px 0;border-bottom:1px solid var(--linie)"><span class="leise">${zeitText(Date.parse(l.zeit))} · ${esc(l.admin)}</span><br>${esc(l.text)}</div>`).join("") || `<p class="hinweis">Keine Einträge.</p>`}
     ${(DR.pausen || []).length ? `<h3 style="margin:14px 0 6px">Pausen</h3>${DR.pausen.map(x => `<div class="klein">${zeitText(Date.parse(x.von))} – ${x.bis ? zeitText(Date.parse(x.bis)) : "läuft"}${x.grund ? " · " + esc(x.grund) : ""}</div>`).join("")}` : ""}</aside></div>`;
   return h;
@@ -454,6 +454,7 @@ function zeichneAdmin() {
   el.innerHTML = `<div class="leiste" style="margin:0 0 8px"><h3>Admin</h3><span class="leise klein">Aktionen landen im Admin-Protokoll</span></div>
     <div class="wahl" style="gap:10px 16px">
       <span class="wahl"><label class="leise klein" for="aFuer">Picken für</label><select id="aFuer"><option value="">– Manager wählen –</option>${E.reihenfolge.map(m => `<option value="${esc(m)}" ${ansicht.adminFuer === m ? "selected" : ""}>${esc(name(m))}</option>`).join("")}</select></span>
+      <button data-akt="mwPruefen" title="vorläufige MW jetzt nachtragen, falls die neue Liste da ist">MW nachtragen</button>
       <button data-akt="${pause ? "weiter" : "pause"}">${pause ? "▶ Clock weiterlaufen lassen" : "⏸ Clock pausieren"}</button>
       <span class="wahl"><select id="aLoesch"><option value="">Pick löschen…</option>${(DR.picks || []).slice().sort((a, b) => b.nr - a.nr).map(p => `<option value="${p.nr}">#${p.nr} ${esc(name(p.m))} – ${esc(p.name)}</option>`).join("")}</select><button class="klein" data-akt="loeschen">Löschen</button></span>
       ${manuelle.length ? `<span class="wahl"><select id="aVerk">${manuelle.map(p => `<option value="${p.nr}">#${p.nr} ${esc(p.name)}${p.pid ? " ✓" : ""}</option>`).join("")}</select><input id="aVerkPid" placeholder="Kickbase-Spieler suchen" list="poolListe" style="width:200px"><button class="klein" data-akt="verknuepfen">Verknüpfen</button></span>` : ""}
@@ -493,6 +494,7 @@ function pickDialog(pid) {
     <p class="leise klein" style="margin-top:0">${esc(name(d.m))} · Runde ${d.slot.runde}${d.slot.verpasst ? " · nachgeholt" : ""}</p>
     <div class="tafel" style="display:grid;gap:4px;margin:10px 0"><strong style="font-size:1.15rem">${esc(p.name)}</strong><span>${posTag(p.pos)} ${vlogo(p.verein)} ${esc(p.vname || p.verein)}</span>
       <span class="zahl">${mio(p.mw)} <span class="leise klein">(Wert wird beim Pick festgeschrieben)</span></span></div>
+    ${POOL_STAND && POOL_STAND < DraftLogik.mwStand(jetzt(), E) ? `<p class="klein warn">Nach dem MW-Update um ${esc(E.mw_update || "22:04")} Uhr: Die neuen Marktwerte sind noch nicht da. Der Pick wird erst mit dem alten Wert gespeichert und automatisch auf den neuen Marktwert angepasst, sobald er vorliegt (meist früh morgens). Budget und Minus-Grenze können sich dadurch noch leicht verschieben.</p>` : ""}
     <p class="klein">Kontostand danach: <strong class="zahl ${rest < 0 ? "schlecht" : ""}">${mio(rest)}</strong>${rest < 0 && E.minus_quote != null ? ` – erlaubt bis ${mio(-E.minus_quote * (DraftLogik.ausgaben(DR, d.m) + p.mw))} (${Math.round(E.minus_quote * 100)} % vom Kaderwert)` : ""}</p>
     <div class="knoepfe"><button data-akt="schliessen">Abbrechen</button><button class="haupt" data-akt="pickOk" data-pid="${p.pid}">Verbindlich picken</button></div>`);
 }
@@ -570,6 +572,7 @@ document.addEventListener("click", async e => {
     pickSenden({manuell: {name: n, verein: v, pos: document.getElementById("mPos").value}}); }
   else if (a === "pause") { const g = prompt("Grund für die Pause (optional):", ""); if (g !== null) adminSenden("pause", {grund: g}); }
   else if (a === "weiter") adminSenden("weiter");
+  else if (a === "mwPruefen") adminSenden("mw");
   else if (a === "loeschen") { const nr = document.getElementById("aLoesch").value; if (nr && confirm("Pick #" + nr + " wirklich löschen? Der Manager muss dann neu picken.")) adminSenden("loeschen", {nr: +nr}); }
   else if (a === "verknuepfen") { const nr = document.getElementById("aVerk").value, w = document.getElementById("aVerkPid").value; const pid = (w.match(/(\d+)\s*$/) || [])[1];
     if (!pid) return meldung("Spieler aus der Liste wählen.", true); adminSenden("verknuepfen", {nr: +nr, pid}); }

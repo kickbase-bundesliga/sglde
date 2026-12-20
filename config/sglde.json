@@ -88,6 +88,8 @@
     "_budget_hart": "false = ueber dem Budget picken ist erlaubt (Warnung), true = Pick wird abgelehnt",
     "minus_quote": 0.33,
     "_minus_quote": "Kickbase-Regel: Kontostand darf bis minus 33 % des Kaderwerts gehen (Kaderwert = Marktwerte der gedrafteten Spieler beim Pick). Bei 160 Mio. Budget -> Kaderwert max. 238,8 Mio. null = unbegrenzt.",
+    "mw_update": "22:04",
+    "_mw_update": "Ab dieser Uhrzeit (deutsche Zeit) gilt fuer Picks der neue Tages-MW. Picks danach bekommen den alten MW vorlaeufig und werden automatisch angepasst, sobald die KBL-Tagesliste des Folgetags da ist (meist frueh morgens).",
     "runden": 11,
     "snake": true,
     "max_je_verein": 2,

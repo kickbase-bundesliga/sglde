@@ -122,6 +122,11 @@ async function pickEintragen(env, e0, eingabe, von, alsAdmin) {
     const p = DraftLogik.pruefen(e, d, pick, jetzt, alsAdmin);
     if (!p.ok) return p;
     const eintrag = Object.assign({nr: p.slot.nr, runde: p.slot.runde}, pick, {zeit: new Date(jetzt).toISOString(), von});
+    if (!pick.manuell) {
+      const soll = DraftLogik.mwStand(jetzt, e);
+      eintrag.mw_soll = soll;
+      if (!pick.mw_stand || pick.mw_stand < soll) eintrag.mw_vorlaeufig = true; // neue MW (22:04) noch nicht in der Liste
+    }
     if (p.slot.verpasst) eintrag.nachgeholt = true;
     d.picks = (d.picks || []).concat(eintrag).sort((a, b) => a.nr - b.nr);
     const name = (e.namen && e.namen[pick.m]) || pick.m;
@@ -129,6 +134,42 @@ async function pickEintragen(env, e0, eingabe, von, alsAdmin) {
       return {ok: true, pick: eintrag, warnung: p.warnung};
   }
   return {ok: false, fehler: "Gerade viel los – bitte nochmal versuchen."};
+}
+
+// ---------------------------------------------------------------- MW nachtragen
+// Picks nach dem MW-Update (22:04) wurden mit dem alten MW gespeichert (mw_vorlaeufig). Sobald die
+// KBL-Tagesliste vom Soll-Datum existiert, wird der MW daraus gesetzt.
+const MW_CSV = "https://raw.githubusercontent.com/kickbase-bundesliga/kickbase-bundesliga.github.io/main/marktwerte/bundesliga/";
+let letzteKorrektur = 0;
+async function tagesliste(datum) {
+  const r = await fetch(MW_CSV + datum + ".csv", {cf: {cacheTtl: 300}});
+  if (!r.ok) return null;
+  const karte = {};
+  (await r.text()).split(/\r?\n/).slice(1).forEach(z => { const f = z.split(";"); if (f.length >= 6) karte[f[0]] = +f[5]; });
+  return karte;
+}
+async function mwNachtragen(env) {
+  if (Date.now() - letzteKorrektur < 5 * 60000) return;
+  letzteKorrektur = Date.now();
+  for (let versuch = 0; versuch < 3; versuch++) {
+    const {d, sha} = await laden(env, true);
+    const offen = (d.picks || []).filter(p => p.mw_vorlaeufig && p.mw_soll && p.pid);
+    if (!offen.length) return;
+    const listen = {}, texte = [];
+    for (const p of offen) {
+      if (!(p.mw_soll in listen)) listen[p.mw_soll] = await tagesliste(p.mw_soll);
+      const l = listen[p.mw_soll];
+      if (!l) continue;
+      const neu = l[String(p.pid)];
+      if (neu == null) continue;
+      texte.push("Pick " + p.nr + " " + p.name + ": " + (p.mw / 1e6).toFixed(2) + " → " + (neu / 1e6).toFixed(2) + " Mio.");
+      p.mw_alt = p.mw; p.mw = neu; p.mw_stand = p.mw_soll; delete p.mw_vorlaeufig;
+    }
+    if (!texte.length) return;
+    d.log = d.log || [];
+    d.log.push({zeit: new Date().toISOString(), admin: "System", text: "MW nach 22:04-Update angepasst – " + texte.join("; ")});
+    if (await speichern(env, d, sha, "Draft: MW nachgetragen (" + texte.length + " Pick" + (texte.length > 1 ? "s" : "") + ")")) return;
+  }
 }
 
 async function adminAktion(env, b, admin) {
@@ -157,6 +198,9 @@ async function adminAktion(env, b, admin) {
       if (!s) return {ok: false, fehler: "Spieler nicht in der Spielerliste."};
       Object.assign(p, {pid: s.pid, kickbase_name: s.name, verein_jetzt: s.verein, pos: s.pos});
       text = "Pick " + b.nr + " verknüpft mit " + s.name + " (bleibt 0 € und ohne Vereinsgrenze)";
+    } else if (b.aktion === "mw") {
+      letzteKorrektur = 0; await mwNachtragen(env);
+      return {ok: true, text: "MW-Prüfung ausgeführt"};
     } else {
       return {ok: false, fehler: "Unbekannte Aktion."};
     }
@@ -167,11 +211,12 @@ async function adminAktion(env, b, admin) {
 }
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     if (req.method === "OPTIONS") return new Response(null, {headers: cors(req)});
     const url = new URL(req.url), ip = req.headers.get("CF-Connecting-IP") || "?";
     try {
       if (req.method === "GET" && url.pathname === "/stand") {
+        if (ctx && ctx.waitUntil) ctx.waitUntil(mwNachtragen(env).catch(() => {}));
         const {e, d} = await laden(env, false);
         return antwort(req, {einstellungen: e, draft: d, jetzt: new Date().toISOString()});
       }

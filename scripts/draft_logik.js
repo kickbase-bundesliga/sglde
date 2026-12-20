@@ -160,6 +160,16 @@ var DraftLogik = (function () {
     return Infinity;
   }
   function spielraum(e, d, m) { return grenze(e) - ausgaben(d, m); }
+  /* Welche Marktwertliste (Datum der KBL-Tagesliste) fuer einen Pick zum Zeitpunkt ms gilt.
+   * Kickbase aktualisiert die MW um 22 Uhr, sichtbar ca. 22:04. Die KBL-Tagesliste vom Datum S
+   * (abgerufen nach Mitternacht) enthaelt die MW, die ab (S-1) 22:04 gelten.
+   * -> Pick vor 22:04: Liste vom selben Tag, ab 22:04: Liste vom naechsten Tag. */
+  function mwStand(ms, e) {
+    var g = String((e && e.mw_update) || "22:04").split(":"), grenzeMin = (+g[0]) * 60 + (+g[1] || 0);
+    var t = teile(ms), d = new Date(Date.UTC(t.year, t.month - 1, t.day));
+    if (t.hour * 60 + t.minute >= grenzeMin) d = new Date(d.getTime() + 24 * STD);
+    return d.toISOString().slice(0, 10);
+  }
   function kader(d, m) { return (d.picks || []).filter(function (p) { return p.m === m; }); }
   function ausgaben(d, m) { return kader(d, m).reduce(function (a, p) { return a + (p.manuell ? 0 : (p.mw || 0)); }, 0); }
   function vereinsZahl(d, m, verein) {
@@ -200,7 +210,7 @@ var DraftLogik = (function () {
   }
 
   return {stand: stand, pruefen: pruefen, offeneSlots: offeneSlots, slots: slots, kader: kader,
-    ausgaben: ausgaben, grenze: grenze, spielraum: spielraum, vereinsZahl: vereinsZahl, normName: normName, vergeben: vergeben,
+    ausgaben: ausgaben, mwStand: mwStand, grenze: grenze, spielraum: spielraum, vereinsZahl: vereinsZahl, normName: normName, vergeben: vergeben,
     plusLaufzeit: plusLaufzeit, laufzeit: laufzeit, pausenListe: pausenListe, teile: teile, berlin: berlin};
 })();
 if (typeof module !== "undefined") module.exports = DraftLogik;
