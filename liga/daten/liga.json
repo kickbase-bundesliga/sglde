@@ -1,5 +1,5 @@
 {
- "budget_start": 30000000,
+ "budget_start": 150000000,
  "i": "4112495",
  "kader_max": 14,
  "logo": "logo.png",
@@ -12,15 +12,6 @@
    "status": 3,
    "tv": 147538224.0,
    "uim": "user/7e4ff7a28f434a8faafd22c1c14d9c6c.jpe"
-  },
-  "1385068": {
-   "adm": false,
-   "bild": "manager_1385068.jpeg",
-   "n": "Yannick",
-   "sp": 9517,
-   "status": 3,
-   "tv": 138260001.0,
-   "uim": "user/9ba19599a17f48a4b59bbffd857799e6.jpeg"
   },
   "1403991": {
    "adm": false,
@@ -168,6 +159,6 @@
   }
  },
  "max_je_verein": 2,
- "mgc": 18,
+ "mgc": 17,
  "name": "SGLDE 4.1 HR 26/27"
 }
