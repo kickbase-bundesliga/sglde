@@ -13,6 +13,15 @@
    "tv": 147538224.0,
    "uim": "user/7e4ff7a28f434a8faafd22c1c14d9c6c.jpe"
   },
+  "1125403": {
+   "adm": false,
+   "bild": "manager_1125403.jpg",
+   "n": "Prof",
+   "sp": null,
+   "status": 3,
+   "tv": null,
+   "uim": "user/83ea90188818476fa1264c9fb1b786e3.jpe"
+  },
   "1403991": {
    "adm": false,
    "bild": "manager_1403991.png",
@@ -159,6 +168,6 @@
   }
  },
  "max_je_verein": 2,
- "mgc": 17,
- "name": "SGLDE 4.1 HR 26/27"
+ "mgc": 18,
+ "name": "SGLDE 4.2 RR 26/27"
 }
