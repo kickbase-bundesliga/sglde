@@ -34590,5 +34590,90 @@
   },
   "dt": "2026-12-22T02:26:04Z",
   "t": 3
+ },
+ "13759528904": {
+  "data": {
+   "fn": "Tim",
+   "iposl": false,
+   "ln": "Schnitzer",
+   "mv": 2874133,
+   "pi": "12263",
+   "pim": "content/file/7f5016e415d84f93b2b6636ee3e900cb.png",
+   "tid": "13",
+   "tim": "content/file/8d68c946b9774505b8292adfa910d0a0.svg"
+  },
+  "dt": "2026-12-22T03:27:08Z",
+  "t": 3
+ },
+ "13759837541": {
+  "data": {
+   "fn": "Nikolas",
+   "iposl": false,
+   "ln": "Nartey",
+   "mv": 3848401,
+   "pi": "2120",
+   "pim": "content/file/2133891e0645414dbdd7c340023656af.png",
+   "prurl": "pool/players/2120.jpg",
+   "tid": "9",
+   "tim": "content/file/9a1bb78d0ccf45f895797c0c6d8c4d40.svg"
+  },
+  "dt": "2026-12-22T04:32:18Z",
+  "t": 3
+ },
+ "13760198030": {
+  "data": {
+   "fn": "Arijon",
+   "iposl": true,
+   "ln": "Ibrahimović",
+   "mv": 4551728,
+   "pi": "3176",
+   "pim": "content/file/b4cfbc0f86234571bde9445ddb886c46.png",
+   "tid": "13",
+   "tim": "content/file/8d68c946b9774505b8292adfa910d0a0.svg"
+  },
+  "dt": "2026-12-22T05:33:19Z",
+  "t": 3
+ },
+ "13760649866": {
+  "data": {
+   "fn": "Montrell",
+   "iposl": false,
+   "ln": "Culbreath",
+   "mv": 500000,
+   "pi": "11756",
+   "pim": "content/file/43c4c26e99f3442ab58db3d049e5f1ae.png",
+   "tid": "7",
+   "tim": "content/file/e06a055a6eaf4fd7bebfadb35037f957.svg"
+  },
+  "dt": "2026-12-22T06:36:10Z",
+  "t": 3
+ },
+ "13761131066": {
+  "data": {
+   "fn": "Keita",
+   "iposl": false,
+   "ln": "Kosugi",
+   "mv": 2598884,
+   "pi": "12284",
+   "pim": "content/file/4626c41eb1dd44d5b36bfde09dc9f229.png",
+   "tid": "4",
+   "tim": "content/file/422de82bee3b47eb898699d6d27095ba.svg"
+  },
+  "dt": "2026-12-22T07:46:06Z",
+  "t": 3
+ },
+ "13761966236": {
+  "data": {
+   "fn": "Salim Amani",
+   "iposl": false,
+   "ln": "Musah",
+   "mv": 500000,
+   "pi": "11262",
+   "pim": "content/file/06171b2c46b740f29fc107281e5b489c.png",
+   "tid": "10",
+   "tim": "content/file/82f8ba6f2d9e46119e4deac25a0b5480.svg"
+  },
+  "dt": "2026-12-22T09:54:45Z",
+  "t": 3
  }
 }
