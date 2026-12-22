@@ -34675,5 +34675,34 @@
   },
   "dt": "2026-12-22T09:54:45Z",
   "t": 3
+ },
+ "13766324600": {
+  "data": {
+   "fn": "Luca",
+   "iposl": false,
+   "ln": "Waldschmidt",
+   "mv": 500000,
+   "pi": "737",
+   "pim": "content/file/c6c99717a5834cacbb3161877ca3f29f.png",
+   "prurl": "pool/players/737.jpg",
+   "tid": "28",
+   "tim": "content/file/dca70c4089fd4623932b245c0e81eaba.svg"
+  },
+  "dt": "2026-12-22T20:53:29Z",
+  "t": 3
+ },
+ "13766687351": {
+  "data": {
+   "fn": "Alexander",
+   "iposl": false,
+   "ln": "Schlager",
+   "mv": 500000,
+   "pi": "9600",
+   "pim": "content/file/c677b3706079488a8ee0283db8fdd970.png",
+   "tid": "10",
+   "tim": "content/file/82f8ba6f2d9e46119e4deac25a0b5480.svg"
+  },
+  "dt": "2026-12-22T21:57:17Z",
+  "t": 3
  }
 }
