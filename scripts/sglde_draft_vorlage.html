@@ -264,7 +264,7 @@ function kopf() {
 }
 function unterzeile(st) {
   const s = Date.parse(E.start);
-  document.getElementById("unter").textContent = `${D.liga.name} · Snake, ${E.runden} Runden · ${mio(E.budget, 0)} Budget${E.minus_quote != null && !E.budget_hart ? ` (Minus bis ${Math.round(E.minus_quote * 100)} % des Kaderwerts)` : ""} · ${E.clock_stunden} h je Pick (Uhr läuft ${E.clock_von}–${E.clock_bis} Uhr) · Start ${zeitText(s)}`;
+  document.getElementById("unter").textContent = `${D.liga.name} · Snake, ${E.runden} Runden · ${mio(E.budget, 0)} Budget${E.minus_quote != null && !E.budget_hart ? ` (Minus bis ${Math.round(E.minus_quote * 100)} % = ${mio(E.budget * E.minus_quote)})` : ""} · ${E.clock_stunden} h je Pick (Uhr läuft ${E.clock_von}–${E.clock_bis} Uhr) · Start ${zeitText(s)}`;
 }
 
 // ------------------------------------------------------------ Clock
@@ -435,7 +435,7 @@ function kaderKarte(m, gross) {
     ${Object.keys(vz).length ? `<div class="vereine">${Object.entries(vz).sort((a, b) => b[1] - a[1]).map(([v, n]) => `<span class="${n >= (E.max_je_verein || 2) ? "voll" : ""}">${esc(v)} ${n}/${E.max_je_verein || 2}</span>`).join("")}</div>` : ""}</div>`;
 }
 function kaderSeite() {
-  return `<p class="hinweis" style="margin-top:0">Budget ${mio(E.budget, 0)} je Manager${E.budget_hart ? " (darf nicht überschritten werden)" : E.minus_quote != null ? ` – ins Minus darf man bis ${Math.round(E.minus_quote * 100)} % des Kaderwerts (Kickbase-Regel), d. h. Kaderwert höchstens ${mio(DraftLogik.grenze(E))}` : " – Überschreiten ist beim Draft erlaubt, rot markiert."} Kaderwert = Marktwerte zum Zeitpunkt des Picks. Manuell eingetragene Spieler kosten 0 € und zählen nicht zur Vereinsgrenze (max. ${E.max_je_verein} je Verein).</p>
+  return `<p class="hinweis" style="margin-top:0">Budget ${mio(E.budget, 0)} je Manager${E.budget_hart ? " (darf nicht überschritten werden)" : E.minus_quote != null ? ` – ins Minus darf man bis ${Math.round(E.minus_quote * 100)} % des Budgets gehen (${mio(E.budget * E.minus_quote)}), d. h. Kaderwert höchstens ${mio(DraftLogik.grenze(E))}` : " – Überschreiten ist beim Draft erlaubt, rot markiert."} Kaderwert = Marktwerte zum Zeitpunkt des Picks. Manuell eingetragene Spieler kosten 0 € und zählen nicht zur Vereinsgrenze (max. ${E.max_je_verein} je Verein).</p>
     <div class="karten">${E.reihenfolge.map(m => kaderKarte(m)).join("")}</div>`;
 }
 
@@ -500,7 +500,7 @@ function pickDialog(pid) {
     <div class="tafel" style="display:grid;gap:4px;margin:10px 0"><strong style="font-size:1.15rem">${esc(p.name)}</strong><span>${posTag(p.pos)} ${vlogo(p.verein)} ${esc(p.vname || p.verein)}</span>
       <span class="zahl">${mio(p.mw)} <span class="leise klein">(Wert wird beim Pick festgeschrieben)</span></span></div>
     ${POOL_STAND && POOL_STAND < DraftLogik.mwStand(jetzt(), E) ? `<p class="klein warn">Nach dem MW-Update um ${esc(E.mw_update || "22:04")} Uhr: Die neuen Marktwerte sind noch nicht da. Der Pick wird erst mit dem alten Wert gespeichert und automatisch auf den neuen Marktwert angepasst, sobald er vorliegt (meist früh morgens). Budget und Minus-Grenze können sich dadurch noch leicht verschieben.</p>` : ""}
-    <p class="klein">Kontostand danach: <strong class="zahl ${rest < 0 ? "schlecht" : ""}">${mio(rest)}</strong>${rest < 0 && E.minus_quote != null ? ` – erlaubt bis ${mio(-E.minus_quote * (DraftLogik.ausgaben(DR, d.m) + p.mw))} (${Math.round(E.minus_quote * 100)} % vom Kaderwert)` : ""}</p>
+    <p class="klein">Kontostand danach: <strong class="zahl ${rest < 0 ? "schlecht" : ""}">${mio(rest)}</strong>${rest < 0 && E.minus_quote != null ? ` – erlaubt bis ${mio(-E.minus_quote * E.budget)} (${Math.round(E.minus_quote * 100)} % des Budgets)` : ""}</p>
     <div class="knoepfe"><button data-akt="schliessen">Abbrechen</button><button class="haupt" data-akt="pickOk" data-pid="${p.pid}">Verbindlich picken</button></div>`);
 }
 function manuellDialog() {

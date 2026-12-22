@@ -151,12 +151,12 @@ var DraftLogik = (function () {
 
   /* Wie viel Marktwert Manager m beim naechsten Pick hoechstens noch holen darf.
    * budget_hart: Budget darf nicht ueberschritten werden.
-   * minus_quote (z. B. 0.33, Kickbase-Regel): Kontostand >= -quote * Kaderwert, wobei der Kaderwert
-   *   = Summe der Marktwerte der gedrafteten Spieler (beim Pick festgeschrieben) = Ausgaben.
-   *   -> Ausgaben <= budget / (1 - quote).  Ohne beides: unbegrenzt. */
+   * minus_quote (z. B. 0.33): ins Minus darf man bis quote * Budget gehen (Kaderwert im Plus max. = Budget,
+   *   davon 33 % zusaetzlich) -> Kaderwert (Summe der Pick-MW) <= budget * (1 + quote), bei 160 Mio. = 212,8 Mio.
+   *   Ohne beides: unbegrenzt. */
   function grenze(e) {
     if (e.budget_hart) return e.budget;
-    if (e.minus_quote != null && e.minus_quote < 1) return Math.floor(e.budget / (1 - e.minus_quote));
+    if (e.minus_quote != null) return Math.floor(e.budget * (1 + e.minus_quote));
     return Infinity;
   }
   function spielraum(e, d, m) { return grenze(e) - ausgaben(d, m); }
@@ -202,7 +202,7 @@ var DraftLogik = (function () {
     var warnung = null, kosten = pick.manuell ? 0 : (pick.mw || 0), neu = ausgaben(d, pick.m) + kosten;
     if (kosten > spielraum(e, d, pick.m)) {
       var frei = Math.max(0, spielraum(e, d, pick.m));
-      return {ok: false, fehler: (e.budget_hart ? "Budget reicht nicht" : "Mehr als " + Math.round((e.minus_quote || 0) * 100) + " % des Kaderwerts im Minus") +
+      return {ok: false, fehler: (e.budget_hart ? "Budget reicht nicht" : "Mehr als " + Math.round((e.minus_quote || 0) * 100) + " % des Budgets im Minus") +
         " – maximal noch " + (Math.floor(frei / 1e5) / 10).toLocaleString("de-DE") + " Mio. möglich."};
     }
     if (neu > e.budget) warnung = "Im Minus: " + (Math.round((e.budget - neu) / 1e5) / 10).toLocaleString("de-DE") + " Mio.";
