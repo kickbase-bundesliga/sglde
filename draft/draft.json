@@ -221,6 +221,19 @@
    "zeit": "2026-12-22T16:48:11.377Z",
    "von": "841764",
    "nachgeholt": true
+  },
+  {
+   "nr": 19,
+   "runde": 2,
+   "m": "841764",
+   "pid": null,
+   "name": "Leroy Aziz Sané",
+   "verein": "S04",
+   "pos": "MF",
+   "mw": 0,
+   "manuell": true,
+   "zeit": "2026-12-22T16:49:14.601Z",
+   "von": "841764"
   }
  ],
  "pausen": [],
