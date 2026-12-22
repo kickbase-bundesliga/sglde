@@ -205,6 +205,10 @@ const bild = m => BILDER["manager_" + m] || ((D.manager[m] || {}).bild ? "bilder
 const mgr = (m, kl) => { const b = bild(m), n = name(m);
   return `<span class="mgr">${b ? `<img src="${esc(b)}" alt="" loading="lazy">` : `<span class="ini">${esc(n.slice(0, 2))}</span>`}<span class="n">${esc(n)}</span></span>`; };
 const vlogo = k => D.vereine[k] ? `<img class="vlogo" src="${esc(D.vereine[k])}" alt="" loading="lazy">` : "";
+function kuerzel(v) { if (!v) return ""; if (D.vereine[v] || POOL.some(p => p.verein === v)) return v;
+  const t = POOL.find(p => p.vname === v); return t ? t.verein : v; }
+function vereinsListe() { const k = {}; POOL.forEach(p => { if (p.verein) k[p.verein] = p.vname || p.verein; });
+  return Object.entries(k).sort((a, b) => a[1].localeCompare(b[1], "de")); }
 const posTag = p => `<span class="pos ${POSL.includes(p) ? p : "x"}">${esc(p || "?")}</span>`;
 
 // ------------------------------------------------------------ Daten laden
@@ -337,11 +341,11 @@ function board() {
     r.forEach(m => {
       const s = nach[rd + "|" + m], p = s.pick;
       const kl = ["zelle"];
-      if (p) { kl.push(p.pos); if (p.manuell) kl.push("manuell"); }
+      if (p) kl.push(p.pos);
       else { kl.push("leer"); if (st.aktuell === s) kl.push("dran"); else if (s.verpasst) kl.push("verpasst"); }
       if (m === meinM) kl.push("meins");
       let inhalt;
-      if (p) inhalt = `<span class="sn" title="${esc(p.name)}">${esc(p.name)}</span><span class="vn">${posTag(p.pos)} ${vlogo(p.verein)}${esc(p.verein || "")}${p.manuell ? ` <em>manuell</em>` : ""}</span><span class="vn zahl">${p.manuell ? "0 €" : mio(p.mw)}${p.mw_vorlaeufig ? `<span class="warn" title="nach dem MW-Update um ${esc(E.mw_update || "22:04")} gepickt – wird auf den neuen MW angepasst"> (vorl.)</span>` : ""}${p.nachgeholt ? ` · <span class="warn">nachgeholt</span>` : ""}</span>`;
+      if (p) inhalt = `<span class="sn" title="${esc(p.name)}">${esc(p.name)}</span><span class="vn">${posTag(p.pos)} ${vlogo(kuerzel(p.verein))}${esc(kuerzel(p.verein))}</span><span class="vn zahl">${p.manuell ? "0 €" : mio(p.mw)}${p.mw_vorlaeufig ? `<span class="warn" title="nach dem MW-Update um ${esc(E.mw_update || "22:04")} gepickt – wird auf den neuen MW angepasst"> (vorl.)</span>` : ""}${p.nachgeholt ? ` · <span class="warn">nachgeholt</span>` : ""}</span>`;
       else if (st.aktuell === s) inhalt = `<span class="sn">am Zug</span><span class="vn zahl">${dauer(st.rest)}</span>`;
       else if (s.verpasst) inhalt = `<span class="sn">verpasst</span><span class="vn">darf nachpicken</span>`;
       else inhalt = `<span class="sn">–</span>`;
@@ -353,7 +357,7 @@ function board() {
     const aus = DraftLogik.ausgaben(DR, m), rest = E.budget - aus;
     return `<td><span class="zahl ${rest < 0 ? "schlecht" : ""}">${mio(rest)}</span><br><span class="leise">${DraftLogik.kader(DR, m).length}/${E.runden} Spieler</span></td>`;
   }).join("") + `</tr></tfoot></table></div>
-  <p class="hinweis">Farbstreifen = Position (<span class="pos TW">TW</span> <span class="pos ABW">ABW</span> <span class="pos MF">MF</span> <span class="pos ST">ST</span>), schraffiert = manuell eingetragen (0 €, zählt nicht zur Vereinsgrenze). Marktwert = Wert zum Zeitpunkt des Picks.</p>`;
+  <p class="hinweis">Farbstreifen = Position (<span class="pos TW">TW</span> <span class="pos ABW">ABW</span> <span class="pos MF">MF</span> <span class="pos ST">ST</span>). Manuell eingetragene Spieler kosten 0 € und zählen nicht zur Vereinsgrenze. Marktwert = Wert zum Zeitpunkt des Picks.</p>`;
   return h;
 }
 
@@ -424,13 +428,13 @@ function kaderKarte(m, gross) {
   const meins = ich && !ich.admin && ich.m === m;
   return `<div class="karte ${meins ? "ich-karte" : ""}"><div class="kk">${mgr(m)}<span class="zahl ${rest < 0 ? "schlecht" : ""}">${mio(rest)}</span></div>
     <div class="budget ${rest < 0 ? "ueber" : ""}"><i style="width:${proz.toFixed(1)}%"></i></div>
-    ${isFinite(DraftLogik.grenze(E)) ? `<div class="klein" style="display:flex;justify-content:space-between;margin-bottom:2px"><span class="leise">${E.budget_hart ? "Budget-Grenze" : "max. Minus " + Math.round(E.minus_quote * 100) + " % vom Kaderwert"}${!E.budget_hart ? ` (jetzt ${mio(-E.minus_quote * aus)})` : ""}</span><span>noch möglich <strong class="zahl">${mio(Math.max(0, DraftLogik.spielraum(E, DR, m)))}</strong></span></div>` : ""}
-    <div class="leise klein" style="display:flex;justify-content:space-between"><span>${k.length}/${E.runden} Spieler · Kaderwert ${mio(aus)}</span><span>${POSL.map(p => `${p} ${pz[p] || 0}`).join(" · ")}</span></div>
-    <div class="kz" style="margin-top:8px">${k.map(p => `<span class="leise zahl">${p.runde}.</span><span>${posTag(p.pos)} ${esc(p.name)}${p.manuell ? ` <em class="leise">manuell</em>` : ""} <span class="leise klein">${esc(p.verein || "")}</span></span><span class="mw">${p.manuell ? "0 €" : mio(p.mw)}${p.mw_vorlaeufig ? `<span class="warn" title="MW vorläufig – wird nach dem 22:04-Update angepasst">*</span>` : ""}</span>`).join("") || `<span></span><span class="leise">noch kein Spieler</span><span></span>`}</div>
+    <div class="leise klein" style="display:flex;justify-content:space-between;gap:8px"><span>${k.length}/${E.runden} Spieler</span><span>Kaderwert <span class="zahl">${mio(aus)}</span></span></div>
+    <div class="leise klein">${POSL.map(p => `${p} ${pz[p] || 0}`).join(" · ")}</div>
+    <div class="kz" style="margin-top:8px">${k.map(p => `<span class="leise zahl">${p.runde}.</span><span>${posTag(p.pos)} ${esc(p.name)} <span class="leise klein">${esc(kuerzel(p.verein))}</span></span><span class="mw">${p.manuell ? "0 €" : mio(p.mw)}${p.mw_vorlaeufig ? `<span class="warn" title="MW vorläufig – wird nach dem 22:04-Update angepasst">*</span>` : ""}</span>`).join("") || `<span></span><span class="leise">noch kein Spieler</span><span></span>`}</div>
     ${Object.keys(vz).length ? `<div class="vereine">${Object.entries(vz).sort((a, b) => b[1] - a[1]).map(([v, n]) => `<span class="${n >= (E.max_je_verein || 2) ? "voll" : ""}">${esc(v)} ${n}/${E.max_je_verein || 2}</span>`).join("")}</div>` : ""}</div>`;
 }
 function kaderSeite() {
-  return `<p class="hinweis" style="margin-top:0">Budget ${mio(E.budget, 0)} je Manager${E.budget_hart ? " (darf nicht überschritten werden)" : E.minus_quote != null ? ` – ins Minus darf man bis ${Math.round(E.minus_quote * 100)} % des Kaderwerts (Kickbase-Regel), d. h. Kaderwert höchstens ${mio(DraftLogik.grenze(E))}` : " – Überschreiten ist beim Draft erlaubt, rot markiert"}. Kaderwert = Marktwerte zum Zeitpunkt des Picks. Manuell eingetragene Spieler kosten 0 € und zählen nicht zur Vereinsgrenze (max. ${E.max_je_verein} je Verein).</p>
+  return `<p class="hinweis" style="margin-top:0">Budget ${mio(E.budget, 0)} je Manager${E.budget_hart ? " (darf nicht überschritten werden)" : E.minus_quote != null ? ` – ins Minus darf man bis ${Math.round(E.minus_quote * 100)} % des Kaderwerts (Kickbase-Regel), d. h. Kaderwert höchstens ${mio(DraftLogik.grenze(E))}` : " – Überschreiten ist beim Draft erlaubt, rot markiert."} Kaderwert = Marktwerte zum Zeitpunkt des Picks. Manuell eingetragene Spieler kosten 0 € und zählen nicht zur Vereinsgrenze (max. ${E.max_je_verein} je Verein).</p>
     <div class="karten">${E.reihenfolge.map(m => kaderKarte(m)).join("")}</div>`;
 }
 
@@ -438,7 +442,7 @@ function kaderSeite() {
 function verlauf() {
   const p = (DR.picks || []).slice().sort((a, b) => Date.parse(b.zeit) - Date.parse(a.zeit));
   let h = `<div class="spalten"><section class="tafel"><h3 style="margin-bottom:8px">Picks (neueste zuerst)</h3><div class="verlauf">` +
-    (p.map(x => `<div class="z"><span class="zahl leise">#${x.nr}</span><span>${mgr(x.m)} <span class="leise">wählt</span> <strong>${esc(x.name)}</strong> ${posTag(x.pos)} <span class="leise klein">${esc(x.verein || "")} · ${x.manuell ? "manuell, 0 €" : mio(x.mw)}${x.mw_vorlaeufig ? " (MW vorläufig)" : x.mw_alt ? " (angepasst von " + mio(x.mw_alt) + ")" : ""}${x.nachgeholt ? " · nachgeholt" : ""}${String(x.von || "").startsWith("Admin") ? " · eingetragen von " + esc(x.von) : ""}</span></span><span class="leise klein">${zeitText(Date.parse(x.zeit))}</span></div>`).join("") || `<p class="hinweis">Noch keine Picks.</p>`) +
+    (p.map(x => `<div class="z"><span class="zahl leise">#${x.nr}</span><span>${mgr(x.m)} <span class="leise">wählt</span> <strong>${esc(x.name)}</strong> ${posTag(x.pos)} <span class="leise klein">${esc(kuerzel(x.verein))} · ${x.manuell ? "0 €" : mio(x.mw)}${x.mw_vorlaeufig ? " (MW vorläufig)" : x.mw_alt ? " (angepasst von " + mio(x.mw_alt) + ")" : ""}${x.nachgeholt ? " · nachgeholt" : ""}${String(x.von || "").startsWith("Admin") ? " · eingetragen von " + esc(x.von) : ""}</span></span><span class="leise klein">${zeitText(Date.parse(x.zeit))}</span></div>`).join("") || `<p class="hinweis">Noch keine Picks.</p>`) +
     `</div></section><aside class="tafel"><h3 style="margin-bottom:8px">Admin-Protokoll</h3>${(DR.log || []).slice().reverse().map(l => `<div class="klein" style="padding:5px 0;border-bottom:1px solid var(--linie)"><span class="leise">${zeitText(Date.parse(l.zeit))} · ${esc(l.admin)}</span><br>${esc(l.text)}</div>`).join("") || `<p class="hinweis">Keine Einträge.</p>`}
     ${(DR.pausen || []).length ? `<h3 style="margin:14px 0 6px">Pausen</h3>${DR.pausen.map(x => `<div class="klein">${zeitText(Date.parse(x.von))} – ${x.bis ? zeitText(Date.parse(x.bis)) : "läuft"}${x.grund ? " · " + esc(x.grund) : ""}</div>`).join("")}` : ""}</aside></div>`;
   return h;
@@ -500,12 +504,12 @@ function pickDialog(pid) {
 }
 function manuellDialog() {
   const d = darfPicken(); if (!d) return;
-  const vereine = [...new Set(POOL.map(p => p.vname || p.verein))].sort();
   dialog(`<h2 style="margin-bottom:6px">Spieler manuell eintragen</h2>
     <p class="hinweis" style="margin-top:0">Für Spieler, die (noch) nicht in der Kickbase-Bundesliga sind. Bewertung 0 €, zählt nicht zur Vereinsgrenze. Pick #${d.slot.nr} für ${esc(name(d.m))}.</p>
     <div class="feld"><label for="mName">Vor- und Nachname</label><input id="mName" maxlength="60"></div>
     <div class="feld"><label for="mPos">Position</label><select id="mPos">${POSL.map(p => `<option>${p}</option>`).join("")}</select></div>
-    <div class="feld"><label for="mVerein">Verein, zu dem er voraussichtlich wechselt</label><input id="mVerein" list="vListe" maxlength="40"><datalist id="vListe">${vereine.map(v => `<option value="${esc(v)}">`).join("")}</datalist></div>
+    <div class="feld"><label for="mVerein">Verein, zu dem er voraussichtlich wechselt</label><select id="mVerein"><option value="">– Verein wählen –</option>${vereinsListe().map(([k, n]) => `<option value="${esc(k)}">${esc(k)} – ${esc(n)}</option>`).join("")}<option value="__frei">Anderer Verein…</option></select>
+      <input id="mVereinFrei" maxlength="12" placeholder="Kürzel, z. B. PSV" hidden></div>
     <div class="knoepfe"><button data-akt="schliessen">Abbrechen</button><button class="haupt" data-akt="manuellOk">Verbindlich picken</button></div>`);
 }
 async function pickSenden(koerper) {
@@ -547,6 +551,7 @@ document.addEventListener("change", e => {
   else if (id === "fStern") ansicht.nurStern = e.target.checked;
   else if (id === "fWeg") ansicht.zeigeWeg = e.target.checked;
   else if (id === "aFuer") ansicht.adminFuer = e.target.value;
+  else if (id === "mVerein") { const f = document.getElementById("mVereinFrei"); f.hidden = e.target.value !== "__frei"; if (!f.hidden) f.focus(); return; }
   else return;
   zeichnen();
 });
@@ -567,7 +572,8 @@ document.addEventListener("click", async e => {
   else if (a === "mehr") { ansicht.anz += 100; zeichnen(); }
   else if (a === "manuell") manuellDialog();
   else if (a === "pickOk") pickSenden({pid: t.dataset.pid});
-  else if (a === "manuellOk") { const n = document.getElementById("mName").value.trim(), v = document.getElementById("mVerein").value.trim();
+  else if (a === "manuellOk") { const n = document.getElementById("mName").value.trim(), sel = document.getElementById("mVerein").value,
+      v = sel === "__frei" ? document.getElementById("mVereinFrei").value.trim().toUpperCase() : sel;
     if (!n || !v) return meldung("Name und Verein angeben.", true);
     pickSenden({manuell: {name: n, verein: v, pos: document.getElementById("mPos").value}}); }
   else if (a === "pause") { const g = prompt("Grund für die Pause (optional):", ""); if (g !== null) adminSenden("pause", {grund: g}); }
