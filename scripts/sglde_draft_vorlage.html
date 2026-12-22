@@ -201,7 +201,8 @@ let sterne = lesen("sterne", []);
 const jetzt = () => Date.now() + versatzServer;
 
 const name = m => (E.namen && E.namen[m]) || (D.manager[m] || {}).n || m;
-const bild = m => BILDER["manager_" + m] || ((D.manager[m] || {}).bild ? "bilder/" + D.manager[m].bild : null);
+const kbId = m => (E.kickbase_ids && E.kickbase_ids[m]) || m;
+const bild = m => { const k = kbId(m); return BILDER["manager_" + k] || ((D.manager[k] || {}).bild ? "bilder/" + D.manager[k].bild : null); };
 const mgr = (m, kl) => { const b = bild(m), n = name(m);
   return `<span class="mgr">${b ? `<img src="${esc(b)}" alt="" loading="lazy">` : `<span class="ini">${esc(n.slice(0, 2))}</span>`}<span class="n">${esc(n)}</span></span>`; };
 const vlogo = k => D.vereine[k] ? `<img class="vlogo" src="${esc(D.vereine[k])}" alt="" loading="lazy">` : "";

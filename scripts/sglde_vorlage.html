@@ -237,7 +237,7 @@ function tabelle() {
     tab.map(t => { const d = t.vorplatz ? t.vorplatz - t.pl : 0;
       return `<tr class="klickbar" data-mgr="${t.i}"><td><span class="rang ${t.pl === 1 ? "r1" : ""}">${t.pl}</span></td>
       <td><span class="trend ${d > 0 ? "hoch" : d < 0 ? "runter" : ""}">${d > 0 ? "▲" + d : d < 0 ? "▼" + (-d) : "·"}</span></td>
-      <td>${mgr(t.i)}</td><td class="r zahl">${fmt(t.mdp)} <span class="leise klein">(${t.mdpl}.)</span></td><td class="r zahl">${fmt(t.schnitt)}</td>
+      <td>${mgr(t.i)}${t.ueb ? ` <span class="leise klein" title="übernimmt ${fmt(t.ueb.punkte)} Punkte von ${esc(name(t.ueb.von))}">inkl. ${esc(name(t.ueb.von))}</span>` : ""}</td><td class="r zahl">${fmt(t.mdp)} <span class="leise klein">(${t.mdpl}.)</span></td><td class="r zahl">${fmt(t.schnitt)}</td>
       <td class="r zahl">${t.siege}</td>
       <td class="r zahl">${t.scorer_da ? fmt(t.tore) + (t.st_tore ? ` <span class="leise klein">+${t.st_tore}</span>` : "") : "–"}</td>
       <td class="r zahl">${t.scorer_da ? fmt(t.assists) + (t.st_assists ? ` <span class="leise klein">+${t.st_assists}</span>` : "") : "–"}</td>
@@ -450,8 +450,9 @@ function histDaten(mitAktuell, detail) {
   const akt = {};
   sts.forEach(st => (D.tabellen[st] || []).forEach(t => {
     const a = akt[t.i] || (akt[t.i] = {hr: 0, ges: 0, spiele: 0});
-    a.ges = t.sp; if (st <= LF.hr_bis) { a.hr = t.sp; a.inHR = true; } else a.inRR = true;
-    if (t.sp > 0) a.spiele++;
+    const sp = t.sp - (t.ueb ? t.ueb.punkte : 0);  // uebernommene Punkte (Managerwechsel) zaehlen nur in der Saisontabelle
+    a.ges = sp; if (st <= LF.hr_bis) { a.hr = sp; a.inHR = true; } else a.inRR = true;
+    if (sp > 0) a.spiele++;
   }));
   Object.entries(LF.nachtrag || {}).forEach(([u, n]) => { if (!akt[u] || akt[u].ges < (n.hr || 0) + (n.rr || 0))
     akt[u] = {hr: n.hr || 0, ges: (n.hr || 0) + (n.rr || 0), spiele: n.spieltage || 0}; });

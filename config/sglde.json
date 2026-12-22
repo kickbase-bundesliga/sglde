@@ -150,6 +150,24 @@
     ],
     "_admins": "Nur Anzeige; Admin-Rechte kommen vom Admin-PIN im Worker.",
     "start_echt": "2027-01-03T11:00:00Z",
-    "_test": "TESTLAUF Admin-Team seit 20.12. 10:20 - danach start wieder auf start_echt setzen und draft/draft.json leeren"
-  }
+    "_test": "TESTLAUF Admin-Team seit 20.12. 10:20 - danach start wieder auf start_echt setzen und draft/draft.json leeren",
+    "kickbase_ids": {
+      "prof": "1125403"
+    }
+  },
+  "managerwechsel": [
+    {
+      "alt": "1385068",
+      "alt_name": "Yannick",
+      "neu": "1125403",
+      "neu_name": "Prof",
+      "ab_st": 14,
+      "punkte_uebernehmen": true,
+      "alt_punkte": 9517,
+      "alt_st_punkte": {
+        "14": 669
+      },
+      "_hinweis": "Prof uebernimmt in der Saisontabelle Yannicks Punkte (9.517 nach ST 14 = 8.848 nach ST 13 + 669 am ST 14; letzter Stand mit Yannick in den Kickbase-Daten, 21.12.). In der Ewigen Tabelle (Historie) bleiben beide getrennt."
+    }
+  ]
 }

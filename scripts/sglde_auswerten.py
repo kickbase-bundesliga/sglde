@@ -174,6 +174,35 @@ def auswerten(jetzt=None):
             v["mdpl"][st] = m["mdpl"]
             v["tv"][st] = m["tv"]
 
+    # ------------------------------------------------ Managerwechsel: Nachfolger uebernimmt Punkte
+    # config "managerwechsel": [{"alt", "neu", "ab_st", "alt_punkte", "alt_st_punkte": {st: p}}]
+    # Ab ab_st: Gesamtpunkte des Nachfolgers + alt_punkte; mdp an den Spieltagen aus alt_st_punkte erhoeht.
+    # Danach Plaetze (Saison und Spieltag) fuer die betroffenen Spieltage neu berechnen.
+    betroffen = set()
+    for w in cfg.get("managerwechsel", []):
+        v = verlauf.get(str(w["neu"]))
+        if not v or not w.get("punkte_uebernehmen", True):
+            continue
+        ab, basis = int(w["ab_st"]), int(w.get("alt_punkte") or 0)
+        v.setdefault("ueb", {})
+        for st in list(v["sp"]):
+            if st >= ab:
+                v["sp"][st] += basis
+                v["ueb"][st] = {"punkte": basis, "von": w["alt"]}
+                betroffen.add(st)
+        for st, pkt in (w.get("alt_st_punkte") or {}).items():
+            st = int(st)
+            if st in v["mdp"]:
+                v["mdp"][st] = (v["mdp"][st] or 0) + int(pkt)
+                betroffen.add(st)
+    for st in betroffen:
+        dabei = [u for u in verlauf if st in verlauf[u]["sp"]]
+        for feld, rang in (("sp", "spl"), ("mdp", "mdpl")):
+            werte = sorted(dabei, key=lambda u: -(verlauf[u][feld][st] or 0))
+            for i, u in enumerate(werte):
+                gleich = i and (verlauf[u][feld][st] or 0) == (verlauf[werte[i - 1]][feld][st] or 0)
+                verlauf[u][rang][st] = verlauf[werte[i - 1]][rang][st] if gleich else i + 1
+
     def tabelle(bis_st):
         zeilen = []
         gespielt = [s for s in spieltage if s <= bis_st]
@@ -190,7 +219,8 @@ def auswerten(jetzt=None):
                            "tore": sum(v["tore"].get(s, 0) for s in gespielt),
                            "assists": sum(v["assists"].get(s, 0) for s in gespielt),
                            "st_tore": v["tore"].get(bis_st), "st_assists": v["assists"].get(bis_st),
-                           "scorer_da": bool(v["tore"])})
+                           "scorer_da": bool(v["tore"]),
+                           "ueb": (v.get("ueb") or {}).get(bis_st)})
         zeilen.sort(key=lambda z: (z["pl"] or 99, -z["sp"]))
         if zeilen:
             fuehrer = zeilen[0]["sp"]
