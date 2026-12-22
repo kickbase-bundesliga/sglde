@@ -195,6 +195,21 @@
    "zeit": "2026-12-22T07:38:49.131Z",
    "von": "2582819",
    "mw_soll": "2026-12-22"
+  },
+  {
+   "nr": 16,
+   "runde": 1,
+   "m": "1478741",
+   "manuell": false,
+   "pid": "6080",
+   "name": "Aleksandar Pavlović",
+   "verein": "FCB",
+   "pos": "MF",
+   "mw": 40184995,
+   "mw_stand": "2026-12-22",
+   "zeit": "2026-12-22T09:49:07.138Z",
+   "von": "Admin Roth",
+   "mw_soll": "2026-12-22"
   }
  ],
  "pausen": [],
