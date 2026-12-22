@@ -164,6 +164,21 @@
    "mw_soll": "2026-12-22",
    "nachgeholt": true,
    "mw_alt": 7871207
+  },
+  {
+   "nr": 15,
+   "runde": 1,
+   "m": "2582819",
+   "manuell": false,
+   "pid": "6745",
+   "name": "Victor Boniface",
+   "verein": "B04",
+   "pos": "ST",
+   "mw": 500000,
+   "mw_stand": "2026-12-22",
+   "zeit": "2026-12-22T07:38:49.131Z",
+   "von": "2582819",
+   "mw_soll": "2026-12-22"
   }
  ],
  "pausen": [],
