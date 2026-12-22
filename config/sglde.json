@@ -164,10 +164,7 @@
       "ab_st": 14,
       "punkte_uebernehmen": true,
       "alt_punkte": 9517,
-      "alt_st_punkte": {
-        "14": 669
-      },
-      "_hinweis": "Prof uebernimmt in der Saisontabelle Yannicks Punkte (9.517 nach ST 14 = 8.848 nach ST 13 + 669 am ST 14; letzter Stand mit Yannick in den Kickbase-Daten, 21.12.). In der Ewigen Tabelle (Historie) bleiben beide getrennt."
+      "_hinweis": "Prof uebernimmt in der Saisontabelle Yannicks Gesamtpunkte (9.517 nach ST 14, inkl. Yannicks 669 am ST 14). Die Spieltagspunkte von ST 14 bleiben bei Yannick, Prof hat dort 0. In der Ewigen Tabelle (Historie) bleiben beide getrennt."
     }
   ]
 }
