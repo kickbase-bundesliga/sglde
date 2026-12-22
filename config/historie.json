@@ -309,5 +309,18 @@
       ],
       "spieltage": 31
     }
-  ]
+  ],
+  "laufend": {
+    "name": "26/27",
+    "hr_bis": 14,
+    "_hinweis": "Laufende Saison kommt aus der aktuellen Tabelle: HR = Gesamtpunkte nach ST hr_bis, RR = Punkte danach. 'nachtrag' fuer Manager, die Kickbase nicht mehr liefert (ausgetreten).",
+    "nachtrag": {
+      "1385068": {
+        "name": "Yannick",
+        "hr": 9517,
+        "spieltage": 14,
+        "_quelle": "letzter Stand mit Yannick in st_14.json (Lauf 21.12. 15:28 UTC); danach aus der Kickbase-Liga ausgetreten, ersetzt durch Prof"
+      }
+    }
+  }
 }

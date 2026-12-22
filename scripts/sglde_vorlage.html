@@ -444,9 +444,20 @@ function aufstellungen() {
 // ------------------------------------------------------------ Historie
 const HIST_FARBEN = ["#7fa6c9", "#74b77a", "#b48ad1", "#e39a5c", "#c9b052", "#d9705e"];
 function histDaten(mitAktuell, detail) {
-  const H = D.historie;
-  const tabAkt = D.tabellen[letzterST] || [];
-  const aktPunkte = {}; tabAkt.forEach(t => aktPunkte[t.i] = t.sp);
+  const H = D.historie, LF = H.laufend || {name: "26/27", hr_bis: 14};
+  // Laufende Saison je Manager: HR = Punkte nach ST hr_bis, RR = Punkte danach (aus den Spieltags-Tabellen)
+  const sts = Object.keys(D.tabellen).map(Number).sort((a, b) => a - b);
+  const akt = {};
+  sts.forEach(st => (D.tabellen[st] || []).forEach(t => {
+    const a = akt[t.i] || (akt[t.i] = {hr: 0, ges: 0, spiele: 0});
+    a.ges = t.sp; if (st <= LF.hr_bis) { a.hr = t.sp; a.inHR = true; } else a.inRR = true;
+    if (t.sp > 0) a.spiele++;
+  }));
+  Object.entries(LF.nachtrag || {}).forEach(([u, n]) => { if (!akt[u] || akt[u].ges < (n.hr || 0) + (n.rr || 0))
+    akt[u] = {hr: n.hr || 0, ges: (n.hr || 0) + (n.rr || 0), spiele: n.spieltage || 0}; });
+  const rrLaeuft = letzterST > LF.hr_bis;
+  const aktuellDabei = new Set((D.tabellen[letzterST] || []).map(t => t.i));
+  const hrFertig = fertig.includes(LF.hr_bis), saisonFertig = fertig.includes(D.spieltage.bis);
   // Spalten: einzelne Halbserien (detail) oder je Saison zusammengefasst
   const basis = H.saisons.map((s, i) => Object.assign({}, s, {idx: [i]}));
   let saisons;
@@ -454,22 +465,29 @@ function histDaten(mitAktuell, detail) {
   else { saisons = []; basis.forEach(s => { const g = s.saison || s.name, l = saisons[saisons.length - 1];
     if (l && l.name === g) l.idx.push(s.idx[0]); else saisons.push({k: g, name: g, art: "", idx: [s.idx[0]]}); });
     saisons.forEach(s => s.art = s.idx.length > 1 ? "Hin- + Rückrunde" : (H.saisons[s.idx[0]].art || "")); }
-  const laeuft = !fertig.includes(D.spieltage.bis);
-  if (mitAktuell) saisons.push({k: "akt", name: "26/27", art: laeuft ? `läuft (nach ${letzterST}. ST)` : "Saison 26/27", laeuft, akt: true});
+  if (mitAktuell) {
+    if (detail) {
+      saisons.push({k: "akt_hr", name: "HR " + LF.name, art: hrFertig ? "Hinrunde" : `läuft (nach ${letzterST}. ST)`, laeuft: !hrFertig, akt: "hr"});
+      if (rrLaeuft) saisons.push({k: "akt_rr", name: "RR " + LF.name, art: saisonFertig ? "Rückrunde" : `läuft (nach ${letzterST}. ST)`, laeuft: !saisonFertig, akt: "rr"});
+    } else saisons.push({k: "akt", name: LF.name, art: saisonFertig ? "Saison " + LF.name : `läuft (nach ${letzterST}. ST)`, laeuft: !saisonFertig, akt: "ges"});
+  }
   // Zeilen: historische Manager + aktuelle ohne Historie
   const roh = H.manager.map(m => ({name: m.name, id: m.id, roh: m.punkte, spiele: m.spieltage || 0}));
-  // Spieltage der laufenden Saison je Manager (Spieltage, an denen er in der Tabelle steht)
-  const aktSpiele = {}; Object.keys(D.tabellen).forEach(st => (D.tabellen[st] || []).forEach(t => aktSpiele[t.i] = (aktSpiele[t.i] || 0) + 1));
   const bekannt = new Set(roh.map(z => z.id).filter(Boolean));
-  if (mitAktuell) Object.keys(D.manager).forEach(u => { if (!bekannt.has(u) && aktPunkte[u] != null) roh.push({name: name(u), id: u, roh: H.saisons.map(() => 0), spiele: 0}); });
+  if (mitAktuell) Object.keys(D.manager).forEach(u => { if (!bekannt.has(u) && akt[u]) roh.push({name: name(u), id: u, roh: H.saisons.map(() => 0), spiele: 0}); });
   const zeilen = roh.map(r => {
-    const z = {name: r.name, id: r.id, punkte: [], teil: []};
-    saisons.forEach(s => { if (s.akt) { z.punkte.push(r.id && aktPunkte[r.id] != null ? aktPunkte[r.id] : 0); z.teil.push(false); return; }
-      const w = s.idx.map(i => r.roh[i] || 0); z.punkte.push(w.reduce((a, b) => a + b, 0)); z.teil.push(s.idx.length > 1 && w.some(x => x > 0) && w.some(x => x === 0)); });
-    z.gesamt = z.punkte.reduce((a, b) => a + b, 0); z.runden = r.roh.filter(p => p > 0).length + (mitAktuell && z.punkte[z.punkte.length - 1] > 0 ? 1 : 0);
-    z.spiele = r.spiele + (mitAktuell && r.id ? (aktSpiele[r.id] || 0) : 0);
+    const z = {name: r.name, id: r.id, punkte: [], teil: []}, a = (mitAktuell && r.id && akt[r.id]) || null;
+    const hr = a ? a.hr : 0, rr = a ? a.ges - a.hr : 0;
+    saisons.forEach(s => {
+      if (s.akt === "hr") { z.punkte.push(hr); z.teil.push(false); return; }
+      if (s.akt === "rr") { z.punkte.push(rr); z.teil.push(false); return; }
+      if (s.akt === "ges") { z.punkte.push(hr + rr); z.teil.push(!!a && rrLaeuft && ((hr > 0 && !a.inRR) || (hr === 0 && a.inRR))); return; }
+      const w = s.idx.map(i => r.roh[i] || 0); z.punkte.push(w.reduce((x, y) => x + y, 0)); z.teil.push(s.idx.length > 1 && w.some(x => x > 0) && w.some(x => x === 0)); });
+    z.gesamt = z.punkte.reduce((x, y) => x + y, 0);
+    z.runden = r.roh.filter(p => p > 0).length + (hr > 0 ? 1 : 0) + (rr > 0 ? 1 : 0);
+    z.spiele = r.spiele + (a ? a.spiele : 0);
     z.schnitt = z.spiele ? z.gesamt / z.spiele : null;
-    z.aktiv = !!(r.id && D.manager[r.id]); return z; });
+    z.aktiv = !!(r.id && D.manager[r.id] && aktuellDabei.has(r.id)); return z; });
   // Platz je Spalte
   const plaetze = saisons.map((s, i) => { const l = zeilen.filter(z => z.punkte[i] > 0 && !z.teil[i]).sort((a, b) => b.punkte[i] - a.punkte[i]); const k = new Map(); l.forEach((z, r) => k.set(z, r + 1)); return {k, n: l.length, top: l.slice(0, 3), i}; });
   zeilen.forEach(z => z.plaetze = plaetze.map(p => p.k.get(z) || null));
@@ -554,7 +572,7 @@ function historie() {
       ${[["alle", "Alle"], ["aktiv", "Aktuell dabei"], ["ehemalig", "Ehemalige"]].map(([k, t]) => `<button data-hfilter="${k}" class="${filter === k ? "an" : ""}">${t}</button>`).join("")}
       <button data-haktuell="1" class="${mitAktuell ? "an" : ""}" title="laufende Saison 26/27 einrechnen">mit 26/27</button>
       <button data-hdetail="1" class="${detail ? "an" : ""}" title="Hin- und Rückrunde einzeln zeigen">${detail ? "▾" : "▸"} HR / RR einzeln</button></div></div>
-    <p class="hinweis" style="margin-top:0">${detail ? "Punkte je Halbserie, klein der Platz in der Halbserie." : "Gesamtpunkte je Saison (Hin- + Rückrunde), klein der Platz (Gold/Silber/Bronze = Top 3); ½ = nur eine Halbserie gespielt (ohne Platz)."} Siege zählen nur ganze Saisons. Ø / ST = Gesamtpunkte je gespieltem Spieltag (zum Sortieren auf die Spalte klicken, Gold/Silber/Bronze = bester Schnitt ab 34 Spieltagen). 25/26 wurde als eine ganze Saison mit 17 Managern gespielt${mitAktuell ? ", 26/27 kommt live aus der aktuellen Tabelle" : ""}. Ehemalige mit SGLDE-Logo.</p>
+    <p class="hinweis" style="margin-top:0">${detail ? "Punkte je Halbserie, klein der Platz in der Halbserie." : "Gesamtpunkte je Saison (Hin- + Rückrunde), klein der Platz (Gold/Silber/Bronze = Top 3); ½ = nur eine Halbserie gespielt (ohne Platz)."} Siege zählen nur ganze Saisons. Ø / ST = Gesamtpunkte je gespieltem Spieltag (zum Sortieren auf die Spalte klicken, Gold/Silber/Bronze = bester Schnitt ab 34 Spieltagen). 25/26 wurde als eine ganze Saison mit 17 Managern gespielt${mitAktuell ? ", 26/27 kommt live aus der aktuellen Tabelle (HR = bis ST 14, RR ab ST 15)" : ""}. Ehemalige mit SGLDE-Logo.</p>
     <div class="scroll"><table><thead><tr><th>Pl.</th>${kopfSort("name", "Manager")}${saisons.map((s, i) => kopfSort(i, s.name + (s.laeuft ? "*" : ""), "r")).join("")}${kopfSort("gesamt", "Gesamt", "r")}${kopfSort("spiele", "Spieltage", "r")}${kopfSort("schnitt", "Ø / ST", "r")}${kopfSort("siege", "Siege", "r")}${kopfSort("runden", "Runden", "r")}<th>Anteil je Runde</th></tr></thead><tbody>` +
     liste.map(z => `<tr class="${z.aktiv ? "klickbar" : "ehemalig"}" ${z.aktiv ? `data-mgr="${z.id}"` : ""}>
       <td><span class="rang ${z.ewig === 1 ? "r1" : ""}">${z.ewig}</span></td>
