@@ -166,6 +166,22 @@
    "mw_alt": 7871207
   },
   {
+   "nr": 13,
+   "runde": 1,
+   "m": "1589078",
+   "manuell": false,
+   "pid": "8374",
+   "name": "Martin Terrier",
+   "verein": "B04",
+   "pos": "ST",
+   "mw": 500000,
+   "mw_stand": "2026-12-22",
+   "zeit": "2026-12-22T08:58:07.307Z",
+   "von": "1589078",
+   "mw_soll": "2026-12-22",
+   "nachgeholt": true
+  },
+  {
    "nr": 15,
    "runde": 1,
    "m": "2582819",
