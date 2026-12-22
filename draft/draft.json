@@ -149,23 +149,6 @@
    "nachgeholt": true
   },
   {
-   "nr": 12,
-   "runde": 1,
-   "m": "1888476",
-   "manuell": false,
-   "pid": "6183",
-   "name": "Noel Futkeu",
-   "verein": "ELV",
-   "pos": "ST",
-   "mw": 8114687,
-   "mw_stand": "2026-12-22",
-   "zeit": "2026-12-21T22:33:24.556Z",
-   "von": "Admin Roth",
-   "mw_soll": "2026-12-22",
-   "nachgeholt": true,
-   "mw_alt": 7871207
-  },
-  {
    "nr": 13,
    "runde": 1,
    "m": "1589078",
@@ -238,6 +221,11 @@
    "zeit": "2026-12-22T06:39:24.272Z",
    "admin": "System",
    "text": "MW nach 22:04-Update angepasst – Pick 7 Serhou Guirassy: 35.80 → 35.85 Mio.; Pick 8 Joshua Kimmich: 53.37 → 53.40 Mio.; Pick 12 Noel Futkeu: 7.87 → 8.11 Mio."
+  },
+  {
+   "zeit": "2026-12-22T10:23:33.121Z",
+   "admin": "Poeti",
+   "text": "Pick 12 gelöscht (Noel Futkeu)"
   }
  ]
 }
