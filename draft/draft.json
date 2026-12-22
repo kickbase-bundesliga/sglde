@@ -207,6 +207,20 @@
    "zeit": "2026-12-22T09:49:07.138Z",
    "von": "Admin Roth",
    "mw_soll": "2026-12-22"
+  },
+  {
+   "nr": 18,
+   "runde": 1,
+   "m": "841764",
+   "pid": null,
+   "name": "Victor Osimhen",
+   "verein": "FCB",
+   "pos": "ST",
+   "mw": 0,
+   "manuell": true,
+   "zeit": "2026-12-22T16:48:11.377Z",
+   "von": "841764",
+   "nachgeholt": true
   }
  ],
  "pausen": [],
