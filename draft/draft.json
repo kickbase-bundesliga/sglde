@@ -250,6 +250,20 @@
    "von": "Admin Roth",
    "mw_soll": "2026-12-23",
    "mw_alt": 42502308
+  },
+  {
+   "nr": 24,
+   "runde": 2,
+   "m": "1589078",
+   "pid": null,
+   "name": "Leroy Sané",
+   "verein": "S04",
+   "pos": "MF",
+   "mw": 0,
+   "manuell": true,
+   "zeit": "2026-12-24T06:19:45.317Z",
+   "von": "1589078",
+   "nachgeholt": true
   }
  ],
  "pausen": [],
