@@ -35117,5 +35117,90 @@
   },
   "dt": "2026-12-24T12:17:04Z",
   "t": 3
+ },
+ "13780469219": {
+  "data": {
+   "fn": "Matthias",
+   "iposl": false,
+   "ln": "Köbbing",
+   "mv": 500000,
+   "pi": "2536",
+   "pim": "content/file/d7d4847201364186986efefd11b55766.png",
+   "tid": "28",
+   "tim": "content/file/dca70c4089fd4623932b245c0e81eaba.svg"
+  },
+  "dt": "2026-12-24T14:28:47Z",
+  "t": 3
+ },
+ "13780787579": {
+  "data": {
+   "fn": "Fisnik",
+   "iposl": false,
+   "ln": "Asllani",
+   "mv": 18905563,
+   "pi": "3158",
+   "pim": "content/file/61214fe54f31411ea068f8fb8b3c1e49.png",
+   "tid": "14",
+   "tim": "content/file/5212904732a04199aab426e44067347c.svg"
+  },
+  "dt": "2026-12-24T15:30:38Z",
+  "t": 3
+ },
+ "13781126858": {
+  "data": {
+   "fn": "Jan-Niklas",
+   "iposl": false,
+   "ln": "Beste",
+   "mv": 16533727,
+   "pi": "2125",
+   "pim": "content/file/50008e312d584e419fc78f1d54151bc3.png",
+   "prurl": "pool/players/2125.jpg",
+   "tid": "5",
+   "tim": "content/file/6c1a9f14b668493283f966834891aa70.svg"
+  },
+  "dt": "2026-12-24T16:37:35Z",
+  "t": 3
+ },
+ "13782156497": {
+  "data": {
+   "fn": "Silvan",
+   "iposl": false,
+   "ln": "Widmer",
+   "mv": 1309421,
+   "pi": "3041",
+   "pim": "content/file/0c5f8e3a3a1145cfadc9fbe799559ed4.png",
+   "tid": "18",
+   "tim": "content/file/d4ac9675b44944039d463837f888cb1c.svg"
+  },
+  "dt": "2026-12-24T20:00:27Z",
+  "t": 3
+ },
+ "13782519605": {
+  "data": {
+   "fn": "Josip",
+   "iposl": false,
+   "ln": "Juranović",
+   "mv": 501863,
+   "pi": "4598",
+   "pim": "content/file/17ce8593891544bbae052579071e5c45.png",
+   "tid": "40",
+   "tim": "content/file/8f4c7c08ee9b4dca85c28260fc5917bd.svg"
+  },
+  "dt": "2026-12-24T21:07:28Z",
+  "t": 3
+ },
+ "13782933656": {
+  "data": {
+   "fn": "Amos",
+   "iposl": false,
+   "ln": "Pieper",
+   "mv": 20425871,
+   "pi": "2294",
+   "pim": "content/file/32262c6e17164fd1a62ee34e358e2540.png",
+   "tid": "10",
+   "tim": "content/file/82f8ba6f2d9e46119e4deac25a0b5480.svg"
+  },
+  "dt": "2026-12-24T22:14:31Z",
+  "t": 3
  }
 }
