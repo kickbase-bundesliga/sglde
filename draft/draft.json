@@ -264,6 +264,21 @@
    "zeit": "2026-12-24T06:19:45.317Z",
    "von": "1589078",
    "nachgeholt": true
+  },
+  {
+   "nr": 28,
+   "runde": 2,
+   "m": "2259396",
+   "manuell": false,
+   "pid": "550",
+   "name": "Stefan Bell",
+   "verein": "M05",
+   "pos": "ABW",
+   "mw": 500000,
+   "mw_stand": "2026-12-24",
+   "zeit": "2026-12-24T11:08:51.473Z",
+   "von": "2259396",
+   "mw_soll": "2026-12-24"
   }
  ],
  "pausen": [],
