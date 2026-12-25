@@ -35202,5 +35202,182 @@
   },
   "dt": "2026-12-24T22:14:31Z",
   "t": 3
+ },
+ "13783347824": {
+  "data": {
+   "fn": "Lukas",
+   "iposl": false,
+   "ln": "Ullrich",
+   "mv": 891098,
+   "pi": "4333",
+   "pim": "content/file/27f19d9713034a05b1a7dedcb527f48d.png",
+   "tid": "15",
+   "tim": "content/file/7178ef92ad0747a5ad1a05d0783f5088.svg"
+  },
+  "dt": "2026-12-24T23:16:18Z",
+  "t": 3
+ },
+ "13783822646": {
+  "data": {
+   "fn": "Julian",
+   "iposl": false,
+   "ln": "Ryerson",
+   "mv": 11783793,
+   "pi": "2395",
+   "pim": "content/file/2998191f5e674fecb9ddf7762821ebc5.png",
+   "tid": "3",
+   "tim": "content/file/dc3d63ae79bf4282a4107bafcd572b99.svg"
+  },
+  "dt": "2026-12-25T00:18:08Z",
+  "t": 3
+ },
+ "13784205419": {
+  "data": {
+   "fn": "Cédric",
+   "iposl": false,
+   "ln": "Itten",
+   "mv": 500000,
+   "pi": "3139",
+   "pim": "content/file/f9970c0d0ce444ea8e63df405b4f4ac6.png",
+   "tid": "10",
+   "tim": "content/file/82f8ba6f2d9e46119e4deac25a0b5480.svg"
+  },
+  "dt": "2026-12-25T01:25:35Z",
+  "t": 3
+ },
+ "13784526503": {
+  "data": {
+   "fn": "Ismael",
+   "iposl": false,
+   "ln": "Saibari",
+   "mv": 6657399,
+   "pi": "14251",
+   "pim": "content/file/a8113275ef93446185b8dd4966df1834.png",
+   "tid": "2",
+   "tim": "content/file/ff70df040a9f4179a7b45219225a2273.svg"
+  },
+  "dt": "2026-12-25T02:26:42Z",
+  "t": 3
+ },
+ "13784826536": {
+  "data": {
+   "fn": "Nicolas",
+   "iposl": false,
+   "ln": "Seiwald",
+   "mv": 616501,
+   "pi": "6176",
+   "pim": "content/file/5320dfb79fb348369e61599e552840b0.png",
+   "tid": "43",
+   "tim": "content/file/29ceb88867954b548ca9e27d39d050c2.svg"
+  },
+  "dt": "2026-12-25T03:30:46Z",
+  "t": 3
+ },
+ "13785146990": {
+  "data": {
+   "fn": "Jobe",
+   "iposl": false,
+   "ln": "Bellingham",
+   "mv": 22956343,
+   "pi": "11099",
+   "pim": "content/file/5f42cc7cc7c5447aa341c17ba41ebcbe.png",
+   "tid": "3",
+   "tim": "content/file/dc3d63ae79bf4282a4107bafcd572b99.svg"
+  },
+  "dt": "2026-12-25T04:41:01Z",
+  "t": 3
+ },
+ "13785779024": {
+  "data": {
+   "fn": "Marc",
+   "iposl": false,
+   "ln": "Guiu",
+   "mv": 500000,
+   "pi": "6104",
+   "pim": "content/file/9ccdca6deb4c4831809374836463eb2d.png",
+   "tid": "43",
+   "tim": "content/file/29ceb88867954b548ca9e27d39d050c2.svg"
+  },
+  "dt": "2026-12-25T06:51:07Z",
+  "t": 3
+ },
+ "13786153208": {
+  "data": {
+   "fn": "David",
+   "iposl": false,
+   "ln": "Herold",
+   "mv": 500000,
+   "pi": "4292",
+   "pim": "content/file/78e179f9be5248c887e00608eaee10bc.png",
+   "tid": "15",
+   "tim": "content/file/7178ef92ad0747a5ad1a05d0783f5088.svg"
+  },
+  "dt": "2026-12-25T07:55:00Z",
+  "t": 3
+ },
+ "13786993478": {
+  "data": {
+   "fn": "Stefano",
+   "iposl": false,
+   "ln": "Marino",
+   "mv": 6220291,
+   "pi": "3336",
+   "pim": "content/file/197aeeb1c0994cb68e398212e6941782.png",
+   "tid": "29",
+   "tim": "content/file/ce455adfd794457f9ab90f7bab522812.svg"
+  },
+  "dt": "2026-12-25T10:08:38Z",
+  "t": 3
+ },
+ "13787364728": {
+  "data": {
+   "fn": "Willi",
+   "iposl": false,
+   "ln": "Orban",
+   "mv": 32909706,
+   "pi": "1246",
+   "pim": "content/file/1f7999ae3a674c74ac9b8d4f00ed1028.png",
+   "prurl": "pool/players/1246.jpg",
+   "tid": "43",
+   "tim": "content/file/29ceb88867954b548ca9e27d39d050c2.svg"
+  },
+  "dt": "2026-12-25T11:10:25Z",
+  "t": 3
+ },
+ "13787734979": {
+  "data": {
+   "fn": "Abdoul",
+   "iposl": false,
+   "ln": "Koné",
+   "mv": 798409,
+   "pi": "14896",
+   "pim": "content/file/4ca128a18c804aa59eeca0345b142d1c.png",
+   "tid": "43",
+   "tim": "content/file/29ceb88867954b548ca9e27d39d050c2.svg"
+  },
+  "dt": "2026-12-25T12:14:14Z",
+  "t": 3
+ },
+ "13788090761": {
+  "data": {
+   "fn": "Markus",
+   "iposl": false,
+   "ln": "Kolke",
+   "mv": 500000,
+   "pi": "3450",
+   "pim": "content/file/8e62a66ca620435fa877b6e0ed662c0b.png",
+   "tid": "10",
+   "tim": "content/file/82f8ba6f2d9e46119e4deac25a0b5480.svg"
+  },
+  "dt": "2026-12-25T13:19:05Z",
+  "t": 3
+ },
+ "13788246956": {
+  "data": {
+   "bn": 40000,
+   "day": 81
+  },
+  "dt": "2026-12-25T13:47:29Z",
+  "t": 22
  }
 }
