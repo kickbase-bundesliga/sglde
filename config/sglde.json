@@ -82,7 +82,7 @@
   "draft": {
     "_hinweis": "Rueckrunden-Draft 26/27. Picks laufen ueber die Webseite (draft.html) und den Cloudflare Worker. Zeiten in UTC (12:00 deutsche Zeit = 11:00Z im Winter).",
     "name": "Draft Rückrunde 26/27",
-    "start": "2026-12-20T09:20:00Z",
+    "start": "2027-01-02T11:00:00Z",
     "budget": 160000000,
     "budget_hart": false,
     "_budget_hart": "false = ueber dem Budget picken ist erlaubt (Warnung), true = Pick wird abgelehnt",
@@ -101,12 +101,12 @@
       "prof",
       "63108",
       "2256286",
-      "1403991",
       "2179845",
       "2092757",
+      "1403991",
       "1646647",
-      "1579476",
       "2259396",
+      "1579476",
       "1487878",
       "1998175",
       "1888476",
@@ -117,7 +117,7 @@
       "1787875",
       "841764"
     ],
-    "_reihenfolge": "Umgekehrte Tabelle nach ST 14 (vom Nutzer bestaetigt); Prof uebernimmt Yannicks Platz. Wird nach der endgueltigen ST-14-Abrechnung (20.12. abends) noch einmal geprueft.",
+    "_reihenfolge": "Endgueltig (Nutzer 25.12.): umgekehrte Tabelle nach ST 14 (Hinrunden-Abschluss), Snake, Prof (fuer Yannick, Kickbase-ID 1125403) beginnt.",
     "namen": {
       "63108": "WaveDaBreaker",
       "2256286": "Charco8",
@@ -149,8 +149,6 @@
       "1646647"
     ],
     "_admins": "Nur Anzeige; Admin-Rechte kommen vom Admin-PIN im Worker.",
-    "start_echt": "2027-01-03T11:00:00Z",
-    "_test": "TESTLAUF Admin-Team seit 20.12. 10:20 - danach start wieder auf start_echt setzen und draft/draft.json leeren",
     "kickbase_ids": {
       "prof": "1125403"
     }
