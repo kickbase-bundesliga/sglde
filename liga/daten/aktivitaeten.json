@@ -35583,5 +35583,119 @@
   },
   "dt": "2026-12-26T12:56:45Z",
   "t": 3
+ },
+ "13796319815": {
+  "data": {
+   "fn": "Lucas",
+   "iposl": false,
+   "ln": "Vázquez",
+   "mv": 1573184,
+   "pi": "3754",
+   "pim": "content/file/1636c5905fe44210aa3526352673cb13.png",
+   "tid": "7",
+   "tim": "content/file/e06a055a6eaf4fd7bebfadb35037f957.svg"
+  },
+  "dt": "2026-12-26T14:00:35Z",
+  "t": 3
+ },
+ "13796683793": {
+  "data": {
+   "fn": "Love",
+   "iposl": false,
+   "ln": "Arrhov",
+   "mv": 500000,
+   "pi": "12285",
+   "pim": "content/file/02ec19133f8a43768226917be968f9f8.png",
+   "tid": "4",
+   "tim": "content/file/422de82bee3b47eb898699d6d27095ba.svg"
+  },
+  "dt": "2026-12-26T15:09:32Z",
+  "t": 3
+ },
+ "13797005381": {
+  "data": {
+   "fn": "Iaia",
+   "iposl": false,
+   "ln": "Danfa",
+   "mv": 500000,
+   "pi": "16567",
+   "pim": "content/file/74652c5105a042e29415bd7661a18a70.png",
+   "tid": "15",
+   "tim": "content/file/7178ef92ad0747a5ad1a05d0783f5088.svg"
+  },
+  "dt": "2026-12-26T16:12:24Z",
+  "t": 3
+ },
+ "13797339407": {
+  "data": {
+   "fn": "Igor",
+   "iposl": false,
+   "ln": "Matanović",
+   "mv": 30301475,
+   "pi": "3304",
+   "pim": "content/file/6bb42fe3c2da4e1e9f8ad8dc25f1cc85.png",
+   "tid": "5",
+   "tim": "content/file/6c1a9f14b668493283f966834891aa70.svg"
+  },
+  "dt": "2026-12-26T17:16:20Z",
+  "t": 3
+ },
+ "13797693314": {
+  "data": {
+   "fn": "Martin",
+   "iposl": false,
+   "ln": "Adeline",
+   "mv": 4833799,
+   "pi": "15283",
+   "pim": "content/file/a88b98f2845e4a508b7e59e2bce5ff27.png",
+   "tid": "6",
+   "tim": "content/file/c9b7d8772f324f9badeb285af4c5810a.svg"
+  },
+  "dt": "2026-12-26T18:25:19Z",
+  "t": 3
+ },
+ "13798042211": {
+  "data": {
+   "fn": "Robin",
+   "iposl": false,
+   "ln": "Zentner",
+   "mv": 12123964,
+   "pi": "1590",
+   "pim": "content/file/dad81a3053174c60b16a47385173f2d5.png",
+   "prurl": "pool/players/1590.jpg",
+   "tid": "18",
+   "tim": "content/file/d4ac9675b44944039d463837f888cb1c.svg"
+  },
+  "dt": "2026-12-26T19:26:12Z",
+  "t": 3
+ },
+ "13798445369": {
+  "data": {
+   "fn": "Philipp",
+   "iposl": false,
+   "ln": "Sander",
+   "mv": 3969174,
+   "pi": "2560",
+   "pim": "content/file/fb578835ac86440a8189e44877f9bcc8.png",
+   "tid": "15",
+   "tim": "content/file/7178ef92ad0747a5ad1a05d0783f5088.svg"
+  },
+  "dt": "2026-12-26T20:30:20Z",
+  "t": 3
+ },
+ "13798834358": {
+  "data": {
+   "fn": "Janis",
+   "iposl": false,
+   "ln": "Blaswich",
+   "mv": 500000,
+   "pi": "4",
+   "pim": "content/file/d17035064d4a480484cb35d2dab54e46.png",
+   "prurl": "pool/players/4.jpg",
+   "tid": "7",
+   "tim": "content/file/e06a055a6eaf4fd7bebfadb35037f957.svg"
+  },
+  "dt": "2026-12-26T21:37:19Z",
+  "t": 3
  }
 }
