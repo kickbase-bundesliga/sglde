@@ -38,37 +38,65 @@ function antwort(req, daten, status) {
 // ---------------------------------------------------------------- GitHub
 async function gh(env, pfad, opt) {
   opt = opt || {};
-  const r = await fetch("https://api.github.com/repos/" + REPO + "/contents/" + pfad + (opt.method ? "" : "?ref=main"), {
-    method: opt.method || "GET",
-    headers: {"Authorization": "Bearer " + env.GITHUB_TOKEN, "Accept": "application/vnd.github+json",
-      "User-Agent": "sglde-draft-worker", "X-GitHub-Api-Version": "2022-11-28"},
-    body: opt.body ? JSON.stringify(opt.body) : undefined});
-  return r;
+  const headers = {"Authorization": "Bearer " + env.GITHUB_TOKEN, "Accept": "application/vnd.github+json",
+    "User-Agent": "sglde-draft-worker", "X-GitHub-Api-Version": "2022-11-28"};
+  if (opt.etag) headers["If-None-Match"] = opt.etag;
+  return fetch("https://api.github.com/repos/" + REPO + "/contents/" + pfad + (opt.method ? "" : "?ref=main"), {
+    method: opt.method || "GET", headers, body: opt.body ? JSON.stringify(opt.body) : undefined});
 }
 function b64decode(s) { const bin = atob(s.replace(/\n/g, "")); return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))); }
 function b64encode(s) { const b = new TextEncoder().encode(s); let bin = ""; for (const x of b) bin += String.fromCharCode(x); return btoa(bin); }
-
-async function datei(env, pfad) {
-  const r = await gh(env, pfad);
-  if (!r.ok) throw new Error("GitHub " + pfad + ": " + r.status);
-  const j = await r.json();
-  return {daten: JSON.parse(b64decode(j.content)), sha: j.sha};
+function limitFehler(r, pfad) {
+  const reset = Number(r.headers.get("x-ratelimit-reset") || 0);
+  if ((r.status === 403 || r.status === 429) && (r.headers.get("x-ratelimit-remaining") === "0" || r.status === 429)) {
+    const uhr = reset ? new Date(reset * 1000).toLocaleTimeString("de-DE", {timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit"}) : "?";
+    return new Error("GitHub-Abruflimit erreicht – wieder frei ab ca. " + uhr + " Uhr.");
+  }
+  return new Error("GitHub " + pfad + ": " + r.status);
 }
 
-let cache = {zeit: 0, wert: null};
+// Bedingte Abrufe (ETag): Antwortet GitHub mit 304 "unveraendert", zaehlt das NICHT gegen das Stundenlimit.
+const dateiCache = {};
+async function datei(env, pfad) {
+  const alt = dateiCache[pfad];
+  const r = await gh(env, pfad, {etag: alt && alt.etag});
+  if (r.status === 304 && alt) return alt;
+  if (!r.ok) {
+    if (alt) return alt;           // lieber den letzten bekannten Stand als einen Fehler
+    throw limitFehler(r, pfad);
+  }
+  const j = await r.json();
+  const wert = {daten: JSON.parse(b64decode(j.content)), sha: j.sha, etag: r.headers.get("etag")};
+  dateiCache[pfad] = wert;
+  return wert;
+}
+
+// Einstellungen 10 Minuten merken, Draft-Stand hoechstens alle 4 Sekunden (meist nur "unveraendert").
+let cache = {zeit: 0, wert: null}, statisch = {zeit: 0, e: null};
 async function laden(env, frisch) {
   if (!frisch && cache.wert && Date.now() - cache.zeit < 4000) return cache.wert;
-  const [c, d] = await Promise.all([datei(env, CONFIG), datei(env, DATEI)]);
-  const e = c.daten.draft;
-  cache = {zeit: Date.now(), wert: {e, d: d.daten, sha: d.sha}};
+  if (!statisch.e || Date.now() - statisch.zeit > 600000) {
+    const c = await datei(env, CONFIG);
+    statisch = {zeit: Date.now(), e: c.daten.draft};
+  }
+  const d = await datei(env, DATEI);
+  cache = {zeit: Date.now(), wert: {e: statisch.e, d: d.daten, sha: d.sha}};
   return cache.wert;
 }
 async function speichern(env, d, sha, nachricht) {
   const r = await gh(env, DATEI, {method: "PUT", body: {message: nachricht, sha,
     content: b64encode(JSON.stringify(d, null, 1) + "\n"), committer: {name: "sglde-draft", email: "41898282+github-actions[bot]@users.noreply.github.com"}}});
-  if (r.status === 409 || r.status === 422) return false; // jemand war schneller -> neu laden und nochmal
-  if (!r.ok) throw new Error("Speichern fehlgeschlagen: " + r.status + " " + (await r.text()).slice(0, 200));
-  cache.zeit = 0;
+  if (r.status === 409 || r.status === 422) { cache.zeit = 0; delete dateiCache[DATEI]; return false; } // jemand war schneller -> neu laden und nochmal
+  if (!r.ok) {
+    const lf = limitFehler(r, DATEI);
+    if (lf.message.startsWith("GitHub-Abruflimit")) throw lf;
+    throw new Error("Speichern fehlgeschlagen: " + r.status + " " + (await r.text()).slice(0, 200));
+  }
+  const j = await r.json().catch(() => null), neuSha = j && j.content && j.content.sha;
+  if (neuSha) {
+    dateiCache[DATEI] = {daten: d, sha: neuSha, etag: null};
+    cache = {zeit: Date.now(), wert: {e: statisch.e || (cache.wert && cache.wert.e), d, sha: neuSha}};
+  } else { cache.zeit = 0; delete dateiCache[DATEI]; }
   return true;
 }
 
