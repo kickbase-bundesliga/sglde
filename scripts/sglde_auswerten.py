@@ -56,6 +56,45 @@ def berlin_nach_utc(dt_lokal):
     return dt_lokal - berlin_offset(probe)
 
 
+# ---------------------------------------------------------------- Marktwerte eines Tages (fuer Gleichstand bei der Abgabe)
+MW_URL = "https://raw.githubusercontent.com/kickbase-bundesliga/kickbase-bundesliga.github.io/main/marktwerte/bundesliga/%s.csv"
+MW_CACHE = os.path.join(ORDNER, "liga", "daten", "mw_tage")
+_mw = {}
+
+
+def mw_tag(datum):
+    """Marktwerte (Spieler-ID -> MW) eines Tages aus der KBL-Marktwert-Sammlung; gemerkt in liga/daten/mw_tage/."""
+    if datum in _mw:
+        return _mw[datum]
+    pfad = os.path.join(MW_CACHE, datum + ".json")
+    werte = None
+    if os.path.exists(pfad):
+        with open(pfad, encoding="utf-8") as f:
+            werte = json.load(f)
+    else:
+        text = None
+        lokal = os.path.join(os.path.dirname(ORDNER), "kbl", "marktwerte", "bundesliga", datum + ".csv")
+        try:
+            if os.path.exists(lokal):
+                with open(lokal, encoding="utf-8") as f:
+                    text = f.read()
+            else:
+                import urllib.request
+                with urllib.request.urlopen(MW_URL % datum, timeout=20) as r:
+                    text = r.read().decode("utf-8")
+        except Exception:
+            text = None
+        if text:
+            import csv
+            import io
+            werte = {z["Spieler-ID"]: int(z["Marktwert"] or 0) for z in csv.DictReader(io.StringIO(text), delimiter=";")}
+            os.makedirs(MW_CACHE, exist_ok=True)
+            with open(pfad, "w", encoding="utf-8") as f:
+                json.dump(werte, f, separators=(",", ":"))
+    _mw[datum] = werte or {}
+    return _mw[datum]
+
+
 def frist_berechnen(letzter_anstoss_utc, regel="Di 22:00"):
     """Frist = naechster Dienstag (Wochentag aus der Regel) nach dem letzten Anstoss, Ortszeit Berlin."""
     tage = {"Mo": 0, "Di": 1, "Mi": 2, "Do": 3, "Fr": 4, "Sa": 5, "So": 6}
@@ -273,11 +312,18 @@ def auswerten(jetzt=None):
                 stufe, top = "800+", 5
             else:
                 continue
-            elf = sorted(aufstellungen[st][u], key=lambda x: -(x["p"] or 0))
+            # Regel: bei gleicher Punktzahl steht der Spieler mit dem hoeheren Marktwert hoeher (MW am Tag der
+            # Abrechnung, also am Tag nach dem letzten Spiel). Nur bei gleichem MW UND gleichen Punkten zaehlen beide.
+            l_an = utc(info["letzter_anstoss"])
+            mwt = mw_tag(((l_an + berlin_offset(l_an)).date() + datetime.timedelta(days=1)).isoformat())
+            for x in aufstellungen[st][u]:
+                x["mw"] = mwt.get(x["i"])
+            elf = sorted(aufstellungen[st][u], key=lambda x: (-(x["p"] or 0), -(x.get("mw") or 0)))
             if not elf:
                 continue
-            grenze = elf[min(top, len(elf)) - 1]["p"] or 0
-            kandidaten = [x for x in elf if (x["p"] or 0) >= grenze]
+            g = elf[min(top, len(elf)) - 1]
+            gp, gm = g["p"] or 0, g.get("mw") or 0
+            kandidaten = [x for x in elf if (x["p"] or 0) > gp or ((x["p"] or 0) == gp and (x.get("mw") or 0) >= gm)]
             kids = {x["i"] for x in kandidaten}
             # Verkaeufe dieser Kandidaten ab Spieltagsbeginn
             verk = [t for t in alle_transfers if t["uid"] == u and t["art"] == "verkauf"
@@ -309,7 +355,7 @@ def auswerten(jetzt=None):
                 status = "ueberfaellig"
             eintrag = {
                 "i": u, "mdp": m["mdp"], "mdpl": m["mdpl"], "stufe": stufe, "top": top,
-                "kandidaten": [{"i": x["i"], "n": x["n"], "p": x["p"],
+                "kandidaten": [{"i": x["i"], "n": x["n"], "p": x["p"], "mw": x.get("mw"),
                                 "weg": next((("markt" if t["gegen"] == "Markt" else "manager")
                                              for t in verk if t["pi"] == x["i"]), None)}
                                for x in kandidaten],
