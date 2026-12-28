@@ -35888,5 +35888,197 @@
   },
   "dt": "2026-12-28T00:05:18Z",
   "t": 3
+ },
+ "13808479985": {
+  "data": {
+   "fn": "Lorenz",
+   "iposl": false,
+   "ln": "Assignon",
+   "mv": 3610323,
+   "pi": "11043",
+   "pim": "content/file/9a09f4c605aa4708839026cfa823e807.png",
+   "tid": "9",
+   "tim": "content/file/9a1bb78d0ccf45f895797c0c6d8c4d40.svg"
+  },
+  "dt": "2026-12-28T01:07:23Z",
+  "t": 3
+ },
+ "13808819114": {
+  "data": {
+   "fn": "Stefan",
+   "iposl": false,
+   "ln": "Bell",
+   "mv": 500000,
+   "pi": "550",
+   "pim": "content/file/b5f9d86fa6414225acae1ed532dfb2e7.png",
+   "prurl": "pool/players/550.jpg",
+   "tid": "18",
+   "tim": "content/file/d4ac9675b44944039d463837f888cb1c.svg"
+  },
+  "dt": "2026-12-28T02:14:58Z",
+  "t": 3
+ },
+ "13809146768": {
+  "data": {
+   "fn": "Frederik",
+   "iposl": false,
+   "ln": "Rönnow",
+   "mv": 12956095,
+   "pi": "2279",
+   "pim": "content/file/a74539007fa347f28af0ce83caafef6f.png",
+   "prurl": "pool/players/2279.jpg",
+   "tid": "40",
+   "tim": "content/file/8f4c7c08ee9b4dca85c28260fc5917bd.svg"
+  },
+  "dt": "2026-12-28T03:23:09Z",
+  "t": 3
+ },
+ "13809472838": {
+  "data": {
+   "fn": "Oskar",
+   "iposl": false,
+   "ln": "Wójcik",
+   "mv": 3638671,
+   "pi": "15256",
+   "pim": "content/file/97c455965a994f56b1d9c44f02427633.png",
+   "tid": "10",
+   "tim": "content/file/82f8ba6f2d9e46119e4deac25a0b5480.svg"
+  },
+  "dt": "2026-12-28T04:32:24Z",
+  "t": 3
+ },
+ "13810289630": {
+  "data": {
+   "bn": 70000,
+   "day": 84
+  },
+  "dt": "2026-12-28T07:05:33Z",
+  "t": 22
+ },
+ "13810585052": {
+  "data": {
+   "fn": "Vitalie",
+   "iposl": false,
+   "ln": "Becker",
+   "mv": 5044645,
+   "pi": "8277",
+   "pim": "content/file/e467725d314c414688deb0c9754900e0.png",
+   "tid": "8",
+   "tim": "content/file/fed743ec085c41a9b2453875157257fe.svg"
+  },
+  "dt": "2026-12-28T07:52:39Z",
+  "t": 3
+ },
+ "13811001986": {
+  "data": {
+   "fn": "Wael",
+   "iposl": false,
+   "ln": "Mohya",
+   "mv": 15213027,
+   "pi": "11748",
+   "pim": "content/file/4fc954ae0ffd4f5ab6d58a98b51cccd9.png",
+   "tid": "15",
+   "tim": "content/file/7178ef92ad0747a5ad1a05d0783f5088.svg"
+  },
+  "dt": "2026-12-28T08:59:36Z",
+  "t": 3
+ },
+ "13811406491": {
+  "data": {
+   "fn": "Benedict",
+   "iposl": false,
+   "ln": "Hollerbach",
+   "mv": 607895,
+   "pi": "6111",
+   "pim": "content/file/212f0c9603f04c869640c40bdbb0a396.png",
+   "tid": "18",
+   "tim": "content/file/d4ac9675b44944039d463837f888cb1c.svg"
+  },
+  "dt": "2026-12-28T10:06:32Z",
+  "t": 3
+ },
+ "13811813846": {
+  "data": {
+   "fn": "Faik",
+   "iposl": false,
+   "ln": "Sakar",
+   "mv": 500000,
+   "pi": "9965",
+   "pim": "content/file/8acfc6a0b1524998999efe1e686302d4.png",
+   "tid": "13",
+   "tim": "content/file/8d68c946b9774505b8292adfa910d0a0.svg"
+  },
+  "dt": "2026-12-28T11:16:31Z",
+  "t": 3
+ },
+ "13812190967": {
+  "data": {
+   "fn": "Jan",
+   "iposl": false,
+   "ln": "Gyamerah",
+   "mv": 1081772,
+   "pi": "859",
+   "pim": "content/file/605c8e04a1e448d28636a175391a6394.png",
+   "tid": "77",
+   "tim": "content/file/0316d4ec54e94ae4afac4ba34fcec8de.svg"
+  },
+  "dt": "2026-12-28T12:23:28Z",
+  "t": 3
+ },
+ "13812537299": {
+  "data": {
+   "fn": "Thijs",
+   "iposl": true,
+   "ln": "Dallinga",
+   "mv": 500000,
+   "pi": "16945",
+   "pim": "content/file/d21cde8e6ee1406b851d72ee0a5cdc81.png",
+   "tid": "28",
+   "tim": "content/file/dca70c4089fd4623932b245c0e81eaba.svg"
+  },
+  "dt": "2026-12-28T13:27:21Z",
+  "t": 3
+ },
+ "13812855842": {
+  "data": {
+   "fn": "Lennard",
+   "iposl": false,
+   "ln": "Maloney",
+   "mv": 500000,
+   "pi": "2399",
+   "pim": "content/file/8ae05919f4ae4c4a8ea0e0fdc6e08e32.png",
+   "tid": "18",
+   "tim": "content/file/d4ac9675b44944039d463837f888cb1c.svg"
+  },
+  "dt": "2026-12-28T14:28:12Z",
+  "t": 3
+ },
+ "13813173734": {
+  "data": {
+   "fn": "Afonso",
+   "iposl": false,
+   "ln": "Moreira",
+   "mv": 23399117,
+   "pi": "15199",
+   "pim": "content/file/91b4b5c394a1464f98589ffa59af5aec.png",
+   "tid": "7",
+   "tim": "content/file/e06a055a6eaf4fd7bebfadb35037f957.svg"
+  },
+  "dt": "2026-12-28T15:29:04Z",
+  "t": 3
+ },
+ "13813490195": {
+  "data": {
+   "fn": "Wouter",
+   "iposl": false,
+   "ln": "Burger",
+   "mv": 10087062,
+   "pi": "11631",
+   "pim": "content/file/50a59d7c22f64565b2f31bba1dfae5bd.png",
+   "tid": "14",
+   "tim": "content/file/5212904732a04199aab426e44067347c.svg"
+  },
+  "dt": "2026-12-28T16:30:59Z",
+  "t": 3
  }
 }
