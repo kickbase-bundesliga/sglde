@@ -118,6 +118,7 @@ button.an { background: var(--gold); color: var(--grund); border-color: var(--go
 .hinweis { font-size: .85rem; color: var(--leise) }
 .regel { border-bottom: 1px solid var(--linie); padding: 10px 0 }
 .regel summary { cursor: pointer; font-weight: 600 }
+table.strafen td, table.strafen th { white-space: normal; vertical-align: top } table.strafen td:first-child { width: 45% }
 .regel p, .regel ul { margin: 8px 0 0; max-width: 70ch }
 /* Historie */
 .medaille { display: inline-block; min-width: 1.7em; text-align: center; font: 700 .7rem var(--f-titel); border-radius: 3px; padding: 0 4px; margin-left: 4px; color: var(--leise); background: var(--flaeche2) }
@@ -593,27 +594,90 @@ function historie() {
 // ------------------------------------------------------------ Regeln
 function regeln() {
   const r = D.regeln || {};
+  const block = (t, inhalt) => `<section class="tafel regelblock"><h2 style="margin-bottom:6px">${t}</h2>${inhalt}</section>`;
   const eintrag = (t, inhalt, offen) => `<details class="regel" ${offen ? "open" : ""}><summary>${t}</summary>${inhalt}</details>`;
-  return `<section class="tafel"><h2 style="margin-bottom:12px">Regeln</h2>
-    <div class="kennzahlen" style="margin-bottom:14px">
-      <div class="kz"><div class="bez">Spielzeit</div><div class="wert">Hinrunde</div></div>
-      <div class="kz"><div class="bez">Budget</div><div class="wert">variabel</div></div>
-      <div class="kz"><div class="bez">Kader</div><div class="wert zahl">${r.kader}</div></div>
-      <div class="kz"><div class="bez">Je Verein</div><div class="wert zahl">max. ${r.max_je_verein}</div></div>
-      <div class="kz"><div class="bez">Draft</div><div class="wert zahl">${r.draft_runden} Runden</div></div>
+  const kopf = `<section class="tafel"><h2 style="margin-bottom:12px">Regeln</h2>
+    <div class="kennzahlen">
+      <div class="kz"><div class="bez">Budget</div><div class="wert">160 Mio.</div></div>
+      <div class="kz"><div class="bez">Kader</div><div class="wert zahl">max. ${r.kader || 14}</div></div>
+      <div class="kz"><div class="bez">Je Verein</div><div class="wert zahl">max. ${r.max_je_verein || 2}</div></div>
+      <div class="kz"><div class="bez">Draft</div><div class="wert zahl">${r.draft_runden || 11} Runden</div></div>
+      <div class="kz"><div class="bez">Minus im Draft</div><div class="wert">max. 40 Mio.</div></div>
       <div class="kz"><div class="bez">Underpay / Boni</div><div class="wert">aus</div></div>
-    </div>
-    ${eintrag("Abgabepflicht nach dem Spieltag", `<ul>
-      <li><strong>Platz 1–3 des Spieltags:</strong> immer einen der Top 3 abgeben, egal wie viele Punkte.</li>
-      <li><strong>1000+ Punkte:</strong> einen der Top 3 abgeben.</li>
-      <li><strong>800+ Punkte:</strong> einen der Top 5 abgeben.</li>
-      <li>Gilt nur für die aufgestellten Spieler. „Top 3/5“ = die Spieler mit den meisten Punkten an diesem Spieltag.</li>
-      <li>Punktgleichstand an der Grenze: alle punktgleichen Spieler gehören zur Auswahl.</li>
-      <li>Wer mehrere Bedingungen erfüllt, hat trotzdem nur eine Pflicht (die strengere).</li></ul>`, true)}
-    ${eintrag("Nur an den Markt", `<p>Der Spieler muss an den Markt verkauft werden. Ein Verkauf an einen Mitmanager zählt nicht; dann muss ein anderer Spieler aus der Auswahl an den Markt.</p>`)}
-    ${eintrag("Frist und Strafe", `<p>Frist ist Dienstag 22 Uhr nach dem Spieltag. Danach muss zusätzlich ein Spieler aus der aufgestellten Elf, der noch im Kader ist, an den Markt verkauft werden, und an jedem weiteren Tag noch einer.</p>`)}
-    ${eintrag("Bumstabelle", `<p>Zählt die Punkte, die abgegebene Spieler nach ihrer Abgabe gemacht haben, bis sie wieder beim abgebenden Manager im Kader stehen und dort aufgestellt werden.</p>`)}
-  </section>`;
+    </div></section>`;
+
+  const allgemein = block("Allgemeine Ligaregeln",
+    eintrag("Liga-Format", `<ul>
+      <li>Full-Draft-Liga: gedraftet wird zu Saisonbeginn und zur Halbzeit.</li>
+      <li>Nach Spieltag 14 gibt es einen Soft-Reset (Winterpause), danach den Rückrunden-Draft.</li>
+      <li>Draftreihenfolge der Rückrunde: umgekehrte Tabelle der Hinrunde.</li></ul>`, true) +
+    eintrag("Kader, Budget und Einstellungen", `<ul>
+      <li>Budget 160 Mio., Kader höchstens ${r.kader || 14} Spieler, höchstens ${r.max_je_verein || 2} Spieler je Verein.</li>
+      <li>Keine Boni für Achievements, kein Underpay.</li>
+      <li>Keine Gnade bei Minus.</li>
+      <li>Der Transfermarkt öffnet 12–24 Stunden nach Draftende, zu einer guten Uhrzeit (Termin wird angekündigt).</li></ul>`, true) +
+    eintrag("Vereinswechsel eines Spielers (2er-Regel)", `<ul>
+      <li>Bricht ein Vereinswechsel die Regel „max. ${r.max_je_verein || 2} je Verein“, muss einer der Spieler verkauft werden – an den Markt oder an einen Mitmanager.</li>
+      <li>Zeit dafür: 24 Stunden plus die Zeit bis zum nächsten MW-Update bzw. Spieltagsbeginn – der Transfer muss also bis 22:03 Uhr vor dem übernächsten MW-Update bzw. vor Spieltagsbeginn erfolgt sein.</li>
+      <li>Die Zeit zählt ab der Meldung bei LigaInsider mit der Überschrift „Offiziell: Verein X verpflichtet/leiht aus“.</li></ul>`) +
+    eintrag("Kommunikation und Handel", `<ul>
+      <li>Kommunikation ausschließlich über den Discord in den vorgesehenen Kanälen – öffentlich, fair, keine privaten Deals.</li>
+      <li><strong>#trade-block:</strong> Spieler zum Tausch oder Verkauf anbieten, im Format „Verkaufe Spieler X – Preis (VB, Richtpreis oder Fixpreis)“ oder „Tausche Spieler X – suche Position Y“.</li>
+      <li><strong>#verkauf-verhandlungen:</strong> Feilschen um den Verkaufspreis. Ein Richtpreis verpflichtet nicht zum Verkauf zu diesem Preis, ist aber gute Sitte.</li>
+      <li><strong>#spielertausch-verhandlungen:</strong> Tauschbörse für Angebote zu angebotenen Spielern.</li>
+      <li>Nach einem Spieltagssieg gibt es ein Siegermemo (Sprachnachricht).</li></ul>`) +
+    eintrag("Tamperingverbot / Ragebaiterlaubnis", `<ul>
+      <li>Spielernamen, die noch nicht gedraftet wurden, dürfen nicht erwähnt werden (Ausnahme: #manager-hilfe-kb).</li>
+      <li>Andeutungen und absichtliches Anschießen von Managern bzw. in die Falle locken sind erlaubt (z. B. ein Hurrikane-GIF als Anspielung auf Harry Kane).</li>
+      <li>Steckt ein Spielername zufällig in einem Wort (z. B. „man bleibt einfach stark“), gilt die Regel nicht, solange kein Tampering-Versuch erkennbar ist. Wer das bewusst ausnutzt, riskiert Anpassungen und Extra-Strafen.</li>
+      <li>Geltungsbereich: der SGLDE-Kosmos, also die WhatsApp-Ping-Gruppe und alle Kanäle des Servers außer dem Mod-Bereich und den Kanälen unter „infos-wichtig“.</li></ul>`));
+
+  const abgabe = block("Abgaberegeln",
+    eintrag("Wer muss abgeben?", `<ul>
+      <li><strong>Platz 1–3 des Spieltags:</strong> einen der Top-3-Spieler abgeben.</li>
+      <li><strong>Über 1000 Punkte:</strong> einen der Top-3-Spieler abgeben.</li>
+      <li><strong>Über 800 Punkte:</strong> einen der Top-5-Spieler abgeben.</li>
+      <li>Keine Doppelstrafe: Es gilt immer nur die höchstmögliche Abgaberegel.</li>
+      <li>Top-X-Spieler = nur die aufgestellten Spieler, sortiert nach ihren Punkten am Spieltag.</li>
+      <li>Nach dem Spieltag vor dem Soft-Reset (ST 14) und nach dem letzten Spieltag der Saison gibt es keine Abgabe.</li></ul>`, true) +
+    eintrag("Frist", `<ul>
+      <li>Dienstag, 22 Uhr (Tag nach der Abrechnung).</li>
+      <li>Bei englischen Wochen o. Ä.: 22 Uhr am Tag nach der Abrechnung.</li></ul>`, true) +
+    eintrag("Nur an den Transfermarkt", `<p>Der Spieler muss an den Transfermarkt verkauft werden. Ein Verkauf an einen Mitmanager erfüllt die Abgaberegel nicht.</p>`) +
+    eintrag("Gleiche Punktzahl", `<ul>
+      <li>Bei gleicher Punktzahl steht der Spieler mit dem höheren Marktwert auf der höheren Position. Beispiel: Kimmich (50 Mio.) und Bellingham (5 Mio.) sind punktgleich auf 3 und 4 → Kimmich zählt als 3., Bellingham als 4.</li>
+      <li>Gleicher Marktwert und gleiche Punkte (z. B. 2× 500 Tsd. und 0 Punkte): beide Spieler dürfen zur Abgabe gewählt werden.</li></ul>`) +
+    eintrag("Bumstabelle", `<p>Zählt die Punkte, die abgegebene Spieler nach ihrer Abgabe gemacht haben, bis sie wieder beim abgebenden Manager im Kader stehen und dort aufgestellt werden.</p>`));
+
+  const draft = block("Draftregeln und Ablauf",
+    eintrag("Draftregeln", `<ul>
+      <li>${r.draft_runden || 11} Runden im Snake-Modus (Runde 1: 1 → letzter, Runde 2: letzter → 1, usw.).</li>
+      <li>Höchstens 1 Torwart pro Manager draftbar.</li>
+      <li>Höchstens 40 Mio. ins Minus draftbar – im Draftboard sind deshalb maximal 200 Mio. Budget möglich.</li>
+      <li>Potenzielle Transfers zu draften ist erlaubt; der konkrete Name wird im Draftboard und im Pick-Channel eingetragen. Spieler, die noch nicht in der App sind, kosten den Marktwert zu dem Zeitpunkt, an dem sie zugeordnet werden können.</li>
+      <li>Keine Vorabsprachen, vor allem nicht im Sinne von „Ich drafte X, wenn du mir Y tradest“.</li>
+      <li>Wave ordnet die Spieler nach dem Draft schnellstmöglich per Admin-Tool zu.</li></ul>`, true) +
+    eintrag("So wird gepickt", `<ul>
+      <li>Jeder Pick kommt in den #pick-channel und ins <a href="draft.html">Online-Draftboard</a> (Übersicht, Budget- und Kaderplanung, Spielerliste).</li>
+      <li>Pflichtangaben im Pick-Channel: Picknummer, Name des Managers, Name des Spielers und Tag des nächsten Managers. GIFs und Wortspiele dürfen ergänzen, gelten aber nicht als gültiger Pick.</li></ul>`, true) +
+    eintrag("Ablauf und Pickzeit", `<ul>
+      <li>Der Start wird vorher angekündigt (Rückrunde: 2.1., 12 Uhr).</li>
+      <li>Pro Pick gibt es maximal 3 Stunden. Die Zeit beginnt mit dem Tag im #pick-channel; danach ist der nächste Manager dran.</li>
+      <li>Die Uhr läuft von 8 bis 22 Uhr. Picks nach 22 Uhr sind erlaubt, die 3 Stunden laufen dann aber erst am nächsten Morgen weiter – so kann nachts gepickt werden, ohne dass Berufstätige benachteiligt sind.</li>
+      <li>Doppelpick: 3 Stunden zusammen für beide Picks, nicht 6.</li>
+      <li>Wer seine 3 Stunden verpasst hat, darf jederzeit nachpicken, sobald er wieder online ist.</li>
+      <li>Fehlpick (z. B. Spieler schon gepickt, 2. Torwart, 3. Spieler eines Vereins): Der Draft läuft weiter, der nächste Manager darf picken, nachgepickt wird wie bei einer Zeitüberschreitung. Im Draftboard sind falsche Spieler (außer per Freitext) gar nicht erst möglich.</li>
+      <li>Alle Picks müssen bis zum Ablauf der 3-Stunden-Frist des letzten Managers gemacht sein.</li></ul>`));
+
+  const strafen = block("Strafkatalog",
+    `<div class="scroll"><table class="strafen"><thead><tr><th>Verstoß</th><th>Strafe</th></tr></thead><tbody>
+      <tr><td>Abgabe nicht bis zur Frist erfolgt</td><td>Für jeden Tag Verspätung muss zusätzlich ein aufgestellter Spieler, der noch im Kader ist, an den Markt verkauft werden.</td></tr>
+      <tr><td>Pick ohne Pflichtangaben (Picknummer, Manager, Spieler, Tag des nächsten Managers)</td><td>100 Tsd. pauschal je Pick; bis zu 500 Tsd., wenn der Name des gepickten Spielers fehlt.</td></tr>
+      <tr><td>Absichtlich nach dem MW-Update picken, um bei einem fallenden Spieler Geld zu sparen (entscheidet die Liga-Leitung)</td><td>Geldstrafe, beim ersten Mal 1 Mio.</td></tr>
+      <tr><td>Tampering (Nennung nicht gedrafteter Spieler)</td><td>Punkte- oder Geldstrafe je nach Schwere, wird öffentlich und/oder heimlich diskutiert.</td></tr>
+    </tbody></table></div>`);
+
+  return `<div class="stapel">${kopf}${allgemein}${abgabe}${draft}${strafen}</div>`;
 }
 
 // ------------------------------------------------------------ Steuerung
