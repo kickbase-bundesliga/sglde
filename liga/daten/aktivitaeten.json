@@ -36080,5 +36080,90 @@
   },
   "dt": "2026-12-28T16:30:59Z",
   "t": 3
+ },
+ "13813822001": {
+  "data": {
+   "fn": "Fabio",
+   "iposl": false,
+   "ln": "Gruber",
+   "mv": 12875572,
+   "pi": "10122",
+   "pim": "content/file/278ee138191a434c98f6a644a68e553c.png",
+   "tid": "18",
+   "tim": "content/file/d4ac9675b44944039d463837f888cb1c.svg"
+  },
+  "dt": "2026-12-28T17:35:58Z",
+  "t": 3
+ },
+ "13814165750": {
+  "data": {
+   "fn": "Adam",
+   "iposl": false,
+   "ln": "Hložek",
+   "mv": 10962164,
+   "pi": "3471",
+   "pim": "content/file/0606d17707ec41e88e6b708a7c7d69e1.png",
+   "tid": "14",
+   "tim": "content/file/5212904732a04199aab426e44067347c.svg"
+  },
+  "dt": "2026-12-28T18:44:02Z",
+  "t": 3
+ },
+ "13814515127": {
+  "data": {
+   "fn": "Kevin",
+   "iposl": false,
+   "ln": "Müller",
+   "mv": 500000,
+   "pi": "755",
+   "pim": "content/file/9267ef7e0ff04d8d8f68116e2baab8fa.png",
+   "tid": "8",
+   "tim": "content/file/fed743ec085c41a9b2453875157257fe.svg"
+  },
+  "dt": "2026-12-28T19:48:00Z",
+  "t": 3
+ },
+ "13814871065": {
+  "data": {
+   "fn": "Kastriot",
+   "iposl": false,
+   "ln": "Imeri",
+   "mv": 500000,
+   "pi": "17306",
+   "pim": "content/file/519a3e49722c466c8c84b4986bec9a36.png",
+   "tid": "40",
+   "tim": "content/file/8f4c7c08ee9b4dca85c28260fc5917bd.svg"
+  },
+  "dt": "2026-12-28T20:58:10Z",
+  "t": 3
+ },
+ "13815685109": {
+  "data": {
+   "fn": "Timo",
+   "iposl": false,
+   "ln": "Hübers",
+   "mv": 500000,
+   "pi": "2069",
+   "pim": "content/file/6dbad3a67b1c4ffa892f8bef224e9f85.png",
+   "prurl": "pool/players/2069.jpg",
+   "tid": "28",
+   "tim": "content/file/dca70c4089fd4623932b245c0e81eaba.svg"
+  },
+  "dt": "2026-12-28T23:11:23Z",
+  "t": 3
+ },
+ "13816576814": {
+  "data": {
+   "fn": "Tom",
+   "iposl": false,
+   "ln": "Rothe",
+   "mv": 6667879,
+   "pi": "3102",
+   "pim": "content/file/82917858d1a74a7f90a2d9dfca456b71.png",
+   "tid": "40",
+   "tim": "content/file/8f4c7c08ee9b4dca85c28260fc5917bd.svg"
+  },
+  "dt": "2026-12-29T01:22:27Z",
+  "t": 3
  }
 }
