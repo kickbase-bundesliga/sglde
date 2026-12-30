@@ -491,6 +491,10 @@ function verlauf() {
 // ------------------------------------------------------------ Admin
 function zeichneAdmin() {
   const el = document.getElementById("admin");
+  // Waehrend im Admin-Bereich ein Auswahlfeld offen ist (oder gerade getippt wird), nicht neu zeichnen –
+  // sonst klappt das Dropdown bei jeder Aktualisierung zu und die Auswahl geht verloren.
+  const fa = document.activeElement;
+  if (ich && !el.hidden && fa && el.contains(fa) && (fa.tagName === "SELECT" || fa.tagName === "INPUT")) return;
   if (!ich || !ich.admin) { el.hidden = true; return; }
   el.hidden = false;
   const pause = (DR.pausen || []).some(p => !p.bis);
