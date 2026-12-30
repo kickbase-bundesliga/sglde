@@ -36400,5 +36400,34 @@
   },
   "dt": "2026-12-29T23:07:16Z",
   "t": 3
+ },
+ "13824299087": {
+  "data": {
+   "fn": "Patrick",
+   "iposl": false,
+   "ln": "Osterhage",
+   "mv": 500000,
+   "pi": "2722",
+   "pim": "content/file/60fae74949d64f7dbfc181f788ffc48c.png",
+   "tid": "5",
+   "tim": "content/file/6c1a9f14b668493283f966834891aa70.svg"
+  },
+  "dt": "2026-12-30T00:09:08Z",
+  "t": 3
+ },
+ "13824703331": {
+  "data": {
+   "fn": "Philipp",
+   "iposl": false,
+   "ln": "Lienhart",
+   "mv": 24768544,
+   "pi": "2084",
+   "pim": "content/file/748f11f6c0294a41850137ab1c162436.png",
+   "prurl": "pool/players/2084.jpg",
+   "tid": "5",
+   "tim": "content/file/6c1a9f14b668493283f966834891aa70.svg"
+  },
+  "dt": "2026-12-30T01:16:34Z",
+  "t": 3
  }
 }
