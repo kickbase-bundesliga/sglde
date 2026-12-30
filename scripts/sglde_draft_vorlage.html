@@ -102,6 +102,10 @@ table.board tfoot td { background: var(--flaeche2); padding: 6px 7px; font-size:
 .filter { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px }
 .filter input[type=search] { min-width: 190px; flex: 1 1 190px }
 .filter input[type=number] { width: 90px }
+.vwahl { position: relative } .vwahl summary { cursor: pointer; list-style: none; border: 1px solid var(--linie); border-radius: 4px; padding: 6px 28px 6px 10px; background: var(--flaeche); position: relative; white-space: nowrap }
+.vwahl summary::after { content: "▾"; position: absolute; right: 10px; color: var(--leise) } .vwahl summary::-webkit-details-marker { display: none }
+.vliste { position: absolute; z-index: 30; top: calc(100% + 4px); left: 0; min-width: 210px; max-height: 320px; overflow: auto; background: var(--flaeche); border: 1px solid var(--linie); border-radius: 6px; padding: 8px 10px; box-shadow: 0 8px 24px rgba(0,0,0,.3); display: grid; gap: 4px }
+.vliste img { width: 16px; height: 16px; vertical-align: -3px }
 .chipwahl { display: inline-flex; border: 1px solid var(--linie); border-radius: 4px; overflow: hidden }
 .chipwahl button { border: 0; border-radius: 0; padding: 6px 10px }
 .chipwahl button + button { border-left: 1px solid var(--linie) }
@@ -206,7 +210,7 @@ let DR = D.draft;                  // {picks, pausen, log}
 let versatzServer = 0;             // Serverzeit - lokale Zeit
 let live = false, letzterAbruf = null, abrufFehler = null;
 let POOL = [], POOL_STAND = null, POOL_KARTE = {};
-const ansicht = {tab: lesen("tab", "board"), pos: "", verein: "", suche: "", mwMin: "", mwMax: "", nurMoeglich: false, nurStern: false,
+const ansicht = {tab: lesen("tab", "board"), pos: [], verein: [], suche: "", mwMin: "", mwMax: "", nurMoeglich: false, nurStern: false,
   sort: lesen("sort", ["mw", -1]), anz: 80, adminFuer: ""};
 let ich = lesen("ich", null);      // {m, pin, admin}
 let sterne = lesen("sterne", []);
@@ -407,8 +411,8 @@ function spielerListe() {
   const aus = fuer ? DraftLogik.ausgaben(DR, fuer) : 0;
   let l = POOL.filter(p => {
     if (!ansicht.zeigeWeg && weg[p.pid]) return false;
-    if (ansicht.pos && p.pos !== ansicht.pos) return false;
-    if (ansicht.verein && p.verein !== ansicht.verein) return false;
+    if (ansicht.pos.length && !ansicht.pos.includes(p.pos)) return false;
+    if (ansicht.verein.length && !ansicht.verein.includes(p.verein)) return false;
     if (q && !p.such.includes(q)) return false;
     if (ansicht.mwMin !== "" && p.mw < ansicht.mwMin * 1e6) return false;
     if (ansicht.mwMax !== "" && p.mw > ansicht.mwMax * 1e6) return false;
@@ -426,8 +430,8 @@ function spielerListe() {
   const gesamt = l.length; l = l.slice(0, ansicht.anz);
   let h = `<div class="spalten"><section class="tafel"><div class="filter">
     <input type="search" id="fSuche" placeholder="Spieler oder Verein suchen" value="${esc(ansicht.suche)}">
-    <span class="chipwahl">${["", ...POSL].map(p => `<button data-fpos="${p}" class="${ansicht.pos === p ? "an" : ""}">${p || "Alle"}</button>`).join("")}</span>
-    <select id="fVerein"><option value="">Alle Vereine</option>${vereine.map(v => `<option value="${esc(v)}" ${ansicht.verein === v ? "selected" : ""}>${esc(v)}</option>`).join("")}</select>
+    <span class="chipwahl" title="Mehrere Positionen gleichzeitig wählbar">${["", ...POSL].map(p => `<button data-fpos="${p}" class="${p ? (ansicht.pos.includes(p) ? "an" : "") : (!ansicht.pos.length ? "an" : "")}">${p || "Alle"}</button>`).join("")}</span>
+    ${vereinsWahl(vereine)}
     <span class="wahl klein"><span class="leise">MW</span><input type="number" id="fMin" min="0" step="0.5" placeholder="von" value="${ansicht.mwMin}"><span class="leise">–</span><input type="number" id="fMax" min="0" step="0.5" placeholder="bis" value="${ansicht.mwMax}"><span class="leise">Mio.</span></span>
   </div><div class="filter">
     <label class="haken"><input type="checkbox" id="fMoeglich" ${ansicht.nurMoeglich ? "checked" : ""}> nur für ${fuer ? esc(name(fuer)) : "mich"} möglich</label>
@@ -569,10 +573,26 @@ function zeichnen() {
   berechnen(); unterzeile(); zeichneClock(); zeichneUnterreiter(); zeichneIch(); zeichneAdmin();
   const fokus = document.activeElement && document.activeElement.id, pos = fokus && document.activeElement.selectionStart;
   const el = document.getElementById("inhalt");
+  // Scrollpositionen behalten: Fenster, Board und alle Scrollbereiche (z. B. Freie-Spieler-Liste, Vereinsauswahl)
+  const wy = window.scrollY, sel = ".board-wrap, .scroll, .vliste", alt = [...el.querySelectorAll(sel)].map(x => [x.scrollLeft, x.scrollTop]);
   el.innerHTML = (SEITEN[ansicht.tab] || board)();
+  const neu = [...el.querySelectorAll(sel)];
+  if (neu.length === alt.length) neu.forEach((x, i) => { x.scrollLeft = alt[i][0]; x.scrollTop = alt[i][1]; });
+  if (Math.abs(window.scrollY - wy) > 1) window.scrollTo(0, wy);
   if (fokus === "fSuche") { const f = document.getElementById("fSuche"); if (f) { f.focus(); try { f.setSelectionRange(pos, pos); } catch (e) {} } }
   document.getElementById("fuss").textContent = `Spielerdaten und Marktwerte: Kickbase (über die KBL-Seite)${live ? " · Draft-Stand live" : " · Stand beim Bauen der Seite: " + new Date(D.erstellt).toLocaleString("de-DE")}`;
 }
+
+// Vereine: mehrere auswaehlbar (aufklappbare Liste mit Haken)
+let vereinOffen = false;
+function vereinsWahl(vereine) {
+  const n = ansicht.verein.length;
+  return `<details class="vwahl" ${vereinOffen ? "open" : ""}><summary>${n ? n === 1 ? esc(ansicht.verein[0]) : n + " Vereine" : "Alle Vereine"}</summary>
+    <div class="vliste"><label class="haken"><input type="checkbox" data-fver="" ${n ? "" : "checked"}> Alle Vereine</label>
+    ${vereine.map(v => `<label class="haken"><input type="checkbox" data-fver="${esc(v)}" ${ansicht.verein.includes(v) ? "checked" : ""}> ${vlogo(v)} ${esc(v)}</label>`).join("")}</div></details>`;
+}
+document.addEventListener("toggle", ev => { if (ev.target.classList && ev.target.classList.contains("vwahl")) vereinOffen = ev.target.open; }, true);
+document.addEventListener("click", ev => { if (vereinOffen && !ev.target.closest(".vwahl")) { const d = document.querySelector(".vwahl"); if (d) d.open = false; } });
 
 // ------------------------------------------------------------ Ereignisse
 document.addEventListener("input", e => {
@@ -582,7 +602,7 @@ document.addEventListener("input", e => {
 });
 document.addEventListener("change", e => {
   const id = e.target.id;
-  if (id === "fVerein") ansicht.verein = e.target.value;
+  if (e.target.dataset && e.target.dataset.fver != null) { const v = e.target.dataset.fver; ansicht.verein = !v ? [] : e.target.checked ? ansicht.verein.concat(v) : ansicht.verein.filter(x => x !== v); }
   else if (id === "fMoeglich") ansicht.nurMoeglich = e.target.checked;
   else if (id === "fStern") ansicht.nurStern = e.target.checked;
   else if (id === "fWeg") ansicht.zeigeWeg = e.target.checked;
@@ -595,7 +615,7 @@ document.addEventListener("click", async e => {
   const t = e.target.closest("[data-tab],[data-fpos],[data-sort],[data-stern],[data-pick],[data-akt]");
   if (!t) return;
   if (t.dataset.tab) { ansicht.tab = t.dataset.tab; merken("tab", ansicht.tab); zeichnen(); return; }
-  if (t.dataset.fpos != null && t.matches("[data-fpos]")) { ansicht.pos = t.dataset.fpos; zeichnen(); return; }
+  if (t.dataset.fpos != null && t.matches("[data-fpos]")) { const p = t.dataset.fpos; ansicht.pos = !p ? [] : ansicht.pos.includes(p) ? ansicht.pos.filter(x => x !== p) : ansicht.pos.concat(p); if (ansicht.pos.length === POSL.length) ansicht.pos = []; zeichnen(); return; }
   if (t.dataset.sort) { const k = t.dataset.sort, num = SPALTEN.find(s => s[0] === k)[2];
     ansicht.sort = ansicht.sort[0] === k ? [k, -ansicht.sort[1]] : [k, num ? -1 : 1]; merken("sort", ansicht.sort); zeichnen(); return; }
   if (t.dataset.stern) { const p = t.dataset.stern; sterne = sterne.includes(p) ? sterne.filter(x => x !== p) : sterne.concat(p); merken("sterne", sterne); zeichnen(); return; }
