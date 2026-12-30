@@ -396,8 +396,27 @@ function managerSeite() {
     (p.top_spieler || []).map(s => `<tr><td><strong>${esc(s.n)}</strong></td><td class="r zahl">${fmt(s.p)}</td><td class="r leise klein">${s.einsaetze}× aufgestellt</td></tr>`).join("") + `</tbody></table></section>`;
   h += `<section class="tafel"><h3>Aktueller Kader</h3><div class="scroll"><table><thead><tr><th>Pos.</th><th>Spieler</th><th class="r">Punkte</th><th class="r">Marktwert</th><th class="r">seit Kauf</th></tr></thead><tbody>` +
     b.kader.map(k => `<tr><td class="leise">${POS[k.pos] || ""}</td><td>${esc(k.n)}</td><td class="r zahl">${fmt(k.p)}</td><td class="r zahl">${mio(k.mv)}</td><td class="r zahl" style="color:var(--${(k.diff || 0) >= 0 ? "gut" : "schlecht"})">${k.diff == null ? "–" : (k.diff >= 0 ? "+" : "") + mio(k.diff)}</td></tr>`).join("") +
-    `</tbody></table></div></section></div></div>`;
+    `</tbody></table></div></section></div>` + managerAbgaben(u) + `</div>`;
   return h;
+}
+// Abgaben des Managers je Spieltag (aus der Abgabeliste), mit Punkten des abgegebenen Spielers danach (Bumstabelle)
+function managerAbgaben(u) {
+  const zeilen = [];
+  Object.keys(D.abgaben || {}).map(Number).sort((a, b) => a - b).forEach(st => {
+    const e = ((D.abgaben[st] || {}).liste || []).find(x => x.i === u);
+    if (e) zeilen.push([st, e]);
+  });
+  const bums = {}; (D.bums || []).filter(b => b.u === u).forEach(b => bums[b.st + "|" + b.i] = b);
+  const body = zeilen.length ? zeilen.map(([st, e]) => {
+    const a = e.abgegeben, bu = a ? bums[st + "|" + a.i] : null;
+    const straf = (e.straf_verkaeufe || []).map(x => esc(x.n)).join(", ");
+    return `<tr><td class="r zahl">${st}</td><td class="r zahl">${fmt(e.mdp)}</td><td class="leise klein">${esc(e.stufe || "")}</td>
+      <td>${a ? `<strong>${esc(a.n)}</strong>` : `<span class="leise">–</span>`}${e.ausnahme ? ` <span class="leise klein">(${esc(e.ausnahme.grund || e.ausnahme || "Ausnahme")})</span>` : ""}</td>
+      <td class="r zahl">${a && a.preis ? mio(a.preis) : "–"}</td><td class="leise klein">${a && a.dt ? datum(a.dt) : "–"}</td>
+      <td class="p-${esc(e.status || "")}">${STATUS[e.status] || esc(e.status || "")}${e.strafe ? ` · ${e.strafe} Strafverkauf${e.strafe > 1 ? "e" : ""}` : ""}${straf ? ` <span class="leise klein">(${straf})</span>` : ""}</td>
+      <td class="r zahl">${bu ? fmt(bu.summe) : "–"}</td></tr>`; }).join("") : `<tr><td colspan="8" class="leise">Bisher keine Abgabepflicht.</td></tr>`;
+  return `<section class="tafel" style="margin-top:16px"><h3>Abgaben je Spieltag</h3><p class="hinweis" style="margin-top:0">Alle Spieltage mit Abgabepflicht: Punkte am Spieltag, Regel, abgegebener Spieler mit Verkaufspreis und Zeitpunkt, Status. „Danach“ = Punkte des abgegebenen Spielers seit der Abgabe (wie in der Bumstabelle).</p>
+    <div class="scroll"><table><thead><tr><th class="r">ST</th><th class="r">Punkte</th><th>Regel</th><th>Abgegeben</th><th class="r">Preis</th><th>Wann</th><th>Status</th><th class="r">Danach</th></tr></thead><tbody>${body}</tbody></table></div></section>`;
 }
 
 // ------------------------------------------------------------ Transfers
