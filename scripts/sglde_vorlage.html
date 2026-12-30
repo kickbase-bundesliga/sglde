@@ -602,7 +602,7 @@ function regeln() {
       <div class="kz"><div class="bez">Kader</div><div class="wert zahl">max. ${r.kader || 14}</div></div>
       <div class="kz"><div class="bez">Je Verein</div><div class="wert zahl">max. ${r.max_je_verein || 2}</div></div>
       <div class="kz"><div class="bez">Draft</div><div class="wert zahl">${r.draft_runden || 11} Runden</div></div>
-      <div class="kz"><div class="bez">Minus im Draft</div><div class="wert">max. 40 Mio.</div></div>
+      <div class="kz"><div class="bez">Minus im Draft</div><div class="wert">bis 33 %</div></div>
       <div class="kz"><div class="bez">Underpay / Boni</div><div class="wert">aus</div></div>
     </div></section>`;
 
@@ -647,7 +647,7 @@ function regeln() {
     eintrag("Draftregeln", `<ul>
       <li>${r.draft_runden || 11} Runden im Snake-Modus (Runde 1: 1 → letzter, Runde 2: letzter → 1, usw.).</li>
       <li>Höchstens 1 Torwart pro Manager draftbar.</li>
-      <li>Höchstens 40 Mio. ins Minus draftbar – im Draftboard sind deshalb maximal 200 Mio. Budget möglich.</li>
+      <li>Bis zu 33 % des Budgets ins Minus draftbar, also bis 52,8 Mio. – im Draftboard sind damit maximal 212,8 Mio. möglich.</li>
       <li>Potenzielle Transfers zu draften ist erlaubt; der konkrete Name wird im Draftboard und im Pick-Channel eingetragen. Spieler, die noch nicht in der App sind, kosten den Marktwert zu dem Zeitpunkt, an dem sie zugeordnet werden können.</li>
       <li>Keine Vorabsprachen, vor allem nicht im Sinne von „Ich drafte X, wenn du mir Y tradest“.</li>
       <li>Wave ordnet die Spieler nach dem Draft schnellstmöglich per Admin-Tool zu.</li></ul>`, true) +
