@@ -36429,5 +36429,111 @@
   },
   "dt": "2026-12-30T01:16:34Z",
   "t": 3
+ },
+ "13825024841": {
+  "data": {
+   "fn": "Angelo",
+   "iposl": false,
+   "ln": "Stiller",
+   "mv": 23945547,
+   "pi": "2694",
+   "pim": "content/file/11b094668fbf453fa70c2bcce7ffa8e8.png",
+   "tid": "9",
+   "tim": "content/file/9a1bb78d0ccf45f895797c0c6d8c4d40.svg"
+  },
+  "dt": "2026-12-30T02:20:11Z",
+  "t": 3
+ },
+ "13825967405": {
+  "data": {
+   "fn": "Ludovit",
+   "iposl": false,
+   "ln": "Reis",
+   "mv": 15913492,
+   "pi": "3281",
+   "pim": "content/file/26849913be5b4a51b680b9430d889bf4.png",
+   "tid": "10",
+   "tim": "content/file/82f8ba6f2d9e46119e4deac25a0b5480.svg"
+  },
+  "dt": "2026-12-30T05:34:29Z",
+  "t": 3
+ },
+ "13826351951": {
+  "data": {
+   "fn": "Oliver",
+   "iposl": false,
+   "ln": "Batista Meier",
+   "mv": 500000,
+   "pi": "2301",
+   "pim": "content/file/80153ba03a7849fdae3b398764d24b18.png",
+   "tid": "29",
+   "tim": "content/file/ce455adfd794457f9ab90f7bab522812.svg"
+  },
+  "dt": "2026-12-30T06:44:28Z",
+  "t": 3
+ },
+ "13826778443": {
+  "data": {
+   "fn": "Darwin",
+   "iposl": false,
+   "ln": "Soylu",
+   "mv": 500000,
+   "pi": "14926",
+   "pim": "content/file/5cb0e397fead443c8b6edad320c05fb5.png",
+   "tid": "10",
+   "tim": "content/file/82f8ba6f2d9e46119e4deac25a0b5480.svg"
+  },
+  "dt": "2026-12-30T07:53:24Z",
+  "t": 3
+ },
+ "13827214430": {
+  "data": {
+   "fn": "Bara Sapoko",
+   "iposl": false,
+   "ln": "Ndiaye",
+   "mv": 1077342,
+   "pi": "12314",
+   "pim": "content/file/68a7688ebea44fc49865d84afbf17a38.png",
+   "tid": "2",
+   "tim": "content/file/ff70df040a9f4179a7b45219225a2273.svg"
+  },
+  "dt": "2026-12-30T09:02:25Z",
+  "t": 3
+ },
+ "13827420992": {
+  "data": {
+   "bn": 90000,
+   "day": 86
+  },
+  "dt": "2026-12-30T09:36:39Z",
+  "t": 22
+ },
+ "13828365191": {
+  "data": {
+   "fn": "Livan",
+   "iposl": false,
+   "ln": "Burcu",
+   "mv": 2181941,
+   "pi": "8381",
+   "pim": "content/file/9ee1048c9191462c82b58e23f1dbf647.png",
+   "tid": "40",
+   "tim": "content/file/8f4c7c08ee9b4dca85c28260fc5917bd.svg"
+  },
+  "dt": "2026-12-30T12:24:24Z",
+  "t": 3
+ },
+ "13828692014": {
+  "data": {
+   "fn": "Nediljko",
+   "iposl": false,
+   "ln": "Labrović",
+   "mv": 500000,
+   "pi": "7696",
+   "pim": "content/file/ab74d9253f714c34b29783c84700fd13.png",
+   "tid": "13",
+   "tim": "content/file/8d68c946b9774505b8292adfa910d0a0.svg"
+  },
+  "dt": "2026-12-30T13:26:19Z",
+  "t": 3
  }
 }
