@@ -36635,5 +36635,182 @@
   },
   "dt": "2026-12-30T23:19:53Z",
   "t": 3
+ },
+ "13832344193": {
+  "data": {
+   "bn": 100000,
+   "day": 87
+  },
+  "dt": "2026-12-31T00:01:25Z",
+  "t": 22
+ },
+ "13832537165": {
+  "data": {
+   "fn": "Jens",
+   "iposl": false,
+   "ln": "Stage",
+   "mv": 4472904,
+   "pi": "3481",
+   "pim": "content/file/1660e6fa98fe418d8a4abdb17bda1d62.png",
+   "tid": "10",
+   "tim": "content/file/82f8ba6f2d9e46119e4deac25a0b5480.svg"
+  },
+  "dt": "2026-12-31T00:29:49Z",
+  "t": 3
+ },
+ "13832925380": {
+  "data": {
+   "fn": "Johan",
+   "iposl": false,
+   "ln": "Bakayoko",
+   "mv": 2018956,
+   "pi": "8061",
+   "pim": "content/file/1b1b3bd47f834642b2d8169d2b018ec2.png",
+   "tid": "43",
+   "tim": "content/file/29ceb88867954b548ca9e27d39d050c2.svg"
+  },
+  "dt": "2026-12-31T01:39:24Z",
+  "t": 3
+ },
+ "13833277676": {
+  "data": {
+   "fn": "Tim",
+   "iposl": false,
+   "ln": "Oermann",
+   "mv": 500000,
+   "pi": "4318",
+   "pim": "content/file/b9857e88faaf4de1a3450f6301c5448e.png",
+   "tid": "7",
+   "tim": "content/file/e06a055a6eaf4fd7bebfadb35037f957.svg"
+  },
+  "dt": "2026-12-31T02:48:38Z",
+  "t": 3
+ },
+ "13833603317": {
+  "data": {
+   "fn": "Timo",
+   "iposl": false,
+   "ln": "Becker",
+   "mv": 2672940,
+   "pi": "2762",
+   "pim": "content/file/f1cc618a8f9e4121bc762da081feea87.png",
+   "tid": "8",
+   "tim": "content/file/fed743ec085c41a9b2453875157257fe.svg"
+  },
+  "dt": "2026-12-31T03:58:50Z",
+  "t": 3
+ },
+ "13833914015": {
+  "data": {
+   "fn": "Daniel",
+   "iposl": false,
+   "ln": "Svensson",
+   "mv": 17906417,
+   "pi": "10115",
+   "pim": "content/file/da063055c5d14c798dd8d7427fb2a48f.png",
+   "tid": "3",
+   "tim": "content/file/dc3d63ae79bf4282a4107bafcd572b99.svg"
+  },
+  "dt": "2026-12-31T05:05:57Z",
+  "t": 3
+ },
+ "13834257176": {
+  "data": {
+   "fn": "Yukhym",
+   "iposl": false,
+   "ln": "Konoplia",
+   "mv": 500000,
+   "pi": "7774",
+   "pim": "content/file/37facc3b42e54ca4aa5a24fb0c96cc4d.png",
+   "tid": "15",
+   "tim": "content/file/7178ef92ad0747a5ad1a05d0783f5088.svg"
+  },
+  "dt": "2026-12-31T06:15:03Z",
+  "t": 3
+ },
+ "13834653986": {
+  "data": {
+   "fn": "Matthias",
+   "iposl": false,
+   "ln": "Ginter",
+   "mv": 31821544,
+   "pi": "49",
+   "pim": "content/file/a8c1cfae192947a6b91e1c32238cf2d6.png",
+   "prurl": "pool/players/49.jpg",
+   "tid": "5",
+   "tim": "content/file/6c1a9f14b668493283f966834891aa70.svg"
+  },
+  "dt": "2026-12-31T07:25:03Z",
+  "t": 3
+ },
+ "13835059751": {
+  "data": {
+   "fn": "Sven",
+   "iposl": false,
+   "ln": "Michel",
+   "mv": 500000,
+   "pi": "168",
+   "pim": "content/file/e03c92ddb64b4dfaa85fddc8832168ef.png",
+   "tid": "29",
+   "tim": "content/file/ce455adfd794457f9ab90f7bab522812.svg"
+  },
+  "dt": "2026-12-31T08:29:53Z",
+  "t": 3
+ },
+ "13835490026": {
+  "data": {
+   "fn": "Nnamdi",
+   "iposl": false,
+   "ln": "Collins",
+   "mv": 1379240,
+   "pi": "2864",
+   "pim": "content/file/47efb7c32b294c238dcddcc3bd26ac21.png",
+   "tid": "4",
+   "tim": "content/file/422de82bee3b47eb898699d6d27095ba.svg"
+  },
+  "dt": "2026-12-31T09:38:47Z",
+  "t": 3
+ },
+ "13835842160": {
+  "data": {
+   "fn": "Francis",
+   "iposl": false,
+   "ln": "Onyeka",
+   "mv": 11770650,
+   "pi": "7463",
+   "pim": "content/file/1a2f3b7f876a41d09094a01b0c8e60e6.png",
+   "tid": "77",
+   "tim": "content/file/0316d4ec54e94ae4afac4ba34fcec8de.svg"
+  },
+  "dt": "2026-12-31T10:39:35Z",
+  "t": 3
+ },
+ "13836560165": {
+  "data": {
+   "fn": "Sebastiaan",
+   "iposl": false,
+   "ln": "Bornauw",
+   "mv": 12867843,
+   "pi": "2725",
+   "pim": "content/file/c1ed9f2c04094baba39830835dee8f7a.png",
+   "tid": "6",
+   "tim": "content/file/c9b7d8772f324f9badeb285af4c5810a.svg"
+  },
+  "dt": "2026-12-31T12:50:14Z",
+  "t": 3
+ },
+ "13836899246": {
+  "data": {
+   "fn": "Young-Woo",
+   "iposl": false,
+   "ln": "Seol",
+   "mv": 500000,
+   "pi": "13806",
+   "pim": "content/file/289057255d0a4849abe36e235dc92700.png",
+   "tid": "13",
+   "tim": "content/file/8d68c946b9774505b8292adfa910d0a0.svg"
+  },
+  "dt": "2026-12-31T13:54:05Z",
+  "t": 3
  }
 }
