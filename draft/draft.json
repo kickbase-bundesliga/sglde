@@ -239,6 +239,21 @@
    "zeit": "2027-01-02T13:48:03.406Z",
    "von": "Admin Roth",
    "mw_soll": "2027-01-02"
+  },
+  {
+   "nr": 17,
+   "runde": 1,
+   "m": "1787875",
+   "manuell": false,
+   "pid": "3069",
+   "name": "Felix Nmecha",
+   "verein": "BVB",
+   "pos": "MF",
+   "mw": 34988942,
+   "mw_stand": "2027-01-02",
+   "zeit": "2027-01-02T13:55:46.715Z",
+   "von": "1787875",
+   "mw_soll": "2027-01-02"
   }
  ],
  "pausen": [],
