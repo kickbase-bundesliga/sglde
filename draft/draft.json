@@ -194,6 +194,21 @@
    "zeit": "2027-01-02T12:42:17.089Z",
    "von": "1589078",
    "mw_soll": "2027-01-02"
+  },
+  {
+   "nr": 14,
+   "runde": 1,
+   "m": "1062745",
+   "manuell": false,
+   "pid": "1664",
+   "name": "Maximilian Mittelstädt",
+   "verein": "VFB",
+   "pos": "ABW",
+   "mw": 35021689,
+   "mw_stand": "2027-01-02",
+   "zeit": "2027-01-02T12:42:37.820Z",
+   "von": "Admin Wave",
+   "mw_soll": "2027-01-02"
   }
  ],
  "pausen": [],
