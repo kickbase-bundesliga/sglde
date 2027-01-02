@@ -149,6 +149,21 @@
    "zeit": "2027-01-02T11:38:12.234Z",
    "von": "1487878",
    "mw_soll": "2027-01-02"
+  },
+  {
+   "nr": 11,
+   "runde": 1,
+   "m": "1998175",
+   "manuell": false,
+   "pid": "6080",
+   "name": "Aleksandar Pavlović",
+   "verein": "FCB",
+   "pos": "MF",
+   "mw": 41371093,
+   "mw_stand": "2027-01-02",
+   "zeit": "2027-01-02T12:19:03.267Z",
+   "von": "Admin Wave",
+   "mw_soll": "2027-01-02"
   }
  ],
  "pausen": [],
