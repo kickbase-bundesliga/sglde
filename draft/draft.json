@@ -569,6 +569,21 @@
    "zeit": "2027-01-02T16:11:46.124Z",
    "von": "Admin Wave",
    "mw_soll": "2027-01-02"
+  },
+  {
+   "nr": 39,
+   "runde": 3,
+   "m": "2256286",
+   "manuell": false,
+   "pid": "11006",
+   "name": "Yuito Suzuki",
+   "verein": "SCF",
+   "pos": "MF",
+   "mw": 24504155,
+   "mw_stand": "2027-01-02",
+   "zeit": "2027-01-02T16:12:10.665Z",
+   "von": "Admin Wave",
+   "mw_soll": "2027-01-02"
   }
  ],
  "pausen": [],
