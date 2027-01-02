@@ -224,6 +224,21 @@
    "zeit": "2027-01-02T13:14:21.271Z",
    "von": "2582819",
    "mw_soll": "2027-01-02"
+  },
+  {
+   "nr": 16,
+   "runde": 1,
+   "m": "1478741",
+   "manuell": false,
+   "pid": "7676",
+   "name": "Fabian Rieder",
+   "verein": "FCA",
+   "pos": "MF",
+   "mw": 28746979,
+   "mw_stand": "2027-01-02",
+   "zeit": "2027-01-02T13:48:03.406Z",
+   "von": "Admin Roth",
+   "mw_soll": "2027-01-02"
   }
  ],
  "pausen": [],
