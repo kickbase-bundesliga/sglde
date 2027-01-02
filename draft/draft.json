@@ -299,6 +299,21 @@
    "zeit": "2027-01-02T14:00:25.412Z",
    "von": "1787875",
    "mw_soll": "2027-01-02"
+  },
+  {
+   "nr": 21,
+   "runde": 2,
+   "m": "1478741",
+   "manuell": false,
+   "pid": "7737",
+   "name": "Joey Veerman",
+   "verein": "BVB",
+   "pos": "MF",
+   "mw": 24259356,
+   "mw_stand": "2027-01-02",
+   "zeit": "2027-01-02T14:35:10.021Z",
+   "von": "Admin Poeti",
+   "mw_soll": "2027-01-02"
   }
  ],
  "pausen": [],
