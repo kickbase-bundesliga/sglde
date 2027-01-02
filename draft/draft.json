@@ -329,6 +329,21 @@
    "zeit": "2027-01-02T14:44:53.890Z",
    "von": "2582819",
    "mw_soll": "2027-01-02"
+  },
+  {
+   "nr": 23,
+   "runde": 2,
+   "m": "1062745",
+   "manuell": false,
+   "pid": "3304",
+   "name": "Igor Matanović",
+   "verein": "SCF",
+   "pos": "ST",
+   "mw": 30819413,
+   "mw_stand": "2027-01-02",
+   "zeit": "2027-01-02T14:48:05.266Z",
+   "von": "Admin Poeti",
+   "mw_soll": "2027-01-02"
   }
  ],
  "pausen": [],
