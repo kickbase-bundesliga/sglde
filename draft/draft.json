@@ -59,6 +59,21 @@
    "zeit": "2027-01-02T11:03:58.062Z",
    "von": "Admin Wave",
    "mw_soll": "2027-01-02"
+  },
+  {
+   "nr": 5,
+   "runde": 1,
+   "m": "2092757",
+   "manuell": false,
+   "pid": "2687",
+   "name": "Christopher Nkunku",
+   "verein": "RBL",
+   "pos": "ST",
+   "mw": 30487072,
+   "mw_stand": "2027-01-02",
+   "zeit": "2027-01-02T11:14:45.068Z",
+   "von": "2092757",
+   "mw_soll": "2027-01-02"
   }
  ],
  "pausen": [],
