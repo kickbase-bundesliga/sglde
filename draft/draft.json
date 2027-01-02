@@ -539,6 +539,21 @@
    "zeit": "2027-01-02T16:06:08.954Z",
    "von": "prof",
    "mw_soll": "2027-01-02"
+  },
+  {
+   "nr": 37,
+   "runde": 3,
+   "m": "prof",
+   "manuell": false,
+   "pid": "9684",
+   "name": "Alexis Claude-Maurice",
+   "verein": "FCA",
+   "pos": "MF",
+   "mw": 12148343,
+   "mw_stand": "2027-01-02",
+   "zeit": "2027-01-02T16:06:34.035Z",
+   "von": "prof",
+   "mw_soll": "2027-01-02"
   }
  ],
  "pausen": [],
