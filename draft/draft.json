@@ -584,6 +584,21 @@
    "zeit": "2027-01-02T16:12:10.665Z",
    "von": "Admin Wave",
    "mw_soll": "2027-01-02"
+  },
+  {
+   "nr": 40,
+   "runde": 3,
+   "m": "2179845",
+   "manuell": false,
+   "pid": "9642",
+   "name": "Chrislain Matsima",
+   "verein": "FCA",
+   "pos": "ABW",
+   "mw": 11650839,
+   "mw_stand": "2027-01-02",
+   "zeit": "2027-01-02T16:12:25.242Z",
+   "von": "Admin Wave",
+   "mw_soll": "2027-01-02"
   }
  ],
  "pausen": [],
