@@ -44,6 +44,21 @@
    "zeit": "2027-01-02T11:02:20.728Z",
    "von": "2256286",
    "mw_soll": "2027-01-02"
+  },
+  {
+   "nr": 4,
+   "runde": 1,
+   "m": "2179845",
+   "manuell": false,
+   "pid": "1685",
+   "name": "Joshua Kimmich",
+   "verein": "FCB",
+   "pos": "MF",
+   "mw": 53826582,
+   "mw_stand": "2027-01-02",
+   "zeit": "2027-01-02T11:03:58.062Z",
+   "von": "Admin Wave",
+   "mw_soll": "2027-01-02"
   }
  ],
  "pausen": [],
