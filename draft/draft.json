@@ -419,6 +419,21 @@
    "zeit": "2027-01-02T15:06:50.732Z",
    "von": "Admin Poeti",
    "mw_soll": "2027-01-02"
+  },
+  {
+   "nr": 29,
+   "runde": 2,
+   "m": "2259396",
+   "manuell": false,
+   "pid": "2300",
+   "name": "Josip Stanišić",
+   "verein": "FCB",
+   "pos": "ABW",
+   "mw": 21614913,
+   "mw_stand": "2027-01-02",
+   "zeit": "2027-01-02T15:20:46.226Z",
+   "von": "Admin Wave",
+   "mw_soll": "2027-01-02"
   }
  ],
  "pausen": [],
