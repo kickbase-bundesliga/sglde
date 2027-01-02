@@ -524,6 +524,21 @@
    "zeit": "2027-01-02T15:57:41.672Z",
    "von": "Admin Wave",
    "mw_soll": "2027-01-02"
+  },
+  {
+   "nr": 36,
+   "runde": 2,
+   "m": "prof",
+   "manuell": false,
+   "pid": "849",
+   "name": "Tim Kleindienst",
+   "verein": "BMG",
+   "pos": "ST",
+   "mw": 9873779,
+   "mw_stand": "2027-01-02",
+   "zeit": "2027-01-02T16:06:08.954Z",
+   "von": "prof",
+   "mw_soll": "2027-01-02"
   }
  ],
  "pausen": [],
