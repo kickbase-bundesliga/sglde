@@ -359,6 +359,21 @@
    "zeit": "2027-01-02T14:49:37.902Z",
    "von": "Admin Poeti",
    "mw_soll": "2027-01-02"
+  },
+  {
+   "nr": 25,
+   "runde": 2,
+   "m": "1888476",
+   "manuell": false,
+   "pid": "3759",
+   "name": "Miguel Gutiérrez",
+   "verein": "B04",
+   "pos": "ABW",
+   "mw": 31627961,
+   "mw_stand": "2027-01-02",
+   "zeit": "2027-01-02T14:56:59.914Z",
+   "von": "1888476",
+   "mw_soll": "2027-01-02"
   }
  ],
  "pausen": [],
