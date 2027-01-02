@@ -1,5 +1,21 @@
 {
- "picks": [],
+ "picks": [
+  {
+   "nr": 1,
+   "runde": 1,
+   "m": "prof",
+   "manuell": false,
+   "pid": "8329",
+   "name": "Michael Olise",
+   "verein": "FCB",
+   "pos": "MF",
+   "mw": 67072219,
+   "mw_stand": "2027-01-02",
+   "zeit": "2027-01-02T11:01:12.994Z",
+   "von": "prof",
+   "mw_soll": "2027-01-02"
+  }
+ ],
  "pausen": [],
  "log": []
 }
