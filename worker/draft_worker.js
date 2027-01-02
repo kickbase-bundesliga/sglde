@@ -235,8 +235,14 @@ async function adminAktion(env, b, admin) {
       d.aussetzen = d.aussetzen || [];
       const s = st.slots.find(x => x.m === b.m && !x.pick && !x.verpasst && !d.aussetzen.some(a => a.nr === x.nr));
       if (!s) return {ok: false, fehler: "Kein offener Pick für diesen Manager."};
-      d.aussetzen.push({nr: s.nr, m: b.m, zeit: jetzt, admin, grund: String(b.grund || "").slice(0, 100)});
-      text = ((e.namen && e.namen[b.m]) || b.m) + " setzt bei Pick " + s.nr + " aus" + (b.grund ? " (" + String(b.grund).slice(0, 100) + ")" : "");
+      const eintrag = {nr: s.nr, m: b.m, zeit: jetzt, admin, grund: String(b.grund || "").slice(0, 100)};
+      const sp = Math.max(0, Math.min(200, parseInt(b.sperre_picks, 10) || 0)), sh = Math.max(0, Math.min(240, parseFloat(b.sperre_stunden) || 0));
+      if (sp) eintrag.sperre_picks = sp;
+      if (sh) eintrag.sperre_bis = new Date(Date.now() + sh * 3600000).toISOString();
+      d.aussetzen.push(eintrag);
+      text = ((e.namen && e.namen[b.m]) || b.m) + " setzt bei Pick " + s.nr + " aus" +
+        (sp ? ", Nachpicken erst nach " + sp + " weiteren Picks" : "") + (sh ? (sp ? " und" : ",") + " frühestens in " + sh + " h" : "") +
+        (b.grund ? " (" + String(b.grund).slice(0, 100) + ")" : "");
     } else if (b.aktion === "aussetzen_weg") {
       const a = (d.aussetzen || []).find(x => x.nr === +b.nr);
       if (!a) return {ok: false, fehler: "Kein Aussetzen bei Pick " + b.nr + "."};

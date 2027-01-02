@@ -356,7 +356,7 @@ function zeichneClock() {
     h = `<div class="wer"><span class="leise klein">Draft</span><div class="gross">Warten…</div></div><div></div><div></div>`;
   }
   if (st.verpasst.length) {
-    const je = {}; st.verpasst.forEach(s => (je[s.m] = je[s.m] || []).push(s.nr));
+    const je = {}; st.verpasst.forEach(s => (je[s.m] = je[s.m] || []).push(s.ausgesetzt && DraftLogik.sperre(s.ausgesetzt, DR, t) ? s.nr + " (" + sperrText(s.ausgesetzt) + ")" : s.nr));
     h += `<div class="danach" style="grid-column:1/-1"><span class="schlecht klein" style="font-weight:600">Verpasst oder ausgesetzt – darf jederzeit nachpicken:</span>${Object.entries(je).map(([m, nrs]) => `<span>${mgr(m)} <span class="leise klein">#${nrs.join(", #")}</span></span>`).join("")}</div>`;
   }
   el.innerHTML = h;
@@ -367,7 +367,7 @@ function darfPicken() {
   if (!ich || !E.worker_url || !ST) return null;
   const m = ich.admin ? ansicht.adminFuer : ich.m;
   if (!m) return null;
-  const frei = DraftLogik.offeneSlots(ST, m, jetzt());
+  const frei = DraftLogik.offeneSlots(ST, m, jetzt(), DR);
   return frei.length ? {m, slot: frei[0]} : null;
 }
 function zeichneIch() {
@@ -407,7 +407,7 @@ function board() {
       let inhalt;
       if (p) inhalt = `<span class="sn" title="${esc(p.name)}">${esc(p.name)}</span><span class="vn">${posTag(p.pos)} ${vlogo(kuerzel(p.verein))}${esc(kuerzel(p.verein))}</span><span class="vn zahl">${p.manuell ? "0 €" : mio(p.mw)}${p.mw_vorlaeufig ? `<span class="warn" title="nach dem MW-Update um ${esc(E.mw_update || "22:04")} gepickt – wird auf den neuen MW angepasst"> (vorl.)</span>` : ""}${p.nachgeholt ? ` · <span class="warn">nachgeholt</span>` : ""}</span>`;
       else if (st.aktuell === s) inhalt = `<span class="sn">am Zug</span><span class="vn zahl">${dauer(st.rest)}</span>`;
-      else if (s.verpasst) inhalt = `<span class="sn">${s.ausgesetzt ? "ausgesetzt" : "verpasst"}</span><span class="vn">darf nachpicken</span>`;
+      else if (s.verpasst) inhalt = `<span class="sn">${s.ausgesetzt ? "ausgesetzt" : "verpasst"}</span><span class="vn">${s.ausgesetzt ? esc(sperrText(s.ausgesetzt)) : "darf nachpicken"}</span>`;
       else inhalt = `<span class="sn">–</span>`;
       h += `<td><div class="${kl.join(" ")}"><span class="nr"><span>#${s.nr}</span>${p ? `<span>${zeitText(Date.parse(p.zeit), false)}</span>` : ""}</span>${inhalt}</div></td>`;
     });
@@ -480,6 +480,10 @@ function spielerListe() {
 }
 
 // ------------------------------------------------------------ Budget & Kader
+function sperrText(a) {
+  const sp = DraftLogik.sperre(a, DR, jetzt()); if (!sp) return "darf nachpicken";
+  return "gesperrt" + (sp.picks ? ` · noch ${sp.picks} Pick${sp.picks > 1 ? "s" : ""}` : "") + (sp.bis ? ` · bis ${zeitText(sp.bis)}` : "");
+}
 function kaderKarte(m, gross) {
   const k = DraftLogik.kader(DR, m).slice().sort((a, b) => a.nr - b.nr), aus = DraftLogik.ausgaben(DR, m), rest = E.budget - aus;
   const proz = Math.min(100, aus / (isFinite(DraftLogik.grenze(E)) ? DraftLogik.grenze(E) : E.budget) * 100);
@@ -523,7 +527,7 @@ function zeichneAdmin() {
     <div class="wahl" style="gap:10px 16px">
       <span class="wahl"><label class="leise klein" for="aFuer">Picken für</label><select id="aFuer"><option value="">– Manager wählen –</option>${E.reihenfolge.map(m => `<option value="${esc(m)}" ${ansicht.adminFuer === m ? "selected" : ""}>${esc(name(m))}</option>`).join("")}</select></span>
       <span class="wahl"><select id="aAus"><option value="">Aussetzen lassen…</option>${E.reihenfolge.map(m => `<option value="${esc(m)}">${esc(name(m))}</option>`).join("")}</select><button class="klein" data-akt="aussetzen" title="Der nächste offene Pick des Managers gilt sofort als verpasst – der Nächste ist dran, er darf später nachpicken">Aussetzen</button></span>
-      ${(DR.aussetzen || []).filter(a => !(DR.picks || []).some(p => p.nr === a.nr)).map(a => `<span class="pille" style="color:var(--warn)">#${a.nr} ${esc(name(a.m))} setzt aus <button class="klein" data-akt="aussetzenWeg" data-nr="${a.nr}" style="padding:0 6px;margin-left:4px">×</button></span>`).join("")}
+      ${(DR.aussetzen || []).filter(a => !(DR.picks || []).some(p => p.nr === a.nr)).map(a => `<span class="pille" style="color:var(--warn)">#${a.nr} ${esc(name(a.m))} setzt aus · ${esc(sperrText(a))} <button class="klein" data-akt="aussetzenWeg" data-nr="${a.nr}" style="padding:0 6px;margin-left:4px">×</button></span>`).join("")}
       <button data-akt="mwPruefen" title="vorläufige MW jetzt nachtragen, falls die neue Liste da ist">MW nachtragen</button>
       <button data-akt="${pause ? "weiter" : "pause"}">${pause ? "▶ Clock weiterlaufen lassen" : "⏸ Clock pausieren"}</button>
       <span class="wahl"><select id="aLoesch"><option value="">Pick löschen…</option>${(DR.picks || []).slice().sort((a, b) => b.nr - a.nr).map(p => `<option value="${p.nr}">#${p.nr} ${esc(name(p.m))} – ${esc(p.name)}</option>`).join("")}</select><button class="klein" data-akt="loeschen">Löschen</button></span>
@@ -662,7 +666,15 @@ document.addEventListener("click", async e => {
   else if (a === "weiter") adminSenden("weiter");
   else if (a === "mwPruefen") adminSenden("mw");
   else if (a === "aussetzen") { const m = document.getElementById("aAus").value; if (!m) return meldung("Manager wählen.", true);
-    const g = prompt(name(m) + " aussetzen lassen? Sein nächster Pick gilt sofort als verpasst, der Nächste ist dran. Grund (optional):", ""); if (g !== null) adminSenden("aussetzen", {m, grund: g}); }
+    dialog(`<h2 style="margin-bottom:6px">${esc(name(m))} aussetzen lassen</h2>
+      <p class="hinweis" style="margin-top:0">Sein nächster offener Pick gilt sofort als verpasst, der Nächste ist dran. Nachpicken darf er erst nach der Sperre (beides leer = sofort wieder).</p>
+      <div class="feld"><label for="sPicks">Sperre: Anzahl weiterer Picks (anderer Manager)</label><input id="sPicks" type="number" min="0" max="200" placeholder="z. B. 3"></div>
+      <div class="feld"><label for="sStd">und/oder Sperre in Stunden (echte Zeit)</label><input id="sStd" type="number" min="0" max="240" step="0.5" placeholder="z. B. 6"></div>
+      <div class="feld"><label for="sGrund">Grund (optional)</label><input id="sGrund" maxlength="100"></div>
+      <div class="knoepfe"><button data-akt="schliessen">Abbrechen</button><button class="haupt" data-akt="aussetzenOk" data-m="${esc(m)}">Aussetzen</button></div>`); }
+  else if (a === "aussetzenOk") { const v = id => document.getElementById(id).value;
+    document.getElementById("dlg").close();
+    adminSenden("aussetzen", {m: t.dataset.m, sperre_picks: v("sPicks"), sperre_stunden: v("sStd"), grund: v("sGrund")}); }
   else if (a === "aussetzenWeg") { if (confirm("Aussetzen bei Pick #" + t.dataset.nr + " zurücknehmen?")) adminSenden("aussetzen_weg", {nr: +t.dataset.nr}); }
   else if (a === "loeschen") { const nr = document.getElementById("aLoesch").value; if (nr && confirm("Pick #" + nr + " wirklich löschen? Der Manager muss dann neu picken.")) adminSenden("loeschen", {nr: +nr}); }
   else if (a === "verknuepfen") { const nr = document.getElementById("aVerk").value, w = document.getElementById("aVerkPid").value; const pid = (w.match(/(\d+)\s*$/) || [])[1];

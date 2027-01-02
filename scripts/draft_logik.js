@@ -146,10 +146,25 @@ var DraftLogik = (function () {
       pausiert: pz.some(function (p) { return p[0] <= jetzt && jetzt < p[1]; })};
   }
 
-  // Slots, die Manager m jetzt picken darf (verpasste + seiner, falls er dran ist), frueheste zuerst
-  function offeneSlots(st, m, jetzt) {
+  /* Sperre nach "aussetzen": erst nachpicken, wenn sperre_picks weitere Picks anderer Manager gemacht sind
+   * und/oder sperre_bis erreicht ist. Liefert null (frei) oder {picks: Rest, bis: ms}. */
+  function sperre(a, d, jetzt) {
+    if (!a) return null;
+    var seit = Date.parse(a.zeit), rest = 0, bis = null;
+    if (a.sperre_picks) {
+      var n = (d.picks || []).filter(function (p) { return p.m !== a.m && Date.parse(p.zeit) > seit; }).length;
+      rest = Math.max(0, a.sperre_picks - n);
+    }
+    if (a.sperre_bis && jetzt < Date.parse(a.sperre_bis)) bis = Date.parse(a.sperre_bis);
+    return rest || bis ? {picks: rest, bis: bis} : null;
+  }
+
+  // Slots, die Manager m jetzt picken darf (verpasste + seiner, falls er dran ist), frueheste zuerst.
+  // Ausgesetzte Picks erst nach Ablauf der Sperre.
+  function offeneSlots(st, m, jetzt, d) {
     return st.slots.filter(function (s) {
-      return s.m === m && !s.pick && s.start != null && s.start <= jetzt && (s.verpasst || s === st.aktuell);
+      if (s.m !== m || s.pick || s.start == null || s.start > jetzt || !(s.verpasst || s === st.aktuell)) return false;
+      return !(s.ausgesetzt && d && sperre(s.ausgesetzt, d, jetzt));
     });
   }
 
@@ -196,8 +211,14 @@ var DraftLogik = (function () {
     if (st.fertig) return {ok: false, fehler: "Der Draft ist beendet."};
     if (!st.gestartet && !alsAdmin) return {ok: false, fehler: "Der Draft hat noch nicht begonnen."};
     if (e.reihenfolge.indexOf(pick.m) < 0) return {ok: false, fehler: "Unbekannter Manager."};
-    var frei = offeneSlots(st, pick.m, jetzt);
-    if (!frei.length) return {ok: false, fehler: "Du bist gerade nicht am Zug."};
+    var frei = offeneSlots(st, pick.m, jetzt, d);
+    if (!frei.length) {
+      var gesperrt = st.slots.filter(function (s) { return s.m === pick.m && !s.pick && s.ausgesetzt && s.verpasst && sperre(s.ausgesetzt, d, jetzt); })[0];
+      if (gesperrt) { var sp = sperre(gesperrt.ausgesetzt, d, jetzt);
+        return {ok: false, fehler: "Noch gesperrt (ausgesetzt)" + (sp.picks ? " – noch " + sp.picks + " Pick" + (sp.picks > 1 ? "s" : "") + " anderer Manager" : "") +
+          (sp.bis ? " – bis " + new Date(sp.bis).toLocaleString("de-DE", {timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"}) + " Uhr" : "") + "."}; }
+      return {ok: false, fehler: "Du bist gerade nicht am Zug."};
+    }
     if (!pick.name) return {ok: false, fehler: "Spielername fehlt."};
     if (vergeben(d, pick)) return {ok: false, fehler: pick.name + " ist schon vergeben."};
     var max = e.max_je_verein || 2;
@@ -213,7 +234,7 @@ var DraftLogik = (function () {
     return {ok: true, slot: frei[0], warnung: warnung};
   }
 
-  return {stand: stand, pruefen: pruefen, offeneSlots: offeneSlots, slots: slots, kader: kader,
+  return {stand: stand, pruefen: pruefen, offeneSlots: offeneSlots, sperre: sperre, slots: slots, kader: kader,
     ausgaben: ausgaben, mwStand: mwStand, grenze: grenze, spielraum: spielraum, vereinsZahl: vereinsZahl, normName: normName, vergeben: vergeben,
     plusLaufzeit: plusLaufzeit, laufzeit: laufzeit, pausenListe: pausenListe, teile: teile, berlin: berlin};
 })();
