@@ -271,6 +271,26 @@ function meldung(text, fehler) {
   clearTimeout(meldung.t); meldung.t = setTimeout(() => el.hidden = true, fehler ? 7000 : 4000);
 }
 
+// ------------------------------------------------------------ Merkliste (beim Worker, je Manager)
+let merkSync = null;   // null = unbekannt, true = wird gespeichert, false = nur lokal
+async function merklisteLaden() {
+  if (!E.worker_url || !ich || ich.admin || !ich.m) return;
+  try {
+    const r = await senden("/merkliste", {m: ich.m, pin: ich.pin});
+    if (!r.ok) { merkSync = false; return; }
+    const vereint = [...new Set((r.liste || []).concat(sterne))];
+    const neu = vereint.length !== (r.liste || []).length;
+    sterne = vereint; merken("sterne", sterne); merkSync = true;
+    if (neu) merklisteSpeichern(true);
+    zeichnen();
+  } catch (e) { merkSync = false; }
+}
+function merklisteSpeichern(sofort) {
+  if (!merkSync || !ich || ich.admin || !ich.m) return;
+  clearTimeout(merklisteSpeichern.t);
+  merklisteSpeichern.t = setTimeout(() => senden("/merkliste", {m: ich.m, pin: ich.pin, liste: sterne}).catch(() => {}), sofort ? 0 : 800);
+}
+
 // ------------------------------------------------------------ Kopf
 function kopf() {
   const logo = BILDER.logo || (D.liga.logo ? "bilder/" + D.liga.logo : "");
@@ -435,7 +455,7 @@ function spielerListe() {
     <span class="wahl klein"><span class="leise">MW</span><input type="number" id="fMin" min="0" step="0.5" placeholder="von" value="${ansicht.mwMin}"><span class="leise">–</span><input type="number" id="fMax" min="0" step="0.5" placeholder="bis" value="${ansicht.mwMax}"><span class="leise">Mio.</span></span>
   </div><div class="filter">
     <label class="haken"><input type="checkbox" id="fMoeglich" ${ansicht.nurMoeglich ? "checked" : ""}> nur für ${fuer ? esc(name(fuer)) : "mich"} möglich</label>
-    <label class="haken"><input type="checkbox" id="fStern" ${ansicht.nurStern ? "checked" : ""}> nur Merkliste ★</label>
+    <label class="haken" title="${merkSync ? "Merkliste wird für deinen Login gespeichert und ist auf jedem Gerät da" : "Merkliste nur in diesem Browser – anmelden, um sie geräteübergreifend zu speichern"}"><input type="checkbox" id="fStern" ${ansicht.nurStern ? "checked" : ""}> nur Merkliste ★ <span class="leise klein">(${sterne.length}${merkSync ? " · gespeichert" : ""})</span></label>
     <label class="haken"><input type="checkbox" id="fWeg" ${ansicht.zeigeWeg ? "checked" : ""}> vergebene zeigen</label>
     <span class="leise klein" style="margin-left:auto">${fmt(gesamt)} Spieler · Marktwerte ${POOL_STAND ? "vom " + new Date(POOL_STAND).toLocaleDateString("de-DE") : "–"}${POOL_STAND && POOL_STAND < DraftLogik.mwStand(jetzt(), E) ? ` <span class="warn" title="Kickbase hat die MW um ${esc(E.mw_update || "22:04")} aktualisiert, die neue Liste kommt meist früh morgens. Picks jetzt werden danach automatisch angepasst.">· neue MW folgen</span>` : ""}</span>
     ${E.worker_url ? `<button data-akt="manuell" ${d ? "" : "disabled"}>+ Spieler manuell</button>` : ""}
@@ -532,7 +552,7 @@ async function anmelden() {
   if (merk) merken("ich", ich); else merken("ich", null);
   document.getElementById("dlg").close();
   meldung(ich.admin ? "Als Admin angemeldet." : "Angemeldet als " + name(ich.m) + ".");
-  zeichnen();
+  zeichnen(); merklisteLaden();
 }
 function pickDialog(pid) {
   const d = darfPicken(), p = POOL_KARTE[pid];
@@ -622,12 +642,12 @@ document.addEventListener("click", async e => {
   if (t.dataset.fpos != null && t.matches("[data-fpos]")) { const p = t.dataset.fpos; ansicht.pos = !p ? [] : ansicht.pos.includes(p) ? ansicht.pos.filter(x => x !== p) : ansicht.pos.concat(p); if (ansicht.pos.length === POSL.length) ansicht.pos = []; zeichnen(); return; }
   if (t.dataset.sort) { const k = t.dataset.sort, num = SPALTEN.find(s => s[0] === k)[2];
     ansicht.sort = ansicht.sort[0] === k ? [k, -ansicht.sort[1]] : [k, num ? -1 : 1]; merken("sort", ansicht.sort); zeichnen(); return; }
-  if (t.dataset.stern) { const p = t.dataset.stern; sterne = sterne.includes(p) ? sterne.filter(x => x !== p) : sterne.concat(p); merken("sterne", sterne); zeichnen(); return; }
+  if (t.dataset.stern) { const p = t.dataset.stern; sterne = sterne.includes(p) ? sterne.filter(x => x !== p) : sterne.concat(p); merken("sterne", sterne); merklisteSpeichern(); zeichnen(); return; }
   if (t.dataset.pick) { pickDialog(t.dataset.pick); return; }
   const a = t.dataset.akt;
   if (a === "anmelden") anmeldeDialog();
   else if (a === "anmeldenOk") anmelden();
-  else if (a === "abmelden") { ich = null; merken("ich", null); ansicht.adminFuer = ""; zeichnen(); }
+  else if (a === "abmelden") { if (merkSync) { sterne = []; merken("sterne", sterne); } merkSync = null; ich = null; merken("ich", null); ansicht.adminFuer = ""; zeichnen(); }
   else if (a === "schliessen") document.getElementById("dlg").close();
   else if (a === "mehr") { ansicht.anz += 100; zeichnen(); }
   else if (a === "manuell") manuellDialog();
@@ -644,7 +664,7 @@ document.addEventListener("click", async e => {
     if (!pid) return meldung("Spieler aus der Liste wählen.", true); adminSenden("verknuepfen", {nr: +nr, pid}); }
 });
 
-kopf(); zeichnen(); poolLaden(); standLaden();
+kopf(); zeichnen(); poolLaden(); standLaden(); merklisteLaden();
 let gezeichnet = null;
 setInterval(() => { zeichneClock(); const k = ST.aktuell ? ST.aktuell.nr : ST.fertig ? "f" : "-";
   if (gezeichnet !== null && k !== gezeichnet) zeichnen(); gezeichnet = k; if (ansicht.tab === "board" && ST && ST.aktuell) { const z = document.querySelector(".zelle.dran .vn"); if (z) z.textContent = dauer(ST.rest); } }, 1000);

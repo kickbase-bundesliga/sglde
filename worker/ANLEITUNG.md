@@ -26,6 +26,9 @@ freie Spieler. Damit dort gepickt werden kann, braucht es einen kleinen **Cloudf
 5. Die Worker-Adresse kopieren (hier `https://sglde-draft.stefan-poetukat.workers.dev`).
    Test im Browser: `<Adresse>/stand` muss JSON anzeigen.
 
+## 2b. Merkliste (optional)
+Cloudflare → Storage & Databases → KV → Namespace `sglde-merkliste` anlegen. Worker → Settings → Bindings → Add → KV namespace, Variable `MERK`, Namespace `sglde-merkliste` → Deploy. Ohne Binding bleibt die Merkliste nur im Browser.
+
 ## 3. Seite freischalten
 In `config/sglde.json` bei `"draft"` → `"worker_url"` die Adresse eintragen (ohne `/` am Ende),
 committen und pushen (oder Claude Bescheid geben). Die Seite wird automatisch neu gebaut.

@@ -10,12 +10,15 @@
  * Secrets im Worker (Cloudflare -> Worker -> Settings -> Variables and Secrets):
  *   GITHUB_TOKEN  Fine-grained Token, nur Repo kickbase-bundesliga/sglde, "Contents: Read and write"
  *   PINS          JSON aus scripts/draft_pins.py: {"manager": {"<id>": "<hash>"}, "admin": {"<name>": "<hash>"}}
+ * KV-Binding (Settings -> Bindings -> KV namespace):
+ *   MERK          private Merklisten der Manager (optional; ohne Binding bleibt die Merkliste lokal im Browser)
  *
  * Endpunkte:
  *   GET  /stand                       -> {einstellungen, draft, jetzt}
  *   POST /anmelden {m, pin}           -> {ok, admin}
  *   POST /pick {m, pin, pid | manuell:{name, verein, pos}}
- *   POST /admin {pin, aktion: pick|loeschen|pause|weiter|verknuepfen, ...}
+ *   POST /admin {pin, aktion: pick|loeschen|pause|weiter|verknuepfen|mw, ...}
+ *   POST /merkliste {m, pin [, liste]}  -> private Merkliste laden / speichern (KV-Binding MERK)
  */
 /* SGLDE-Draft: gemeinsame Logik fuer Webseite (draft.html) und Cloudflare Worker.
  * Wird in beide Dateien eingebaut (scripts/sglde_webseite.py bzw. scripts/worker_bauen.py) –
@@ -478,6 +481,19 @@ export default {
         if (!b.pid && !b.manuell) return antwort(req, {ok: false, fehler: "Kein Spieler gewählt."}, 400);
         const r = await pickEintragen(env, null, b, w.manager ? b.m : "Admin " + w.admin, !w.manager && !!w.admin);
         return antwort(req, r, r.ok ? 200 : 409);
+      }
+      if (url.pathname === "/merkliste") {
+        // private Merkliste je Manager (Cloudflare KV, nicht im oeffentlichen Repo)
+        if (!w.manager) { fehlschlag(ip); return antwort(req, {ok: false, fehler: "PIN falsch."}, 403); }
+        if (!env.MERK) return antwort(req, {ok: false, fehler: "Merkliste nicht eingerichtet."}, 501);
+        const schluessel = "merk:" + b.m;
+        if (Array.isArray(b.liste)) {
+          const liste = [...new Set(b.liste.map(String).filter(x => /^\d{1,10}$/.test(x)))].slice(0, 400);
+          await env.MERK.put(schluessel, JSON.stringify({liste, zeit: new Date().toISOString()}));
+          return antwort(req, {ok: true, liste});
+        }
+        const alt = JSON.parse((await env.MERK.get(schluessel)) || "{}");
+        return antwort(req, {ok: true, liste: alt.liste || []});
       }
       if (url.pathname === "/admin") {
         if (!w.admin) { fehlschlag(ip); return antwort(req, {ok: false, fehler: "Admin-PIN falsch."}, 403); }
