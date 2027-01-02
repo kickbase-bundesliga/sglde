@@ -554,6 +554,21 @@
    "zeit": "2027-01-02T16:06:34.035Z",
    "von": "prof",
    "mw_soll": "2027-01-02"
+  },
+  {
+   "nr": 38,
+   "runde": 3,
+   "m": "63108",
+   "manuell": false,
+   "pid": "2006",
+   "name": "Stefan Posch",
+   "verein": "M05",
+   "pos": "ABW",
+   "mw": 13075981,
+   "mw_stand": "2027-01-02",
+   "zeit": "2027-01-02T16:11:46.124Z",
+   "von": "Admin Wave",
+   "mw_soll": "2027-01-02"
   }
  ],
  "pausen": [],
