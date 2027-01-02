@@ -314,6 +314,21 @@
    "zeit": "2027-01-02T14:35:10.021Z",
    "von": "Admin Poeti",
    "mw_soll": "2027-01-02"
+  },
+  {
+   "nr": 22,
+   "runde": 2,
+   "m": "2582819",
+   "manuell": false,
+   "pid": "3471",
+   "name": "Adam Hložek",
+   "verein": "TSG",
+   "pos": "ST",
+   "mw": 11809079,
+   "mw_stand": "2027-01-02",
+   "zeit": "2027-01-02T14:44:53.890Z",
+   "von": "2582819",
+   "mw_soll": "2027-01-02"
   }
  ],
  "pausen": [],
