@@ -16,7 +16,7 @@
  *   GET  /stand                       -> {einstellungen, draft, jetzt}
  *   POST /anmelden {m, pin}           -> {ok, admin}
  *   POST /pick {m, pin, pid | manuell:{name, verein, pos}}
- *   POST /admin {pin, aktion: pick|loeschen|pause|weiter|verknuepfen|mw, ...}
+ *   POST /admin {pin, aktion: loeschen|pause|weiter|verknuepfen|mw|aussetzen {m, grund}|aussetzen_weg {nr}, ...}
  *   POST /merkliste {m, pin [, liste]}  -> private Merkliste laden / speichern (KV-Binding MERK)
  */
 /*__LOGIK__*/
@@ -229,6 +229,19 @@ async function adminAktion(env, b, admin) {
       if (!s) return {ok: false, fehler: "Spieler nicht in der Spielerliste."};
       Object.assign(p, {pid: s.pid, kickbase_name: s.name, verein_jetzt: s.verein, pos: s.pos});
       text = "Pick " + b.nr + " verknüpft mit " + s.name + " (bleibt 0 € und ohne Vereinsgrenze)";
+    } else if (b.aktion === "aussetzen") {
+      // naechster offener (laufender oder kommender, nicht schon verpasster) Pick des Managers
+      const st = DraftLogik.stand(e, d, Date.now());
+      d.aussetzen = d.aussetzen || [];
+      const s = st.slots.find(x => x.m === b.m && !x.pick && !x.verpasst && !d.aussetzen.some(a => a.nr === x.nr));
+      if (!s) return {ok: false, fehler: "Kein offener Pick für diesen Manager."};
+      d.aussetzen.push({nr: s.nr, m: b.m, zeit: jetzt, admin, grund: String(b.grund || "").slice(0, 100)});
+      text = ((e.namen && e.namen[b.m]) || b.m) + " setzt bei Pick " + s.nr + " aus" + (b.grund ? " (" + String(b.grund).slice(0, 100) + ")" : "");
+    } else if (b.aktion === "aussetzen_weg") {
+      const a = (d.aussetzen || []).find(x => x.nr === +b.nr);
+      if (!a) return {ok: false, fehler: "Kein Aussetzen bei Pick " + b.nr + "."};
+      d.aussetzen = d.aussetzen.filter(x => x.nr !== +b.nr);
+      text = "Aussetzen bei Pick " + b.nr + " zurückgenommen";
     } else if (b.aktion === "mw") {
       letzteKorrektur = 0; await mwNachtragen(env);
       return {ok: true, text: "MW-Prüfung ausgeführt"};

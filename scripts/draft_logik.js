@@ -108,8 +108,11 @@ var DraftLogik = (function () {
    * Ergebnis: {slots:[{nr,runde,platz,m,start,frist,pick,verpasst}], aktuell, naechste, verpasst, fertig, laeuft} */
   function stand(e, d, jetzt) {
     var pz = pausenListe(d.pausen), dauer = (e.clock_stunden || 3) * STD;
-    var picks = {};
+    var picks = {}, aus = {};
     (d.picks || []).forEach(function (p) { picks[p.nr] = p; });
+    // Admin-Strafe "aussetzen": der Pick gilt ab diesem Zeitpunkt als verpasst (der Naechste ist sofort dran,
+    // der Ausgesetzte darf spaeter nachpicken wie bei abgelaufener Zeit)
+    (d.aussetzen || []).forEach(function (a) { aus[a.nr] = a; });
     var liste = slots(e), start = Date.parse(e.start), aktuell = null;
     for (var k = 0; k < liste.length; k++) {
       var s = liste[k];
@@ -117,6 +120,7 @@ var DraftLogik = (function () {
       if (start === null) { s.start = null; continue; }
       s.start = start;
       s.frist = plusLaufzeit(start, dauer, e, pz);
+      if (aus[s.nr]) { s.ausgesetzt = aus[s.nr]; s.frist = Math.min(s.frist, Math.max(start, Date.parse(aus[s.nr].zeit))); }
       var pzeit = s.pick ? Date.parse(s.pick.zeit) : null;
       if (s.pick && pzeit < s.frist) { start = Math.max(pzeit, s.start); }
       else if (s.frist <= jetzt) { start = s.frist; s.verpasst = true; }
