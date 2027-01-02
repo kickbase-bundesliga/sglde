@@ -434,6 +434,21 @@
    "zeit": "2027-01-02T15:20:46.226Z",
    "von": "Admin Wave",
    "mw_soll": "2027-01-02"
+  },
+  {
+   "nr": 30,
+   "runde": 2,
+   "m": "1646647",
+   "manuell": false,
+   "pid": "11255",
+   "name": "Nikola Katic",
+   "verein": "S04",
+   "pos": "ABW",
+   "mw": 15958372,
+   "mw_stand": "2027-01-02",
+   "zeit": "2027-01-02T15:31:14.369Z",
+   "von": "1646647",
+   "mw_soll": "2027-01-02"
   }
  ],
  "pausen": [],
