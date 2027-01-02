@@ -209,6 +209,21 @@
    "zeit": "2027-01-02T12:42:37.820Z",
    "von": "Admin Wave",
    "mw_soll": "2027-01-02"
+  },
+  {
+   "nr": 15,
+   "runde": 1,
+   "m": "2582819",
+   "manuell": false,
+   "pid": "6061",
+   "name": "Ibrahim Maza",
+   "verein": "B04",
+   "pos": "MF",
+   "mw": 37834067,
+   "mw_stand": "2027-01-02",
+   "zeit": "2027-01-02T13:14:21.271Z",
+   "von": "2582819",
+   "mw_soll": "2027-01-02"
   }
  ],
  "pausen": [],
