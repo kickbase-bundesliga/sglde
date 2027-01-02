@@ -599,6 +599,21 @@
    "zeit": "2027-01-02T16:12:25.242Z",
    "von": "Admin Wave",
    "mw_soll": "2027-01-02"
+  },
+  {
+   "nr": 41,
+   "runde": 3,
+   "m": "2092757",
+   "manuell": false,
+   "pid": "7277",
+   "name": "Farès Chaïbi",
+   "verein": "SGE",
+   "pos": "MF",
+   "mw": 19559351,
+   "mw_stand": "2027-01-02",
+   "zeit": "2027-01-02T16:13:15.906Z",
+   "von": "2092757",
+   "mw_soll": "2027-01-02"
   }
  ],
  "pausen": [],
