@@ -269,6 +269,21 @@
    "zeit": "2027-01-02T13:57:22.529Z",
    "von": "841764",
    "mw_soll": "2027-01-02"
+  },
+  {
+   "nr": 19,
+   "runde": 2,
+   "m": "841764",
+   "manuell": false,
+   "pid": "2383",
+   "name": "Nico Schlotterbeck",
+   "verein": "BVB",
+   "pos": "ABW",
+   "mw": 35270838,
+   "mw_stand": "2027-01-02",
+   "zeit": "2027-01-02T13:57:28.427Z",
+   "von": "841764",
+   "mw_soll": "2027-01-02"
   }
  ],
  "pausen": [],
