@@ -14,6 +14,21 @@
    "zeit": "2027-01-02T11:01:12.994Z",
    "von": "prof",
    "mw_soll": "2027-01-02"
+  },
+  {
+   "nr": 2,
+   "runde": 1,
+   "m": "63108",
+   "manuell": false,
+   "pid": "15199",
+   "name": "Afonso Moreira",
+   "verein": "B04",
+   "pos": "ST",
+   "mw": 24597794,
+   "mw_stand": "2027-01-02",
+   "zeit": "2027-01-02T11:01:27.970Z",
+   "von": "63108",
+   "mw_soll": "2027-01-02"
   }
  ],
  "pausen": [],
