@@ -344,6 +344,21 @@
    "zeit": "2027-01-02T14:48:05.266Z",
    "von": "Admin Poeti",
    "mw_soll": "2027-01-02"
+  },
+  {
+   "nr": 24,
+   "runde": 2,
+   "m": "1589078",
+   "manuell": false,
+   "pid": "1246",
+   "name": "Willi Orban",
+   "verein": "RBL",
+   "pos": "ABW",
+   "mw": 33516360,
+   "mw_stand": "2027-01-02",
+   "zeit": "2027-01-02T14:49:37.902Z",
+   "von": "Admin Poeti",
+   "mw_soll": "2027-01-02"
   }
  ],
  "pausen": [],
